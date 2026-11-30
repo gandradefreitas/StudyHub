@@ -1,4 +1,4 @@
-from services.provas_discursivas_service import (obter_prova_discursiva,)
+from services.provas_discursivas_service import obter_prova_discursiva_ita
 
 from services.validacao_provas_discursivas import (validar_prova_discursiva,)
 
@@ -11,17 +11,8 @@ from database.respostas_discursivas_repository import (
 )
 
 
-def carregar_prova_ita_segunda_fase(disciplina="matematica"):
-    arquivos = {
-        "matematica": "ita/2025/2_fase/matematica.json",
-        "fisica": "ita/2025/2_fase/fisica.json",
-        "quimica": "ita/2025/2_fase/quimica.json",
-    }
-
-    if disciplina not in arquivos:
-        raise ValueError("Disciplina inválida para a segunda fase do ITA.")
-
-    prova = obter_prova_discursiva(arquivos[disciplina])
+def carregar_prova_ita_segunda_fase(disciplina="matematica", *, ano=2025):
+    prova = obter_prova_discursiva_ita(ano, disciplina)
 
     erros = validar_prova_discursiva(prova)
 
@@ -34,9 +25,8 @@ def carregar_prova_ita_segunda_fase(disciplina="matematica"):
     return prova
 
 
-def preparar_tentativa_discursiva(usuario_id, disciplina="Matemática"):
+def preparar_tentativa_discursiva(usuario_id, disciplina="Matemática", *, ano=2025):
     instituicao = "ITA"
-    ano = 2025
     fase = "Segunda Fase"
 
     try:

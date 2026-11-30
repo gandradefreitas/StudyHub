@@ -37,7 +37,7 @@ def processar_discursiva(tentativa):
     prazo = None
     try:
         pacote = corrigir_tentativa_resposta_final(
-            tentativa_id, obter_respostas(tentativa_id), disciplina=tentativa["disciplina"],
+            tentativa_id, obter_respostas(tentativa_id), disciplina=tentativa["disciplina"], ano=tentativa["ano"],
         )
     except Exception as erro:
         numero = tentativa["tentativas_correcao"]

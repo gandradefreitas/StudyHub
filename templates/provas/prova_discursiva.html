@@ -87,7 +87,7 @@
         method="POST"
         action="{{ url_for(
             'salvar_prova_ita_segunda_fase',
-            disciplina=disciplina_slug
+            disciplina=disciplina_slug, ano=prova.ano
         ) }}"
     >
 
@@ -111,6 +111,9 @@
             <strong>A correção considera somente a resposta final.</strong>
             Ela não verifica seu raciocínio. Confira se o caminho que você usou
             para chegar ao resultado está correto.
+            {% if prova.ano == 2026 %}
+                O StudyHub usa um gabarito de referência para treino.
+            {% endif %}
         </div>
 
         {% for questao in prova.questoes %}
@@ -130,10 +133,8 @@
                 </div>
 
                 {% if questao.imagem %}
-                    <img
-                        src="{{ questao.imagem }}"
-                        alt="Imagem da questão {{ questao.numero }}"
-                    >
+                    {% set imagem = questao.imagem if questao.imagem.startswith(('https://', 'http://')) else url_for('static', filename=questao.imagem) %}
+                    <img src="{{ imagem }}" alt="Figura da questão {{ questao.numero }}" loading="lazy">
                 {% endif %}
 
                 {% for item in questao.itens %}
@@ -399,7 +400,7 @@
             form="form-prova-discursiva"
             formaction="{{ url_for(
                 'finalizar_prova_ita_segunda_fase',
-                disciplina=disciplina_slug
+                disciplina=disciplina_slug, ano=prova.ano
             ) }}"
             class="botao-finalizar-prova"
             id="botao-finalizar-prova-discursiva"

@@ -1,0 +1,277 @@
+{
+    "instituicao": "ITA",
+    "ano": 2026,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Matemática",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Use coordenadas cartesianas.",
+        "ℕ = {1, 2, 3, …}. ℝ designa os reais e ℂ, os complexos.",
+        "m(AB) é o comprimento do segmento AB."
+    ],
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Matemática",
+            "enunciado": "Considere um octaedro regular, centrado na origem, com três vértices em (5, 0, 0), (0, 5, 0) e (0, 0, 5). Quantos pontos, no interior e na superfície desse sólido, possuem todas as coordenadas inteiras?",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "231 pontos",
+                    "resolucao_referencia": "Em cada plano z inteiro, conte 1 + 2k(k+1) pontos com k = 5 − |z|. A soma das onze fatias é 231.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Matemática",
+            "enunciado": "Considere\n\nA = [[1, 1, 2], [0, 1, 1], [0, 0, 1]].\n\nDetermine o menor n∈ℕ tal que a entrada na primeira linha e na terceira coluna de Aⁿ seja maior que 119.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "n = 15",
+                    "resolucao_referencia": "Escreva A = I + N com N³ = 0. A entrada (1,3) de Aⁿ é n(n+3)/2. Ela vale 119 para n = 14 e 135 para n = 15.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Matemática",
+            "enunciado": "As diagonais do paralelogramo ABCD estão contidas nas retas r : 2y-x=2 e s : x+2y=8. As retas r e s se encontram no ponto X. Sabendo que C = (8,5) e que a equação da circunferência inscrita no triângulo ABX é\n\n(x-1/2)²+(y-5/2)²=5/4,\n\ndetermine a área de ABCD.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "30 unidades²",
+                    "resolucao_referencia": "As diagonais se cruzam em X = (3, 5/2). A reflexão de C por X dá A = (−2, 0). A segunda tangente por A à circunferência tem inclinação 2 e encontra a outra diagonal em B = (0, 4). A área total é 4 vezes a área de ABX.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Matemática",
+            "enunciado": "Um alvo é pintado em uma parede, composto de um círculo central e uma sequência de anéis concêntricos de cores alternadas entre vermelho e branco. O círculo central, pintado de vermelho, tem raio α unidades. Cada círculo subsequente tem raio uma unidade maior que o anterior: α+1, depois α+2 e assim por diante. Determine a área total em vermelho em função de α, sabendo que o alvo tem 33 círculos.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "π(α² + 32α + 528)",
+                    "resolucao_referencia": "Some à área central as diferenças de quadrados para os anéis de índices pares i = 2, 4, …, 32. Cada diferença vale 2α + 2i − 1.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Matemática",
+            "enunciado": "Quatro esferas idênticas, dispostas tangentes duas a duas, estão simultaneamente inscritas em uma única esfera maior, de modo que os centros das esferas menores formam um tetraedro regular. Calcule a razão entre o volume da esfera maior e a soma dos volumes das quatro esferas menores.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "(22 + 9√6)/16",
+                    "resolucao_referencia": "Os centros formam um tetraedro de aresta 2r, cujo raio circunscrito é r√6/2. O raio maior é r + r√6/2. A razão é (1 + √6/2)³/4.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Matemática",
+            "enunciado": "Dados os números reais α₁, α₂, ..., αₙ₋₁, defina as matrizes A=(aᵢⱼ) e B=(bᵢⱼ), ambas de ordem n×n por\n\naᵢⱼ = 0, se j ≥ i, e aᵢⱼ = αⱼ^(i−j−1), se j < i.\nbᵢⱼ = 1, se j ≥ i, e bᵢⱼ = 0, se j < i.\n\nSuponha que a soma dos elementos da coluna j da matriz AB seja igual a n-j.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Determine o determinante de AB.",
+                    "valor": 3.33,
+                    "resposta_esperada": "det(AB) = 0 pelas definições das matrizes. Também é válida a conclusão de que não existem matrizes que atendam à hipótese de soma das colunas.",
+                    "resolucao_referencia": "A é triangular inferior com diagonal nula. A última coluna de A é nula, de modo que as duas últimas colunas de AB coincidem e não podem somar 1 e 0.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Determine o traço de AB em função de n.",
+                    "valor": 3.34,
+                    "resposta_esperada": "Não há matrizes que atendam à hipótese, portanto não há traço determinado pela condição do enunciado.",
+                    "resolucao_referencia": "B acumula as colunas de A. A última coluna de A é nula, então as duas últimas colunas de AB têm a mesma soma, embora o enunciado exija 1 e 0.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Supondo que n = 5, determine todos os possíveis valores de α₁, α₂, α₃, α₄ ∈ℝ.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Não existe tupla real (α₁, α₂, α₃, α₄) que satisfaça a hipótese.",
+                    "resolucao_referencia": "A contradição entre as duas últimas somas de colunas de AB independe dos valores de α.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Matemática",
+            "enunciado": "Seja p(x) um polinômio de grau quatro com coeficientes reais. A soma das raízes de p(x) é 3/2, e o seu produto é -5/2. Determine todas as raízes de p(x) em ℂ, sabendo que o resto da divisão de p(x) por x³-x+4 é igual a 9x²-4x+7.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "-1, 1/2, 1 + 2i e 1 − 2i",
+                    "resolucao_referencia": "As relações de Viète e o resto determinam p(x) = 2x⁴ − 3x³ + 7x² + 7x − 5. A fatoração é (x+1)(2x−1)(x²−2x+5).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Matemática",
+            "enunciado": "Quantas sequências estritamente crescentes de três números naturais é possível construir de forma que a soma dos três números é igual a 100?",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "784 sequências",
+                    "resolucao_referencia": "Com termos a, a+d e a+d+e, exija a,d,e ≥ 1 e 3a+2d+e=100. Some piso((99−3a)/2) para a de 1 a 32.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Matemática",
+            "enunciado": "Seja H a hipérbole com focos A=(-6,0), B=(6,0) e excentricidade 3.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Determine as equações de todas as retas que passam por C=(0,-8) e são tangentes a H.",
+                    "valor": 5.0,
+                    "resposta_esperada": "y = 2√6 x − 8 e y = −2√6 x − 8",
+                    "resolucao_referencia": "A hipérbole tem equação x²/4 − y²/32 = 1. Substitua y = mx − 8 e imponha uma raiz dupla na equação quadrática em x.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Para cada reta do item anterior, determine os pontos de tangência.",
+                    "valor": 5.0,
+                    "resposta_esperada": "(√6, 4) na reta de inclinação positiva e (−√6, 4) na reta de inclinação negativa",
+                    "resolucao_referencia": "As abscissas das raízes duplas são m/2. Em ambos os casos, y = 4.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Matemática",
+            "enunciado": "Os pontos A e B definem um segmento com m(AB̅)=6(1+√(3)) cm. Os pontos C e D estão no segmento AB̅. A circunferência de centro em C e passando por A e a circunferência de centro em D e passando por B se encontram nos pontos P e Q, que satisfazem\n\nm(AP̅)=m(PQ̅), m(BP̅)=m(AP̅)√(2+√(3)).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Determine o raio de cada circunferência.",
+                    "valor": 5.0,
+                    "resposta_esperada": "R_C = 2√3 cm e R_D = 6 cm",
+                    "resolucao_referencia": "Tome A na origem, AB no eixo horizontal e P = (u,h). As relações de comprimento dão h = 3 e u = 3√3. Iguale as distâncias de cada centro aos pontos da sua circunferência.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Determine a área da região comum ao interior das duas circunferências.",
+                    "valor": 5.0,
+                    "resposta_esperada": "10π − 12√3 cm²",
+                    "resolucao_referencia": "A corda comum delimita um segmento circular de 120° no círculo menor e outro de 60° no maior. A soma das áreas dos setores menos seus triângulos dá a área pedida.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

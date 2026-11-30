@@ -32,7 +32,7 @@
 
     <div class="cabecalho-provas-texto">
 
-        <span class="subtitulo-provas">ITA 2025</span>
+        <span class="subtitulo-provas">ITA {{ ano }}</span>
 
         <h1>Segunda fase</h1>
 
@@ -40,6 +40,9 @@
             Escolha a disciplina que deseja resolver.
             Você pode iniciar uma prova por disciplina ao dia e retomar uma tentativa que ainda esteja em andamento.
         </p>
+        {% if ano in (2023, 2024) %}
+            <p>Na aplicação oficial, Matemática e Química compartilharam quatro horas, assim como Física e Redação. No StudyHub, cada caderno é treinado separadamente.</p>
+        {% endif %}
 
     </div>
 
@@ -70,15 +73,10 @@
 
             <div class="informacoes-prova">
 
-                <p>
-                    <strong>Questões:</strong>
-                    {{ disciplina.questoes }}
-                </p>
-
-                <p>
-                    <strong>Duração:</strong>
-                    {{ disciplina.tempo }}
-                </p>
+                {% if disciplina.questoes %}
+                    <p><strong>Questões:</strong> {{ disciplina.questoes }}</p>
+                    <p><strong>Duração:</strong> {{ disciplina.tempo }}</p>
+                {% endif %}
 
                 <p>
                     {{ disciplina.descricao }}
@@ -88,10 +86,13 @@
 
             <div class="acoes-prova">
 
-                {% if disciplina.slug == "portugues" %}
+                {% if disciplina.tema_id %}
+                    <a href="{{ url_for('redacoes.escrever', tema_id=disciplina.tema_id) }}"
+                       class="botao-iniciar">Escrever redação</a>
+                {% elif disciplina.id_prova %}
 
                     <a
-                        href="{{ url_for('visualizar_prova', id_prova=4) }}"
+                        href="{{ url_for('visualizar_prova', id_prova=disciplina.id_prova) }}"
                         class="botao-iniciar"
                     >
                         Iniciar prova
@@ -102,7 +103,7 @@
                     <a
                         href="{{ url_for(
                             'visualizar_prova_ita_segunda_fase',
-                            disciplina=disciplina.slug
+                            disciplina=disciplina.slug, ano=ano
                         ) }}"
                         class="botao-iniciar"
                     >

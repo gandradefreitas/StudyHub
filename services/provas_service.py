@@ -2,6 +2,7 @@ from models.questao import Questao
 from models.prova import Prova
 
 import json
+from collections import Counter
 from pathlib import Path
 
 
@@ -70,6 +71,10 @@ def obter_prova(id_prova):
         total_questoes=catalogo.get("total_questoes", len(questoes)),
         questoes=questoes,
         questoes_anuladas=anuladas,
+        creditos_por_area=dict(Counter(
+            questao["area"] for questao in dados
+            if questao.get("anulada") and questao.get("credito_na_nota")
+        )),
     )
 
 

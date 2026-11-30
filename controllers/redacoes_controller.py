@@ -70,7 +70,8 @@ def escrever(tema_id):
             abort(400)
         texto = request.form.get("texto", "").strip()
         titulo = request.form.get("titulo", "").strip() if ita else ""
-        if texto and len(texto) <= 6000 and (not ita or 0 < len(titulo) <= 200):
+        titulo_valido = len(titulo) <= 200 and (titulo or tema.get("titulo_opcional"))
+        if texto and len(texto) <= 6000 and (not ita or titulo_valido):
             with conectar() as conexao:
                 envio_id = registrar_envio(
                     conexao, session["usuario_id"], tema["titulo"], tema["ano"],

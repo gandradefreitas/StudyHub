@@ -43,7 +43,8 @@
 
 
         <nav class="sh-atalhos" aria-label="Pratique outras modalidades">
-            <a href="{{ url_for('selecionar_provas_ita_segunda_fase') }}"><strong>ITA · Segunda fase</strong><span>Provas discursivas por disciplina</span></a>
+            <a href="{{ url_for('selecionar_provas_ita_segunda_fase', ano=2026) }}"><strong>ITA 2026 · Segunda fase</strong><span>Português e provas discursivas por disciplina</span></a>
+            <a href="{{ url_for('selecionar_provas_ita_segunda_fase') }}"><strong>ITA 2025 · Segunda fase</strong><span>Provas discursivas por disciplina</span></a>
             <a href="{{ url_for('pagina_notas') }}"><strong>Notas</strong><span>Consulte resultados e estimativas</span></a>
         </nav>
         <section class="lista-provas">
@@ -111,89 +112,36 @@
 
                 <div class="pasta-conteudo">
 
-                    <details class="pasta-ano">
-
-                        <summary class="pasta-ano-cabecalho">
-                            <span class="pasta-icone" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
-                            <span>2025</span>
-                            <span class="pasta-seta">⌄</span>
-                        </summary>
-
-                        <div class="provas-disponiveis">
-
-                            <!-- ITA - PRIMEIRA FASE -->
-
-                            {% for prova in provas %}
-
-                                {% if prova.tipo == "ITA" and prova.id != 4 %}
-
+                    {% for edicao in provas | selectattr('tipo', 'equalto', 'ITA') | groupby('ano') | reverse %}
+                        <details class="pasta-ano">
+                            <summary class="pasta-ano-cabecalho">
+                                <span class="pasta-icone" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+                                <span>{{ edicao.grouper }}</span>
+                                <span class="pasta-seta">⌄</span>
+                            </summary>
+                            <div class="provas-disponiveis">
+                                {% for prova in edicao.list if prova.dia == 'Primeira Fase' %}
                                     <article class="item-prova">
-
                                         <div class="item-prova-informacoes">
-
                                             <h3>{{ prova.nome }}</h3>
-
-                                            <p>
-                                                {{ prova.dia }}
-                                                ·
-                                                {{ prova.total_questoes }} questões
-                                            </p>
-
-                                            <p>
-                                                Duração: {{ prova.tempo }}
-                                            </p>
-
+                                            <p>{{ prova.dia }} · {{ prova.total_questoes }} questões</p>
+                                            <p>Duração: {{ prova.tempo }}</p>
                                         </div>
-
-                                        <a
-                                            href="{{ url_for(
-                                                'visualizar_prova',
-                                                id_prova=prova.id
-                                            ) }}"
-                                            class="botao-iniciar"
-                                        >
-                                            Iniciar
-                                        </a>
-
+                                        <a href="{{ url_for('visualizar_prova', id_prova=prova.id) }}"
+                                           class="botao-iniciar">Iniciar</a>
                                     </article>
-
-                                {% endif %}
-
-                            {% endfor %}
-
-
-                            <!-- ITA - SEGUNDA FASE -->
-                            <article class="item-prova">
-
-                                <div class="item-prova-informacoes">
-
-                                    <h3>Segunda fase</h3>
-
-                                    <p>
-                                        Provas discursivas de Matemática,
-                                        Física, Química e Português.
-                                    </p>
-
-                                    <p>
-                                        Responda digitando suas resoluções.
-                                    </p>
-
-                                </div>
-
-                                <a
-                                    href="{{ url_for(
-                                        'selecionar_provas_ita_segunda_fase'
-                                    ) }}"
-                                    class="botao-iniciar"
-                                >
-                                    Escolher disciplina
-                                </a>
-
-                            </article>
-
-                        </div>
-
-                    </details>
+                                {% endfor %}
+                                <article class="item-prova">
+                                    <div class="item-prova-informacoes">
+                                        <h3>Segunda fase</h3>
+                                        <p>Matemática, Física, Química e {{ 'Português' if edicao.list | selectattr('dia', 'equalto', 'Português') | list else 'Redação' }}</p>
+                                    </div>
+                                    <a href="{{ url_for('selecionar_provas_ita_segunda_fase', ano=edicao.grouper) }}"
+                                       class="botao-iniciar">Escolher disciplina</a>
+                                </article>
+                            </div>
+                        </details>
+                    {% endfor %}
 
                 </div>
 

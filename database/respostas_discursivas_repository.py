@@ -1,7 +1,7 @@
 from database.conexao import conectar
 
 
-# Limite das provas discursivas do ITA 2025, inclusive para envios tardios.
+# Limite das provas discursivas do ITA, inclusive para envios tardios.
 DURACAO_DISCURSIVA_SQL = """
     CASE
         WHEN status IN ('finalizada', 'corrigida')
@@ -632,7 +632,7 @@ def reivindicar_correcao_discursiva(tentativa_id=None, usuario_id=None):
             SET correcao_reivindicada_ate = CURRENT_TIMESTAMP + INTERVAL '10 minutes',
                 tentativas_correcao = tentativas_correcao + 1
             FROM candidata WHERE t.id = candidata.id
-            RETURNING t.id, t.usuario_id, t.disciplina, t.tentativas_correcao, t.correcao_reivindicada_ate
+            RETURNING t.id, t.usuario_id, t.ano, t.disciplina, t.tentativas_correcao, t.correcao_reivindicada_ate
         """, (MAX_TENTATIVAS, tentativa_id, tentativa_id, usuario_id, usuario_id)).fetchone()
 
 

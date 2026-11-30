@@ -1,0 +1,380 @@
+{
+    "instituicao": "ITA",
+    "ano": 2026,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Física",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Aceleração local da gravidade g = 10 m/s².",
+        "Permeabilidade magnética no vácuo μ₀ = 4π × 10⁻⁷ N/A²."
+    ],
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Física",
+            "enunciado": "Um trem de massa M desloca-se a uma velocidade constante v sobre trilhos horizontais. Para garantir a aderência em curvas, as rodas do trem possuem formato de tronco de cone regular com ângulo θ com a horizontal, conforme se observa na figura. Considerando que o raio de curvatura é muito maior que as dimensões do trem e que o eixo das rodas permanece na horizontal, calcule o raio de curvatura mínimo para que nenhuma das rodas perca o contato com o trilho nas seguintes situações:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2026-fase2-fisica-q01.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "quando o coeficiente de atrito estático entre as rodas e o trilho é μ;",
+                    "valor": 3.33,
+                    "resposta_esperada": "R_min = (v²/g)(cos θ − μ sen θ)/(sen θ + μ cos θ)",
+                    "resolucao_referencia": "No limite, a roda interna perde a normal. Compare as componentes centrípeta e vertical da reação do trilho externo, com atrito no limite μN.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "quando o atrito é desprezível;",
+                    "valor": 3.34,
+                    "resposta_esperada": "R_min = v²/(g tan θ)",
+                    "resolucao_referencia": "Ponha μ = 0 no balanço de forças. A inclinação da normal fornece a componente centrípeta.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "quando o coeficiente de atrito estático é μ e as rodas são cilíndricas.",
+                    "valor": 3.33,
+                    "resposta_esperada": "R_min = v²/(μg)",
+                    "resolucao_referencia": "Para θ = 0, a normal é vertical e a força centrípeta máxima é μMg.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Física",
+            "enunciado": "Uma barra rígida, homogênea e uniforme, de massa M e comprimento L, possui dois apoios fixos, A e B, que estão em contato com um plano inclinado que forma um ângulo θ com a horizontal. Os pontos de contato com o plano inclinado estão localizados a uma distância d de cada extremidade da barra, conforme ilustrado na figura. Um objeto de massa m está preso à barra a uma distância a da extremidade inferior. Para manter o equilíbrio, um contrapeso de massa m_c é acoplado a uma distância b da extremidade superior da barra. Admita que os apoios sofrem forças de atrito estático.\n\nConsiderando que a barra permanece em repouso, faça o que se pede nos itens a seguir, expressando as respostas em termos dos parâmetros dados (M, m, m_c, L, d, a, b, g, θ).",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2026-fase2-fisica-q02.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Determine o valor das forças normais exercidas sobre os apoios A e B.",
+                    "valor": 5.0,
+                    "resposta_esperada": "N_A = g cos θ [M(L/2−d)+m(L−a−d)+m_c(b−d)]/(L−2d); N_B = g cos θ [M(L/2−d)+m(a−d)+m_c(L−b−d)]/(L−2d)",
+                    "resolucao_referencia": "Projete os pesos perpendicularmente ao plano e faça o equilíbrio de torques em torno de cada apoio.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Calcule a força de atrito em cada apoio, que impeça o deslizamento da barra ao longo do plano.",
+                    "valor": 5.0,
+                    "resposta_esperada": "No limite com o mesmo coeficiente de atrito nos apoios, F_A = N_A tan θ e F_B = N_B tan θ, ambas para cima do plano. Sem essa hipótese, basta indicar que as forças individuais são indeterminadas e F_A + F_B = (M+m+m_c)g sen θ.",
+                    "resolucao_referencia": "O Farias Brito usa atrito máximo simultâneo com o mesmo coeficiente. Nesse caso os atritos são proporcionais às normais do item a. O equilíbrio sozinho determina a soma.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Física",
+            "enunciado": "Uma haste fina e homogênea de comprimento total L e massa M está presa a um pivô fixo, localizado a uma distância a de uma das extremidades, conforme a figura. A haste pode girar livremente em um plano vertical sob a ação da gravidade. Em determinado instante, ela gira com velocidade angular ω em torno do pivô, formando um ângulo θ com a vertical.\n\nDadas as considerações, calcule",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2026-fase2-fisica-q03.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a componente radial da força de reação exercida pelo pivô sobre a haste nesse instante, em função de M, L, a, θ, ω e g;",
+                    "valor": 5.0,
+                    "resposta_esperada": "R_radial = M[g cos θ + ω²(L/2−a)], tomando o sentido para o pivô como positivo",
+                    "resolucao_referencia": "O centro de massa dista L/2−a do pivô. Projete a resultante centrípeta no eixo longitudinal e some a contribuição gravitacional correspondente na reação.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o ângulo θ para que a componente radial da força de reação se anule, em função de M, L, a, ω e g.",
+                    "valor": 5.0,
+                    "resposta_esperada": "cos θ = −ω²(L−2a)/(2g), isto é, θ = arccos[−ω²(L−2a)/(2g)] para 0 ≤ θ ≤ π, se houver solução real. São equivalentes os ângulos que satisfazem esse cosseno.",
+                    "resolucao_referencia": "Anule a reação radial e escolha o ramo angular de acordo com a figura.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Física",
+            "enunciado": "Considere um objeto de massa m que descreve uma trajetória elíptica sob a influência de uma estrela de massa M (M ≫ m). Devido a instabilidades internas, ele se separa em duas partes de massas m₁ e m₂, com m₁=4 m₂. Em um determinado instante, as posições das massas m₁ e m₂ são, respectivamente, dadas por P₁=((3a)/4,b/4) e P₂=(a,y₂), em que a é o semieixo maior, b é o semieixo menor e os focos da elipse descrita originalmente por m estão no eixo x.\n\nConsiderando que a origem do sistema de coordenadas coincide com o centro da elipse, determine:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "y₂;",
+                    "valor": 5.0,
+                    "resposta_esperada": "y₂ = 2b ou y₂ = −4b",
+                    "resolucao_referencia": "Com m₁ = 4m₂, o centro de massa fica em (4a/5, (b+y₂)/5). Substitua as coordenadas na elipse.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a menor energia potencial gravitacional possível do sistema nesse instante.",
+                    "valor": 5.0,
+                    "resposta_esperada": "E_min = −GM(4m₂/d₁ + m₂/d₂), com c = √(a²−b²), d₁ = √[(3a/4−c)²+(b/4)²] e d₂ = √[(a−c)²+4b²].",
+                    "resolucao_referencia": "Sob a hipótese do enunciado, a menor energia ocorre com a estrela no foco (c,0) e y₂ = 2b, combinação que minimiza as distâncias às duas massas.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Física",
+            "enunciado": "Uma viga fina, cilíndrica, incompressível, maciça de cobre (massa molar M_(Cu)), de massa m, comprimento L e coeficiente de expansão térmica linear α, está posicionada verticalmente sobre o piso de um recipiente que contém um banho de água (calor específico c_(H₂O) e densidade ρ_(H₂O)) com volume V, inicialmente à temperatura ambiente de 20 °C. Sobre a extremidade superior da viga, é colocada uma massa M₁, que exerce uma força compressiva ao longo de seu eixo. Uma fonte de calor é então acionada, fornecendo energia ao banho até que sua temperatura atinja 90 °C. Nesse momento, a fonte de calor é desligada, e a massa M₁ é imediatamente substituída por uma massa menor, M₂. Com a fonte desligada e a massa reduzida, o sistema esfria e retorna à temperatura ambiente de 20 °C. Assim que essa temperatura é atingida, a massa M₁ é recolocada sobre a viga, e a fonte de calor é religada, reiniciando-se o ciclo. Admita que não há troca de calor de M₁ ou M₂ com o sistema.\n\nConsiderando válida a lei de Dulong-Petit: cᵥ=3R (calor específico molar) para sólidos cristalinos, em que R é a constante universal dos gases, determine",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "o trabalho total realizado em um ciclo;",
+                    "valor": 5.0,
+                    "resposta_esperada": "W = (M₁−M₂)gαL(70 K)",
+                    "resolucao_referencia": "A expansão eleva M₁ em ΔL = αLΔT e a contração abaixa M₂ pela mesma distância. A própria viga volta à altura inicial do centro de massa.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a eficiência da máquina térmica descrita.",
+                    "valor": 5.0,
+                    "resposta_esperada": "η = (M₁−M₂)gαL/[ρ_água V c_água + 3Rm/M_Cu + (M₁ + m/2)gαL]",
+                    "resolucao_referencia": "Divida o trabalho líquido pela energia de aquecimento. A entrada inclui o calor sensível da água e do cobre e a elevação de M₁ e do centro de massa da viga.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Física",
+            "enunciado": "Uma luneta astronômica é composta por duas lentes delgadas dispostas em um tubo: uma lente objetiva de distância focal f₁=+80 cm; e uma lente ocular de distância focal f₂=+5,0 cm.\n\nSabendo que, nesse equipamento, as imagens dos objetos celestes observadas são formadas a longas distâncias do observador, faça o que se pede nos itens a seguir.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Calcule o comprimento L do tubo que separa as lentes.",
+                    "valor": 3.33,
+                    "resposta_esperada": "L = 85 cm",
+                    "resolucao_referencia": "No ajuste para observação relaxada a distância entre as lentes é a soma das distâncias focais, 80 + 5 cm.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Calcule o aumento angular G da luneta para objetos a longas distâncias e indique a orientação da imagem.",
+                    "valor": 3.34,
+                    "resposta_esperada": "G = −16, imagem invertida",
+                    "resolucao_referencia": "O aumento angular da luneta de Kepler vale −f_objetiva/f_ocular.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Descreva a posição e o tipo de imagem conjugada pela luneta de um objeto localizado a 40 cm da lente objetiva. A imagem final é maior ou menor que o objeto?",
+                    "valor": 3.33,
+                    "resposta_esperada": "Imagem real, invertida e menor que o objeto, depois da ocular, a aproximadamente 5,16 cm dela. A descrição da posição depois da ocular, com as três características, também é suficiente.",
+                    "resolucao_referencia": "A objetiva forma imagem virtual a 80 cm antes dela. A ocular recebe esse objeto a 165 cm e forma imagem real a 165/32 cm, invertida e reduzida em relação ao objeto original.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Física",
+            "enunciado": "Um feixe cilíndrico e homogêneo de luz laser de intensidade I₀ incide sobre um sistema de N+1 polarizadores dispostos em sequência. O eixo de polarização de cada polarizador forma um ângulo β com o eixo de polarização do polarizador anterior, de modo que ϕ=Nβ é o ângulo entre o eixo de polarização do último polarizador e o do primeiro. O laser possui polarização paralela ao eixo do primeiro polarizador e, devido a reflexões e absorções, sua intensidade após a passagem por cada polarizador é igual a uma fração x daquela que seria obtida em um caso ideal.\n\nConsiderando P a potência registrada por um analisador após o feixe atravessar todo o sistema, determine, em termos de I₀, ϕ, x, N e P,",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a intensidade do feixe após passar pelo sistema;",
+                    "valor": 5.0,
+                    "resposta_esperada": "I = I₀ x^(N+1) cos^(2N)(φ/N)",
+                    "resolucao_referencia": "Há N+1 transmissões de fator x e N passos com diferença angular φ/N. Cada passo obedece à lei de Malus.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o raio do feixe.",
+                    "valor": 5.0,
+                    "resposta_esperada": "r = √[P/(π I₀ x^(N+1) cos^(2N)(φ/N))]",
+                    "resolucao_referencia": "A potência é o produto da intensidade final pela área transversal πr².",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Física",
+            "enunciado": "Um celular de massa 100 g e calor específico médio de 2,0 J/(g°C), com bateria de 2 Ah de capacidade de carga e tensão de 5,0 V, é carregado completamente em 20 min por um carregador indutivo dotado de um solenoide de 20 espiras por centímetro, seção transversal circular de raio 0,5 cm e comprimento 2 cm. O celular possui um solenoide idêntico que se acopla perfeitamente ao solenoide do carregador durante o carregamento. O carregamento é realizado por ciclos, em cada qual a bobina do carregador é percorrida por uma corrente elétrica que varia linearmente entre 0 e 14 A em um período de tempo ∆t, o que induz uma f.e.m. de módulo igual à tensão da bateria na bobina do celular, permanecendo constante durante todo o processo de carregamento. O processo de carregamento foi responsável pelo aumento da temperatura média do aparelho de 20 ºC para 50 ºC.\n\nConsiderando que a bateria estava totalmente descarregada no início do processo, determine",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "o mínimo valor possível da potência média, em watts, fornecida pelo carregador;",
+                    "valor": 5.0,
+                    "resposta_esperada": "35 W",
+                    "resolucao_referencia": "A bateria acumula 36 000 J e o aparelho absorve 6 000 J de calor. Divida 42 000 J por 1 200 s.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o máximo valor possível de ∆t em segundos.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Δt_max = 2,24 × 10⁻⁶ π² s ≈ 2,21 × 10⁻⁵ s",
+                    "resolucao_referencia": "Pela lei de Faraday, 5 = Nμ₀ nπr²(14/Δt). Use N = 40, n = 2000 m⁻¹ e r = 5 mm.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Física",
+            "enunciado": "Uma grade de difração está posicionada horizontalmente a 20 cm acima do solo, na qual incide luz solar perpendicularmente. No solo, a projeção do primeiro máximo de difração do laranja (600 nm) ocorre a 20 cm do ponto central.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a distância entre as ranhuras da grade de difração;",
+                    "valor": 5.0,
+                    "resposta_esperada": "d = 600√2 nm",
+                    "resolucao_referencia": "O primeiro máximo de 600 nm faz 45°. A condição de máximos é d sen θ = λ.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a distância do primeiro máximo de difração do violeta (400 nm) até o ponto central.",
+                    "valor": 5.0,
+                    "resposta_esperada": "20√(2/7) cm ≈ 10,69 cm",
+                    "resolucao_referencia": "Para 400 nm, sen θ = √2/3 e tan θ = √(2/7). Multiplique pela distância de 20 cm ao anteparo.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Física",
+            "enunciado": "Considere uma missão espacial cujo objetivo é coletar dados do sistema planetário da estrela Sirius, localizada a 8,6 anos-luz do nosso sistema Solar. Para tal, duas espaçonaves são lançadas da Terra de forma que atingem as fronteiras do sistema Solar ao mesmo instante t₀, para um observador na Terra, em trajetórias paralelas e velocidades constantes, v₁=0,8c e v₂=0,6c, em que c é a velocidade da luz. Assim que chega ao sistema planetário Sirius, a espaçonave 1 emite um sinal para a espaçonave 2.\n\nDada as considerações, determine",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "o tempo transcorrido na Terra, desde o instante t₀ até que a espaçonave 2 receba o sinal emitido pela espaçonave 1;",
+                    "valor": 5.0,
+                    "resposta_esperada": "12,09375 anos (aproximadamente 12,1 anos)",
+                    "resolucao_referencia": "No referencial terrestre a nave 1 leva 8,6/0,8 anos. Após a emissão, o sinal e a nave 2 fecham 2,15 anos-luz a 1,6c, acrescentando 1,34375 anos.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o tempo transcorrido para os astronautas da espaçonave 2, desde o instante t₀ até que recebam o sinal emitido pela espaçonave 1.",
+                    "valor": 5.0,
+                    "resposta_esperada": "9,675 anos (aproximadamente 9,7 anos)",
+                    "resolucao_referencia": "O intervalo próprio na segunda nave é 12,09375√(1−0,6²) anos.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

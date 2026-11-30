@@ -123,6 +123,9 @@
                             {% endif %}
                         </p>
                     {% endif %}
+                    {% if prova.creditos_por_area %}
+                        <p>A nota da primeira fase inclui o crédito oficial {{ 'para a questão anulada' if prova.creditos_por_area.values() | sum == 1 else 'para as questões anuladas' }}.</p>
+                    {% endif %}
                 </div>
 
                 <div class="status-prova">

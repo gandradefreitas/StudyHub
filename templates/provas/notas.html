@@ -77,14 +77,22 @@
 
     <details class="notas-secao">
         <summary class="notas-secao-titulo">ITA</summary>
-        <div class="notas-lista">
+        {% include "provas/componentes/notas_ita.html" %}
+        {% if ita_objetivas or ita_discursivas %}
+        <details class="notas-edicao">
+            <summary class="notas-tentativas-titulo">Tentativas registradas</summary>
+            <div class="notas-lista">
             {% for tentativa in ita_objetivas %}
                 {% set avaliacao = tentativa.avaliacao %}
                 <article class="notas-cartao{% if avaliacao and avaliacao.eliminado %} notas-eliminado{% endif %}">
                     <h3>{{ tentativa.prova }}</h3>
                     <p class="notas-data">{{ tentativa.data_realizacao }}</p>
                     {% if not tentativa.primeira_fase %}
-                        <p class="notas-valor">Aproveitamento <strong>{{ numero(tentativa.porcentagem) }}%</strong></p>
+                        {% if tentativa.nota_portugues is not none %}
+                            <p class="notas-valor">Português objetivo <strong>{{ tentativa.nota_portugues }}</strong> / 10</p>
+                        {% else %}
+                            <p class="notas-valor">Aproveitamento <strong>{{ numero(tentativa.porcentagem) }}%</strong></p>
+                        {% endif %}
                     {% elif not avaliacao %}
                         <p>Nota indisponível. O histórico guarda apenas o total de acertos.</p>
                     {% elif avaliacao.eliminado %}
@@ -93,12 +101,15 @@
                             {% if avaliacao.disciplinas_abaixo %}
                                 <li>Mínimo de 5 acertos por disciplina, incluindo Inglês. Abaixo do mínimo em {{ avaliacao.disciplinas_abaixo | join(', ') }}.</li>
                             {% endif %}
-                            {% if avaliacao.ciencias < 18 %}
-                                <li>Média mínima de 5,0. Foram {{ avaliacao.ciencias }} acertos em Matemática, Física e Química, de 18 necessários.</li>
+                            {% if avaliacao.ciencias < avaliacao.total_classificatorias // 2 %}
+                                <li>Média mínima de 5,0. Foram {{ avaliacao.ciencias }} acertos nas disciplinas classificatórias, de {{ avaliacao.total_classificatorias // 2 }} necessários.</li>
                             {% endif %}
                         </ul>
                     {% else %}
-                        <p class="notas-valor">Nota <strong>{{ ('%.4f' | format(avaliacao.nota)).rstrip('0').rstrip('.').replace('.', ',') }}</strong></p>
+                        <p class="notas-valor">Nota <strong>{{ tentativa.nota_primeira.rstrip('0').rstrip(',') }}</strong></p>
+                    {% endif %}
+                    {% if avaliacao and tentativa.creditos_por_area %}
+                        <p>A nota inclui o crédito oficial {{ 'da questão anulada' if tentativa.creditos_por_area.values() | sum == 1 else 'das questões anuladas' }}.</p>
                     {% endif %}
                 </article>
             {% endfor %}
@@ -114,9 +125,8 @@
                     {% endif %}
                 </article>
             {% endfor %}
-        </div>
-        {% if not ita_objetivas and not ita_discursivas %}
-            <p class="notas-cartao">As tentativas do ITA aparecerão aqui depois que você concluir uma prova.</p>
+            </div>
+        </details>
         {% endif %}
     </details>
 </div>

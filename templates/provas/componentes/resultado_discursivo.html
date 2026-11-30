@@ -9,6 +9,9 @@
         <h1>Resultado — {{ tentativa.disciplina }}</h1>
 
         <p>{{ tentativa.fase }}</p>
+        {% if tentativa.ano == 2026 %}
+            <p>Gabarito de referência do StudyHub para treino.</p>
+        {% endif %}
 
     </header>
 
@@ -62,7 +65,7 @@
             {% set pacote = tentativa.resultado_correcao %}
             {% if tentativa.pode_tentar_correcao %}
                 <p>As tentativas automáticas de correção se esgotaram.</p>
-                <form method="post" action="{{ url_for('tentar_correcao_discursiva', tentativa_id=tentativa.id) }}">
+                <form method="post" action="{{ url_for('tentar_correcao_discursiva', tentativa_id=tentativa.id, ano=tentativa.ano) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="botao-repetir-correcao">Tentar correção novamente</button>
                 </form>
@@ -217,7 +220,7 @@
         </p>
 
         <p>
-            <a href="{{ url_for('selecionar_provas_ita_segunda_fase') }}" class="botao-navegacao-discursiva"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i>
+            <a href="{{ url_for('selecionar_provas_ita_segunda_fase', ano=tentativa.ano) }}" class="botao-navegacao-discursiva"><i class="bi bi-arrow-left-circle" aria-hidden="true"></i>
                 Voltar às provas do ITA
             </a>
         </p>

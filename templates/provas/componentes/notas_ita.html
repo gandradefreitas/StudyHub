@@ -1,0 +1,118 @@
+{% macro grupos_de_cortes(grupos) %}
+    {% for grupo in grupos %}
+        {% if grupos | length > 1 %}<h4>{{ grupo.grupo }}</h4>{% endif %}
+        {{ lista_cortes(grupo.itens) }}
+    {% endfor %}
+{% endmacro %}
+
+{% macro lista_cortes(cortes) %}
+    <dl class="notas-cortes">
+        {% for item in cortes %}
+            <div>
+                <dt>{{ item.categoria }}</dt>
+                <dd><strong>{{ item.corte }}</strong>
+                    {% if item.atingiu is not none %}
+                        <span>{{ 'Atingiu o corte' if item.atingiu else 'Abaixo do corte' }}</span>
+                    {% endif %}
+                </dd>
+            </div>
+        {% endfor %}
+    </dl>
+{% endmacro %}
+
+{% macro linha_etapa(parte, ano, tipo) %}
+    {% set tentativa = parte.tentativa %}
+    <li class="notas-etapa">
+        <div>
+            <strong>{{ parte.nome }}</strong>
+            {% if tipo == 'primeira' and parte.valor is not none %}
+                <small>{{ tentativa.avaliacao.ciencias }}/{{ tentativa.avaliacao.total_classificatorias }} acertos nas disciplinas classificatórias</small>
+                <small>{% for area, acertos in tentativa.avaliacao.acertos_por_area.items() %}{{ area }} {{ acertos }}/12{% if not loop.last %} · {% endif %}{% endfor %}</small>
+            {% elif tipo == 'objetiva' and parte.valor is not none %}
+                <small>{{ tentativa.acertos }}/15 acertos</small>
+            {% endif %}
+        </div>
+        <div class="notas-etapa-acoes">
+            {% if parte.valor is not none %}<strong>{{ parte.valor }}</strong>
+            {% else %}<span>{{ parte.pendencia or 'Pendente' }}</span>{% endif %}
+            {% if tentativa and (parte.valor is not none or tipo in ('discursiva', 'redacao')) %}
+                {% if tipo == 'discursiva' %}{% set destino = url_for('visualizar_resultado_discursivo', ano=ano, tentativa_id=tentativa.id) %}
+                {% elif tipo == 'redacao' %}{% set destino = url_for('redacoes.resultado', envio_id=tentativa.id) %}
+                {% else %}{% set destino = url_for('visualizar_resultado_historico', resultado_id=tentativa.id) %}{% endif %}
+                <a href="{{ destino }}" aria-label="Ver resultado de {{ parte.nome }} · ITA {{ ano }}">Ver resultado</a>
+            {% else %}
+                <a href="{{ url_for(parte.acao, **parte.parametros) }}" aria-label="Fazer {{ parte.nome }} · ITA {{ ano }}">{{ 'Fazer redação' if tipo == 'redacao' else 'Ir às provas' if tipo == 'discursiva' else 'Fazer prova' }}</a>
+            {% endif %}
+        </div>
+    </li>
+{% endmacro %}
+
+<p class="notas-ita-intro">As notas vão de 0 a 10. Para cada etapa, vale a tentativa mais recente com nota disponível. As discursivas e a redação usam as correções estimadas do StudyHub. Os cortes servem como referência histórica.</p>
+{% for edicao in ita_edicoes %}
+    <details class="notas-cartao notas-edicao" id="ita-{{ edicao.ano }}">
+        <summary>
+            <strong>ITA {{ edicao.ano }}</strong> <span>{{ edicao.concluidas }} de {{ edicao.total }} etapas com nota</span>
+            {% if edicao.media is not none %}<span>· Média {{ edicao.media }}</span>{% endif %}
+        </summary>
+        <div class="notas-edicao-conteudo">
+            <div class="notas-ita-media{% if edicao.avisos %} notas-eliminado{% endif %}">
+                <h3>Média geral simulada</h3>
+                {% if edicao.media is not none %}
+                    <p><strong class="notas-ita-media-valor">{{ edicao.media }}</strong> / 10</p>
+                    <p>{{ 'Abaixo dos requisitos do edital' if edicao.avisos else 'Atende aos mínimos do edital' }}</p>
+                {% else %}
+                    <p>A média ficará disponível quando as {{ edicao.total }} etapas tiverem nota.</p>
+                {% endif %}
+                {% if edicao.avisos %}
+                    <ul class="notas-ita-avisos" aria-label="Requisitos do edital abaixo do mínimo">
+                        {% for aviso in edicao.avisos %}<li>{{ aviso }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <section aria-labelledby="ita-primeira-{{ edicao.ano }}">
+                <h3 id="ita-primeira-{{ edicao.ano }}">1ª fase <small>20% da média geral</small></h3>
+                <ul class="notas-etapas">{{ linha_etapa(edicao.primeira, edicao.ano, 'primeira') }}</ul>
+                <h4>Corte para avançar à 2ª fase</h4>
+                {{ grupos_de_cortes(edicao.cortes_primeira) }}
+            </section>
+
+            <section aria-labelledby="ita-segunda-{{ edicao.ano }}">
+                <h3 id="ita-segunda-{{ edicao.ano }}">2ª fase <small>20% por disciplina</small></h3>
+                <ul class="notas-etapas">
+                    {% for parte in edicao.segunda %}
+                        {{ linha_etapa(parte, edicao.ano, parte.tipo) }}
+                    {% endfor %}
+                </ul>
+                {% if edicao.tem_portugues_segunda %}
+                    <p class="notas-portugues"><strong>Nota de Português</strong> <span>{{ edicao.portugues or 'Aguardando objetiva e redação' }}</span></p>
+                {% endif %}
+            </section>
+
+            <section aria-labelledby="ita-corte-{{ edicao.ano }}">
+                <h3 id="ita-corte-{{ edicao.ano }}">Corte final <small>{{ edicao.chamada }}{% if edicao.cortes_finais | length == 1 %} · vagas unificadas{% endif %}</small></h3>
+                {{ grupos_de_cortes(edicao.cortes_finais) }}
+            </section>
+            <p class="notas-fonte"><a href="{{ edicao.edital or ('https://www.vestibular.ita.br/instrucoes/edital_' ~ edicao.ano ~ ('_retificado' if edicao.ano == 2026 else '') ~ '.pdf') }}">Edital ITA {{ edicao.ano }}</a> · <a href="{{ edicao.fonte_corte_primeira or ('https://www.vestibular.ita.br/notas/' ~ edicao.ano ~ '_notas_1f_completo.htm') }}">Corte da 1ª fase</a> · <a href="https://www.vestibular.ita.br/estatisticas.htm">Cortes finais publicados pelo ITA</a></p>
+        </div>
+    </details>
+{% endfor %}
+
+<details class="notas-cartao notas-edicao">
+    <summary><strong>Histórico de cortes finais</strong> <span>2020 a 2026</span></summary>
+    <div class="notas-edicao-conteudo">
+        <div class="notas-tabela" role="region" aria-label="Cortes finais do ITA de 2020 a 2026" tabindex="0">
+            <table>
+                <thead><tr><th scope="col">Edição</th><th scope="col">Vagas</th><th scope="col">Ampla concorrência</th><th scope="col">Cota racial</th><th scope="col">Chamada</th></tr></thead>
+                <tbody>
+                {% for ano, (chamada, grupos) in ita_cortes.items() %}
+                    {% for grupo, ampla, cota in grupos %}
+                        <tr><th scope="row">{{ ano }}</th><td>{{ grupo }}</td><td>{{ ampla }}</td><td>{{ cota }}</td><td>{{ chamada }}</td></tr>
+                    {% endfor %}
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="notas-fonte">Optantes e não optantes referem-se à opção pela carreira militar. <a href="https://www.vestibular.ita.br/estatisticas.htm">Estatísticas oficiais do vestibular</a></p>
+    </div>
+</details>

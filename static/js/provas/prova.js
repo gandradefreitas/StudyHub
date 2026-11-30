@@ -310,7 +310,6 @@ function carregarConteudoQuestao(questao) {
 
 
         containerImagem.appendChild(imagem);
-
         container.appendChild(containerImagem);
 
     }

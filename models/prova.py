@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from models.questao import Questao
 
 @dataclass
@@ -21,3 +21,4 @@ class Prova:
     questoes: list[Questao]
 
     questoes_anuladas: tuple[int, ...] = ()
+    creditos_por_area: dict[str, int] = field(default_factory=dict)

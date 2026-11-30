@@ -114,6 +114,10 @@ from database.idiomas_repository import obter_progresso
 from services.configuracoes import definir_senha_usuario
 from services.dashboard_service import carregar_dashboard
 from services.notas_service import carregar_notas
+from services.redacoes_service import PROPOSTAS_OFICIAIS_ITA
+from services.provas_discursivas_service import (
+    DISCIPLINAS_ITA_DISCURSIVAS, EDICOES_ITA_DISCURSIVAS,
+)
 from services.provas_service import (
     obter_prova,
     listar_provas,
@@ -698,38 +702,44 @@ def pagina_provas():
 
 
 # ============================================================
-# ITA 2025 — SEGUNDA FASE DISCURSIVA
+# ITA — SEGUNDA FASE DISCURSIVA
 # ============================================================
 
-DISCIPLINAS_ITA_SEGUNDA_FASE = {
-    "matematica": "Matemática",
-    "fisica": "Física",
-    "quimica": "Química",
-}
+
+def obter_disciplina_ita(slug, ano):
+    if ano not in EDICOES_ITA_DISCURSIVAS or slug not in DISCIPLINAS_ITA_DISCURSIVAS:
+        abort(404)
+    return DISCIPLINAS_ITA_DISCURSIVAS[slug]
 
 
-def obter_disciplina_ita(slug):
-    return DISCIPLINAS_ITA_SEGUNDA_FASE.get(slug)
-
-
-def redirecionar_prova_ita(slug):
+def redirecionar_prova_ita(slug, ano):
     return redirect(
         url_for(
             "visualizar_prova_ita_segunda_fase",
-            disciplina=slug,
+            disciplina=slug, ano=ano,
         )
     )
 
 
 # ============================================================
-# ITA 2025 — SELEÇÃO DA SEGUNDA FASE
+# ITA — SELEÇÃO DA SEGUNDA FASE
 # ============================================================
 
-@app.route("/provas/ita/2025/segunda-fase")
-def selecionar_provas_ita_segunda_fase():
+@app.route("/provas/ita/2025/segunda-fase", defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase")
+def selecionar_provas_ita_segunda_fase(ano):
 
     if "usuario_id" not in session:
         return redirect(url_for("pagina_login"))
+
+    if ano not in EDICOES_ITA_DISCURSIVAS:
+        abort(404)
+
+    portuguesa = next(
+        (prova for prova in listar_provas()
+         if prova["tipo"] == "ITA" and prova["ano"] == ano and prova["dia"] == "Português"),
+        None,
+    )
 
     disciplinas = [
         {
@@ -765,46 +775,51 @@ def selecionar_provas_ita_segunda_fase():
                 "e justificativas quando necessários."
             ),
         },
-        {
+    ]
+    if portuguesa is not None:
+        disciplinas.append({
             "nome": "Português",
             "slug": "portugues",
             "tipo": "Objetiva",
-            "questoes": 20,
+            "questoes": portuguesa["total_questoes"],
+            "id_prova": portuguesa["id"],
             "tempo": "4 horas",
-            "descricao": (
-                "Responda às questões objetivas "
-                "de Língua Portuguesa."
-            ),
-        },
-    ]
+            "descricao": "Responda às questões objetivas de Língua Portuguesa.",
+        })
+    else:
+        disciplinas.append({
+            "nome": "Redação",
+            "slug": "redacao",
+            "tipo": "Redação",
+            "tema_id": PROPOSTAS_OFICIAIS_ITA[ano],
+            "descricao": "Escreva sobre o tema oficial da edição.",
+        })
 
     return render_template(
         "provas/ita_segunda_fase.html",
         disciplinas=disciplinas,
-        titulo="ITA 2025 — Segunda Fase",
+        ano=ano,
+        titulo=f"ITA {ano} — Segunda Fase",
         classe_body="sidebar-toggle",
     )
 
-@app.route(
-    "/provas/ita/2025/segunda-fase/<disciplina>"
-)
-def visualizar_prova_ita_segunda_fase(disciplina):
+@app.route("/provas/ita/2025/segunda-fase/<disciplina>", defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase/<disciplina>")
+def visualizar_prova_ita_segunda_fase(disciplina, ano):
 
     if "usuario_id" not in session:
         return redirect(url_for("pagina_login"))
 
-    nome_disciplina = obter_disciplina_ita(disciplina)
-
-    if nome_disciplina is None:
-        abort(404)
+    nome_disciplina = obter_disciplina_ita(disciplina, ano)
 
     usuario_id = session["usuario_id"]
 
-    prova = carregar_prova_ita_segunda_fase(disciplina)
+    prova = carregar_prova_ita_segunda_fase(disciplina, ano=ano)
 
     tentativa_id, respostas, status = preparar_tentativa_discursiva(
         usuario_id=usuario_id,
         disciplina=nome_disciplina,
+        ano=ano,
     )
 
     if tentativa_id is None and status == "limite_diario":
@@ -813,7 +828,7 @@ def visualizar_prova_ita_segunda_fase(disciplina):
             "Você poderá iniciar outra amanhã.",
             "warning",
         )
-        return redirect(url_for("selecionar_provas_ita_segunda_fase"))
+        return redirect(url_for("selecionar_provas_ita_segunda_fase", ano=ano))
 
     tempo_restante_segundos = 0
     if status == "em_andamento":
@@ -851,16 +866,14 @@ def visualizar_prova_ita_segunda_fase(disciplina):
         status=status,
         tempo_restante_segundos=tempo_restante_segundos,
         disciplina_slug=disciplina,
-        titulo=f"ITA 2025 — Segunda Fase — {nome_disciplina}",
+        titulo=f"ITA {ano} — Segunda Fase — {nome_disciplina}",
         classe_body="sidebar-toggle",
     )
 
 
-@app.route(
-    "/provas/ita/2025/segunda-fase/<disciplina>/salvar",
-    methods=["POST"],
-)
-def salvar_prova_ita_segunda_fase(disciplina):
+@app.route("/provas/ita/2025/segunda-fase/<disciplina>/salvar", methods=["POST"], defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase/<disciplina>/salvar", methods=["POST"])
+def salvar_prova_ita_segunda_fase(disciplina, ano):
 
     ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
     usuario_id = session.get("usuario_id")
@@ -870,10 +883,7 @@ def salvar_prova_ita_segunda_fase(disciplina):
             return jsonify(status="erro", mensagem="Sua sessão expirou. Entre novamente para salvar as respostas."), 401
         return redirect(url_for("pagina_login"))
 
-    nome_disciplina = obter_disciplina_ita(disciplina)
-
-    if nome_disciplina is None:
-        abort(404)
+    obter_disciplina_ita(disciplina, ano)
 
     tentativa_id = request.form.get("tentativa_id", type=int)
 
@@ -881,9 +891,9 @@ def salvar_prova_ita_segunda_fase(disciplina):
         if ajax:
             return jsonify(status="erro", mensagem="Não foi possível identificar sua tentativa."), 400
         flash("Não foi possível identificar sua tentativa.", "error")
-        return redirecionar_prova_ita(disciplina)
+        return redirecionar_prova_ita(disciplina, ano)
 
-    prova = carregar_prova_ita_segunda_fase(disciplina)
+    prova = carregar_prova_ita_segunda_fase(disciplina, ano=ano)
 
     try:
         salvar_respostas_tentativa(
@@ -893,20 +903,19 @@ def salvar_prova_ita_segunda_fase(disciplina):
         if ajax:
             return jsonify(status="erro", mensagem=str(erro)), 400
         flash(str(erro), "error")
-        return redirecionar_prova_ita(disciplina)
+        return redirecionar_prova_ita(disciplina, ano)
 
     if ajax:
         return jsonify(status="ok")
 
     flash("Respostas salvas com sucesso!", "success")
 
-    return redirecionar_prova_ita(disciplina)
+    return redirecionar_prova_ita(disciplina, ano)
 
 
-@app.route(
-    "/provas/ita/2025/segunda-fase/resultado/<int:tentativa_id>"
-)
-def visualizar_resultado_discursivo(tentativa_id):
+@app.route("/provas/ita/2025/segunda-fase/resultado/<int:tentativa_id>", defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase/resultado/<int:tentativa_id>")
+def visualizar_resultado_discursivo(tentativa_id, ano):
 
     usuario_id = session.get("usuario_id")
 
@@ -918,7 +927,7 @@ def visualizar_resultado_discursivo(tentativa_id):
         usuario_id=usuario_id,
     )
 
-    if tentativa is None:
+    if tentativa is None or tentativa["ano"] != ano:
         abort(404)
 
     respostas = obter_respostas(tentativa_id)
@@ -938,10 +947,10 @@ def visualizar_resultado_discursivo(tentativa_id):
     pacote = tentativa.get("resultado_correcao") or {}
     if pacote.get("modo_correcao") == "resposta_final" and pacote.get("correcao"):
         disciplina_slug = next(
-            slug for slug, nome in DISCIPLINAS_ITA_SEGUNDA_FASE.items()
+            slug for slug, nome in DISCIPLINAS_ITA_DISCURSIVAS.items()
             if nome == tentativa["disciplina"]
         )
-        prova = carregar_prova_ita_segunda_fase(disciplina_slug)
+        prova = carregar_prova_ita_segunda_fase(disciplina_slug, ano=tentativa["ano"])
         respostas_esperadas = {
             f"Q{questao.numero}{str(item.letra or '').strip()}": item.resposta_esperada
             for questao in prova.questoes
@@ -959,37 +968,30 @@ def visualizar_resultado_discursivo(tentativa_id):
     )
 
 
-@app.route(
-    "/provas/ita/2025/segunda-fase/resultado/<int:tentativa_id>/tentar-correcao",
-    methods=["POST"],
-)
-def tentar_correcao_discursiva(tentativa_id):
+@app.route("/provas/ita/2025/segunda-fase/resultado/<int:tentativa_id>/tentar-correcao", methods=["POST"], defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase/resultado/<int:tentativa_id>/tentar-correcao", methods=["POST"])
+def tentar_correcao_discursiva(tentativa_id, ano):
     usuario_id = session.get("usuario_id")
     if not usuario_id:
         return redirect(url_for("pagina_login"))
 
     tentativa = obter_tentativa_discursiva_por_id(tentativa_id, usuario_id)
-    if tentativa is None:
+    if tentativa is None or tentativa["ano"] != ano:
         abort(404)
     if reagendar_correcao_discursiva(tentativa_id, usuario_id):
         flash("A prova foi reenviada para a fila de correção.", "info")
-    return redirect(url_for("visualizar_resultado_discursivo", tentativa_id=tentativa_id))
+    return redirect(url_for("visualizar_resultado_discursivo", tentativa_id=tentativa_id, ano=ano))
 
-@app.route(
-    "/provas/ita/2025/segunda-fase/<disciplina>/finalizar",
-    methods=["POST"],
-)
-def finalizar_prova_ita_segunda_fase(disciplina):
+@app.route("/provas/ita/2025/segunda-fase/<disciplina>/finalizar", methods=["POST"], defaults={"ano": 2025})
+@app.route("/provas/ita/<int:ano>/segunda-fase/<disciplina>/finalizar", methods=["POST"])
+def finalizar_prova_ita_segunda_fase(disciplina, ano):
 
     usuario_id = session.get("usuario_id")
 
     if not usuario_id:
         return redirect(url_for("pagina_login"))
 
-    nome_disciplina = obter_disciplina_ita(disciplina)
-
-    if nome_disciplina is None:
-        abort(404)
+    obter_disciplina_ita(disciplina, ano)
 
     tentativa_id = request.form.get("tentativa_id", type=int)
 
@@ -998,16 +1000,16 @@ def finalizar_prova_ita_segunda_fase(disciplina):
             "Não foi possível identificar sua tentativa.",
             "error",
         )
-        return redirecionar_prova_ita(disciplina)
+        return redirecionar_prova_ita(disciplina, ano)
 
-    prova = carregar_prova_ita_segunda_fase(disciplina)
+    prova = carregar_prova_ita_segunda_fase(disciplina, ano=ano)
     try:
         salvar_respostas_tentativa(
             tentativa_id, usuario_id, prova, request.form, finalizar=True
         )
     except ValueError as erro:
         flash(str(erro), "error")
-        return redirecionar_prova_ita(disciplina)
+        return redirecionar_prova_ita(disciplina, ano)
 
     flash("Prova finalizada. A correção será processada pelo StudyHub.", "success")
 
@@ -1015,6 +1017,7 @@ def finalizar_prova_ita_segunda_fase(disciplina):
         url_for(
             "visualizar_resultado_discursivo",
             tentativa_id=tentativa_id,
+            ano=ano,
         )
     )
 
@@ -1641,7 +1644,7 @@ def pagina_notas():
         "provas/notas.html",
         usuario=obter_usuario_por_id(usuario_id),
         classe_body="sidebar-toggle",
-        **carregar_notas(usuario_id),
+        **carregar_notas(usuario_id, listar_envios(usuario_id)),
     )
 
 

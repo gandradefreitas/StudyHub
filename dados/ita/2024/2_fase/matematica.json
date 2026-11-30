@@ -1,0 +1,226 @@
+{
+    "instituicao": "ITA",
+    "ano": 2024,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Matemática",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Considere coordenadas cartesianas, salvo indicação contrária. ℕ = {1, 2, 3, …}. ℝ e ℂ designam os números reais e complexos.",
+        "i² = −1. Mₖ,ₙ(ℝ) é o conjunto de matrizes reais k × n, e Mₙ(ℝ), o de matrizes reais quadradas de ordem n.",
+        "m(AB) é o comprimento do segmento AB, e Aᵀ é a transposta de A."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=141",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Matemática",
+            "enunciado": "Sejam (aₙ) uma progressão aritmética e (bₙ) uma progressão geométrica. Se a razão de (aₙ) é r, r ≠ 0, a razão de (bₙ) é q = 1/r, a₁ = b₁ = 4 e a₁ + a₂ + a₃ + a₄ + a₅ = 50/3, determine n de modo que a soma dos n primeiros termos da progressão geométrica seja igual a −80.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "n = 4",
+                    "resolucao_referencia": "A soma da PA dá 20 + 10r = 50/3 e, portanto, q = −3. Da soma da PG, 1 − (−3)ⁿ = −80.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Matemática",
+            "enunciado": "Quatro cidades A, B, C e D estão ligadas por seis pontes distintas da seguinte maneira:\n\nUma ponte liga A e B; uma ponte liga A e C; uma ponte liga B e C; duas pontes ligam B e D; uma ponte liga C e D.\n\nQuantos caminhos são possíveis ligando todas as cidades e passando por todas as pontes uma única vez, sabendo que é permitido passar em uma mesma cidade mais de uma vez?",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "32 caminhos",
+                    "resolucao_referencia": "Os extremos da trilha euleriana são C e D. Há oito sequências de cidades em cada sentido e duas escolhas de ordem para distinguir as pontes BD.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Matemática",
+            "enunciado": "Determine todos os valores reais de x para os quais |log₁⁄₂ |x|| + |log₂ |x|| < 4.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "x ∈ (−4, −1/4) ∪ (1/4, 4)",
+                    "resolucao_referencia": "Os módulos dos dois logaritmos são iguais. Assim, |log₂ |x|| < 2 e 1/4 < |x| < 4.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Matemática",
+            "enunciado": "Dada uma matriz simétrica A ∈ Mₙ(ℝ), dizemos que A é definida positiva se XᵀAX = [y], com y > 0, para toda X ∈ Mₙ,₁(ℝ) que tem ao menos uma entrada não nula. Encontre todos os possíveis valores de b ∈ ℝ tais que A = [[1, b], [b, 1]] seja definida positiva.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "−1 < b < 1",
+                    "resolucao_referencia": "A forma quadrática tem autovalores 1 + b e 1 − b. Ambos devem ser estritamente positivos.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Matemática",
+            "enunciado": "Encontre as raízes do polinômio p(x) = x⁴ − 4x³ + 9x² − 10x − 14, sabendo que vale a relação p(1 + x) = p(1 − x), para todo x ∈ ℂ.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "1 + √3, 1 − √3, 1 + i√6 e 1 − i√6",
+                    "resolucao_referencia": "Com y = x − 1, o polinômio fatoriza como (y² − 3)(y² + 6).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Matemática",
+            "enunciado": "O sólido S é formado pela união de dois paralelepípedos retângulos congruentes, com posição e medidas conforme a figura. Seja AB um segmento de reta completamente contido em S que contém um dos vértices de S. Encontre o maior valor possível de m(AB).",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-matematica-q06.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "√103,04 = 4√161/5 ≈ 10,15",
+                    "resolucao_referencia": "A maior projeção sobre a vista frontal liga o extremo inferior ao lado alto, tocando o canto interno. A diferença de alturas é 24/5 e a horizontal é 8. A profundidade acrescenta 4² ao quadrado do comprimento.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Matemática",
+            "enunciado": "Determine a equação da circunferência de maior raio que é tangente ao eixo y e passa pelos pontos (1, 4) e (3, 6).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "(x − (4 + √6))² + (y − (3 − √6))² = (4 + √6)²",
+                    "resolucao_referencia": "O centro (r, 7 − r) fica na mediatriz e dista r do eixo y. O ponto (1, 4) impõe r² − 8r + 10 = 0. Escolhe-se a maior raiz.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Matemática",
+            "enunciado": "Considere a parábola de equação y = 4x − x² com vértice no ponto V. Seja T o trapézio PABV, onde P = (0, 0), A é um ponto com abscissa no intervalo [2, 4] e ordenada nula e B é um ponto na parábola com ordenada positiva. Sabendo que m(AB) = 7√5/8, determine a área de T.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "483/64",
+                    "resolucao_referencia": "O paralelismo AB ∥ PV dá B = (7/2, 7/4) e A = (21/8, 0). A altura do trapézio é a distância de A à reta y = 2x, e as bases medem 2√5 e 7√5/8.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Matemática",
+            "enunciado": "Seja z = 1 + ai uma raiz do polinômio p(x) = x⁴ + 10x² + mx + 29, onde a e m são números reais. Determine a área do quadrilátero cujos vértices são as quatro raízes complexas de p(x) no plano de Argand-Gauss.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "4√5",
+                    "resolucao_referencia": "As raízes conjugadas têm partes reais 1 e −1. Pelas relações de Viète, suas alturas positivas são √5 + 1 e √5 − 1. A distância entre as bases verticais do trapézio é 2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Matemática",
+            "enunciado": "Sabendo que tan(α + β) = −2 e sen(α) = (4 − √5) sen(β) para α, β ∈ (0, π/2), calcule tan((α + β)/2), tan((α − β)/2) e a razão tan((α − β)/2) / tan((α + β)/2).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "(1 + √5)/2, √5/5 e (5 − √5)/10, respectivamente",
+                    "resolucao_referencia": "A fórmula do arco duplo dá a primeira tangente pela raiz positiva. As fórmulas de soma e diferença de senos dão a razão (3 − √5)/(5 − √5), da qual segue a segunda tangente.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -424,6 +424,7 @@ ENUNCIADO
 ========================================================= */
 
 .questao-discursiva-enunciado {
+    white-space: pre-line;
     margin-bottom: 1.5rem;
     color: var(--cor-texto);
     font-size: 1rem;
@@ -457,6 +458,7 @@ ITEM DA QUESTÃO
 }
 
 .item-discursivo > p {
+    white-space: pre-line;
     margin: 0 0 1.25rem;
     color: var(--cor-texto-secundario);
     font-size: 0.95rem;

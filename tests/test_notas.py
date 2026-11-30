@@ -193,3 +193,355 @@ def test_enem_2026_dia2_classifica_e_exclui_a_anulada(app_de_teste, dados_discur
             with conectar() as banco:
                 banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
                 banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+
+def test_enem_2024_dia1_carrega_os_dois_idiomas_e_corrige(app_de_teste, dados_discursivos):
+    from tests.test_protecao_contas import identificar_tentativa
+
+    usuario, _ = dados_discursivos["usuarios"]
+    prova = obter_prova(7)
+    assert prova.total_questoes == 90
+    assert len(prova.questoes) == 95
+    assert all(q.habilidade and q.competencia and q.dificuldade for q in prova.questoes)
+    for idioma, gabarito in (("ingles", "CAAAE"), ("espanhol", "CDDDA")):
+        questoes = [q for q in prova.questoes if not q.lingua or q.lingua == idioma]
+        assert [q.numero for q in questoes] == list(range(1, 91))
+        assert "".join("ABCDE"[q.resposta] for q in questoes[:5]) == gabarito
+
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            assert 'href="/provas/7"' in cliente.get("/provas").get_data(as_text=True)
+            pagina = cliente.get("/provas/7")
+            assert pagina.status_code == 200
+            assert "ENEM 2024" in pagina.get_data(as_text=True)
+            resposta = cliente.post("/provas/resultado", json={
+                "prova_id": 7, "tentativa_id": identificar_tentativa(pagina), "lingua": "ingles",
+                "questoes": [{"numero": numero} for numero in range(1, 91)],
+                "respostas": {"1": 1, "2": 0, "90": 2},
+            })
+            assert resposta.status_code == 200, resposta.json
+            html = cliente.get("/provas/resultado").get_data(as_text=True)
+            imagem = "https://res.cloudinary.com/nwfhf2sc/image/upload/enem2024-d1-q01-ingles.png"
+            assert f'src="{imagem}"' in html
+            with conectar() as banco:
+                registro = banco.execute("""
+                    SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                    WHERE usuario_id = %s AND prova_id = 7
+                """, (usuario,)).fetchone()
+                assert registro == {"acertos": 2, "erros": 1, "nao_respondidas": 87, "total": 90}
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+def test_enem_2024_dia2_classifica_e_exclui_a_anulada(app_de_teste, dados_discursivos):
+    from services.provas_service import carregar_questoes
+    from tests.test_protecao_contas import identificar_tentativa
+
+    usuario, _ = dados_discursivos["usuarios"]
+    dados = carregar_questoes("enem/2024_dia2.json")
+    prova = obter_prova(8)
+    assert [q["numero"] for q in dados] == list(range(91, 181))
+    assert dados[129 - 91]["resposta"] is None
+    assert all(q["habilidade"] and q["competencia"] and q["dificuldade"] for q in dados)
+    assert prova.questoes_anuladas == (129,)
+    assert prova.total_questoes == len(prova.questoes) == 89
+    assert Counter(q.area for q in prova.questoes) == {"Natureza": 44, "Matematica": 45}
+    assert 129 not in {q.numero for q in prova.questoes}
+
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            catalogo = cliente.get("/provas").get_data(as_text=True)
+            assert 'href="/provas/8"' in catalogo
+            pagina = cliente.get("/provas/8")
+            assert pagina.status_code == 200
+            assert "129 foi anulada" in pagina.get_data(as_text=True)
+            resposta = cliente.post("/provas/resultado", json={
+                "prova_id": 8, "tentativa_id": identificar_tentativa(pagina),
+                "questoes": [{"numero": q.numero} for q in prova.questoes],
+                "respostas": {"91": 1, "127": 0, "180": 4},
+            })
+            assert resposta.status_code == 200, resposta.json
+            revisao = cliente.get("/provas/resultado").get_data(as_text=True)
+            imagem = "https://res.cloudinary.com/nwfhf2sc/image/upload/enem2024-d2-q127-e.png"
+            assert imagem in pagina.get_data(as_text=True)
+            assert f'src="{imagem}"' in revisao
+            with conectar() as banco:
+                resultado = banco.execute("""
+                    SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                    WHERE usuario_id = %s AND prova_id = 8
+                """, (usuario,)).fetchone()
+                assert resultado == {"acertos": 2, "erros": 1, "nao_respondidas": 86, "total": 89}
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+
+def test_enem_2023_dia1_carrega_os_dois_idiomas_e_corrige(app_de_teste, dados_discursivos):
+    from tests.test_protecao_contas import identificar_tentativa
+
+    usuario, _ = dados_discursivos["usuarios"]
+    prova = obter_prova(9)
+    assert prova.total_questoes == 90
+    assert len(prova.questoes) == 95
+    assert all(q.habilidade and q.competencia and q.dificuldade for q in prova.questoes)
+    for idioma, gabarito in (("ingles", "BBDAB"), ("espanhol", "AAEBA")):
+        questoes = [q for q in prova.questoes if not q.lingua or q.lingua == idioma]
+        assert [q.numero for q in questoes] == list(range(1, 91))
+        assert "".join("ABCDE"[q.resposta] for q in questoes[:5]) == gabarito
+
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            assert 'href="/provas/9"' in cliente.get("/provas").get_data(as_text=True)
+            pagina = cliente.get("/provas/9")
+            assert pagina.status_code == 200
+            assert "ENEM 2023" in pagina.get_data(as_text=True)
+            resposta = cliente.post("/provas/resultado", json={
+                "prova_id": 9, "tentativa_id": identificar_tentativa(pagina), "lingua": "ingles",
+                "questoes": [{"numero": numero} for numero in range(1, 91)],
+                "respostas": {"1": 0, "2": 1, "90": 1},
+            })
+            assert resposta.status_code == 200, resposta.json
+            html = cliente.get("/provas/resultado").get_data(as_text=True)
+            imagem = "https://res.cloudinary.com/nwfhf2sc/image/upload/enem2023-d1-q01-ingles.png"
+            assert f'src="{imagem}"' in html
+            with conectar() as banco:
+                registro = banco.execute("""
+                    SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                    WHERE usuario_id = %s AND prova_id = 9
+                """, (usuario,)).fetchone()
+                assert registro == {"acertos": 2, "erros": 1, "nao_respondidas": 87, "total": 90}
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+def test_enem_2023_dia2_classifica_e_exclui_a_anulada(app_de_teste, dados_discursivos):
+    from services.provas_service import carregar_questoes
+    from tests.test_protecao_contas import identificar_tentativa
+
+    usuario, _ = dados_discursivos["usuarios"]
+    dados = carregar_questoes("enem/2023_dia2.json")
+    prova = obter_prova(10)
+    assert [q["numero"] for q in dados] == list(range(91, 181))
+    assert dados[164 - 91]["resposta"] is None
+    assert all(q["habilidade"] and q["competencia"] and q["dificuldade"] for q in dados)
+    assert prova.questoes_anuladas == (164,)
+    assert prova.total_questoes == len(prova.questoes) == 89
+    assert Counter(q.area for q in prova.questoes) == {"Natureza": 45, "Matematica": 44}
+    assert 164 not in {q.numero for q in prova.questoes}
+
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            catalogo = cliente.get("/provas").get_data(as_text=True)
+            assert 'href="/provas/10"' in catalogo
+            pagina = cliente.get("/provas/10")
+            assert pagina.status_code == 200
+            assert "164 foi anulada" in pagina.get_data(as_text=True)
+            resposta = cliente.post("/provas/resultado", json={
+                "prova_id": 10, "tentativa_id": identificar_tentativa(pagina),
+                "questoes": [{"numero": q.numero} for q in prova.questoes],
+                "respostas": {"91": 3, "110": 0, "180": 2},
+            })
+            assert resposta.status_code == 200, resposta.json
+            revisao = cliente.get("/provas/resultado").get_data(as_text=True)
+            imagem = "https://res.cloudinary.com/nwfhf2sc/image/upload/enem2023-d2-q110-b.png"
+            assert imagem in pagina.get_data(as_text=True)
+            assert f'src="{imagem}"' in revisao
+            with conectar() as banco:
+                resultado = banco.execute("""
+                    SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                    WHERE usuario_id = %s AND prova_id = 10
+                """, (usuario,)).fetchone()
+                assert resultado == {"acertos": 2, "erros": 1, "nao_respondidas": 86, "total": 89}
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+def test_enem_2022_carrega_gabaritos_e_renderiza_imagens(app_de_teste, dados_discursivos):
+    from services.provas_service import carregar_questoes
+    from tests.test_protecao_contas import identificar_tentativa
+
+    dia1 = obter_prova(11)
+    assert dia1.total_questoes == 90
+    assert len(dia1.questoes) == 95
+    for idioma, gabarito in (("ingles", "DCBDE"), ("espanhol", "EDCAA")):
+        questoes = [q for q in dia1.questoes if not q.lingua or q.lingua == idioma]
+        assert [q.numero for q in questoes] == list(range(1, 91))
+        assert "".join("ABCDE"[q.resposta] for q in questoes[:5]) == gabarito
+
+    dia2 = obter_prova(12)
+    dados = carregar_questoes("enem/2022_dia2.json")
+    assert [q["numero"] for q in dados] == list(range(91, 181))
+    assert dados[157 - 91]["resposta"] is None
+    assert dia2.questoes_anuladas == (157,)
+    assert dia2.total_questoes == len(dia2.questoes) == 89
+    assert Counter(q.area for q in dia2.questoes) == {"Natureza": 45, "Matematica": 44}
+    assert all(q.habilidade and q.competencia and q.dificuldade for q in (*dia1.questoes, *dia2.questoes))
+
+    usuario = dados_discursivos["usuarios"][0]
+    base = "https://res.cloudinary.com/nwfhf2sc/image/upload/"
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            catalogo = cliente.get("/provas").get_data(as_text=True)
+            assert all(f'href="/provas/{prova_id}"' in catalogo for prova_id in (11, 12))
+            for prova_id, numeros, respostas, extras, imagem, esperado in (
+                (11, range(1, 91), {"1": 3, "3": 0, "90": 0}, {"lingua": "ingles"}, "enem2022-d1-q03-ingles.png", (2, 1, 87, 90)),
+                (12, [q.numero for q in dia2.questoes], {"91": 0, "95": 0, "180": 4}, {}, "enem2022-d2-q95-b.png", (2, 1, 86, 89)),
+            ):
+                pagina = cliente.get(f"/provas/{prova_id}")
+                assert pagina.status_code == 200
+                if prova_id == 12:
+                    assert "157 foi anulada" in pagina.get_data(as_text=True)
+                resposta = cliente.post("/provas/resultado", json={
+                    "prova_id": prova_id, "tentativa_id": identificar_tentativa(pagina),
+                    "questoes": [{"numero": numero} for numero in numeros],
+                    "respostas": respostas, **extras,
+                })
+                assert resposta.status_code == 200, resposta.json
+                revisao = cliente.get("/provas/resultado").get_data(as_text=True)
+                assert f'src="{base}{imagem}"' in revisao
+                with conectar() as banco:
+                    registro = banco.execute("""
+                        SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                        WHERE usuario_id = %s AND prova_id = %s
+                    """, (usuario, prova_id)).fetchone()
+                assert registro == dict(zip(("acertos", "erros", "nao_respondidas", "total"), esperado, strict=True))
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+def test_enem_2021_carrega_gabaritos_e_renderiza_imagens(app_de_teste, dados_discursivos):
+    from services.provas_service import carregar_questoes
+    from tests.test_protecao_contas import identificar_tentativa
+
+    dia1 = obter_prova(13)
+    assert dia1.total_questoes == 90
+    assert len(dia1.questoes) == 95
+    for idioma, gabarito in (("ingles", "CAABB"), ("espanhol", "CAEAA")):
+        questoes = [q for q in dia1.questoes if not q.lingua or q.lingua == idioma]
+        assert [q.numero for q in questoes] == list(range(1, 91))
+        assert "".join("ABCDE"[q.resposta] for q in questoes[:5]) == gabarito
+
+    dia2 = obter_prova(14)
+    dados = carregar_questoes("enem/2021_dia2.json")
+    assert [q["numero"] for q in dados] == list(range(91, 181))
+    assert dados[138 - 91]["resposta"] is None
+    assert dia2.questoes_anuladas == (138,)
+    assert dia2.total_questoes == len(dia2.questoes) == 89
+    assert Counter(q.area for q in dia2.questoes) == {"Natureza": 45, "Matematica": 44}
+    assert all(q.habilidade and q.competencia and q.dificuldade for q in (*dia1.questoes, *dia2.questoes))
+
+    usuario = dados_discursivos["usuarios"][0]
+    base = "https://res.cloudinary.com/nwfhf2sc/image/upload/"
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            catalogo = cliente.get("/provas").get_data(as_text=True)
+            assert all(f'href="/provas/{prova_id}"' in catalogo for prova_id in (13, 14))
+            for prova_id, numeros, respostas, extras, imagem, esperado in (
+                (13, range(1, 91), {"1": 2, "4": 0, "90": 1}, {"lingua": "ingles"}, "enem2021-d1-q04-ingles.png", (2, 1, 87, 90)),
+                (14, [q.numero for q in dia2.questoes], {"91": 4, "102": 0, "180": 1}, {}, "enem2021-d2-q102-b.png", (2, 1, 86, 89)),
+            ):
+                pagina = cliente.get(f"/provas/{prova_id}")
+                assert pagina.status_code == 200
+                if prova_id == 14:
+                    assert "138 foi anulada" in pagina.get_data(as_text=True)
+                resposta = cliente.post("/provas/resultado", json={
+                    "prova_id": prova_id, "tentativa_id": identificar_tentativa(pagina),
+                    "questoes": [{"numero": numero} for numero in numeros],
+                    "respostas": respostas, **extras,
+                })
+                assert resposta.status_code == 200, resposta.json
+                revisao = cliente.get("/provas/resultado").get_data(as_text=True)
+                assert f'src="{base}{imagem}"' in revisao
+                with conectar() as banco:
+                    registro = banco.execute("""
+                        SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                        WHERE usuario_id = %s AND prova_id = %s
+                    """, (usuario, prova_id)).fetchone()
+                assert registro == dict(zip(("acertos", "erros", "nao_respondidas", "total"), esperado, strict=True))
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))
+
+
+def test_enem_2020_carrega_cadernos_e_corrige_questoes_validas(app_de_teste, dados_discursivos):
+    from services.provas_service import carregar_questoes
+    from tests.test_protecao_contas import identificar_tentativa
+
+    dia1, dia2 = obter_prova(15), obter_prova(16)
+    assert dia1.total_questoes == 90
+    assert len(dia1.questoes) == 95
+    for idioma, gabarito in (("ingles", "AAEDC"), ("espanhol", "ACEEE")):
+        questoes = [q for q in dia1.questoes if not q.lingua or q.lingua == idioma]
+        assert [q.numero for q in questoes] == list(range(1, 91))
+        assert "".join("ABCDE"[q.resposta] for q in questoes[:5]) == gabarito
+
+    dados = carregar_questoes("enem/2020_dia2.json")
+    assert [q["numero"] for q in dados] == list(range(91, 181))
+    assert [q["numero"] for q in dados if q["resposta"] is None] == [135, 157]
+    assert dia2.questoes_anuladas == (135, 157)
+    assert dia2.total_questoes == len(dia2.questoes) == 88
+    assert Counter(q.area for q in dia2.questoes) == {"Natureza": 44, "Matematica": 44}
+    assert all(q.habilidade and q.competencia and q.dificuldade for q in (*dia1.questoes, *dia2.questoes))
+
+    usuario = dados_discursivos["usuarios"][0]
+    imagem_dia1 = next(q.imagem for q in dia1.questoes if q.numero == 2 and q.lingua == "ingles")
+    imagem_dia2 = next(q.alternativas[1] for q in dia2.questoes if q.numero == 93)
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = usuario
+        try:
+            catalogo = cliente.get("/provas").get_data(as_text=True)
+            assert all(f'href="/provas/{prova_id}"' in catalogo for prova_id in (15, 16))
+            for prova_id, numeros, respostas, extras, imagem, total in (
+                (15, range(1, 91), {"1": 0, "2": 1, "90": 3}, {"lingua": "ingles"}, imagem_dia1, 90),
+                (16, [q.numero for q in dia2.questoes], {"91": 3, "93": 0, "180": 2}, {}, imagem_dia2, 88),
+            ):
+                pagina = cliente.get(f"/provas/{prova_id}")
+                assert pagina.status_code == 200
+                if prova_id == 16:
+                    assert "135, 157 foram anuladas" in pagina.get_data(as_text=True)
+                resposta = cliente.post("/provas/resultado", json={
+                    "prova_id": prova_id, "tentativa_id": identificar_tentativa(pagina),
+                    "questoes": [{"numero": numero} for numero in numeros],
+                    "respostas": respostas, **extras,
+                })
+                assert resposta.status_code == 200, resposta.json
+                if not imagem.startswith("https://"):
+                    imagem = f"/static/{imagem}"
+                    assert cliente.get(imagem).content_type == "image/png"
+                revisao = cliente.get("/provas/resultado").get_data(as_text=True)
+                assert f'src="{imagem}"' in revisao
+                with conectar() as banco:
+                    registro = banco.execute("""
+                        SELECT acertos, erros, nao_respondidas, total FROM resultados_provas
+                        WHERE usuario_id = %s AND prova_id = %s
+                    """, (usuario, prova_id)).fetchone()
+                assert registro == {"acertos": 2, "erros": 1, "nao_respondidas": total - 3, "total": total}
+        finally:
+            with conectar() as banco:
+                banco.execute("DELETE FROM respostas_provas WHERE usuario_id = %s", (usuario,))
+                banco.execute("DELETE FROM resultados_provas WHERE usuario_id = %s", (usuario,))

@@ -1,0 +1,342 @@
+{
+    "instituicao": "ITA",
+    "ano": 2023,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Física",
+    "tempo": "4 horas",
+    "convencoes": [
+        "g = 10 m/s²; c = 3,0 × 10⁸ m/s; velocidade do som v_som = 340 m/s; e = 1,6 × 10⁻¹⁹ C.",
+        "hc = 1240 eV·nm; mₑ = 9,11 × 10⁻³¹ kg. Aproximações: (1 + x)ⁿ ≈ 1 + nx para |x| ≪ 1; √3 ≈ 1,7."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=129",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Física",
+            "enunciado": "Um bloco cúbico de aresta l = 4,5 cm desliza, sob o efeito da gravidade, sobre um plano inclinado de ângulo α = 60° relativamente à horizontal. O deslizamento acontece com as normais de duas de suas faces sempre paralelas à direção do movimento. Para estudar o movimento, um observador usa uma máquina fotográfica que captura em uma mesma imagem a posição do bloco em instantes diferentes. Para isso, a câmera é programada para abrir e fechar o diafragma periodicamente, a cada intervalo de tempo ∆t = 0,2 s. O tempo de exposição δt, isto é, o tempo em que o diafragma permanece aberto, é tal que δt ≪ Δt. O disparo da câmera é sincronizado com o movimento, de modo que a primeira exposição acontece no instante em que o bloco é solto. A foto registra quatro pontos, que correspondem à posição do objeto em diferentes instantes. O experimentador extrai da foto a distância entre pontos adjacentes, Δxₙ = xₙ − xₙ₋₁, com n = 1, 2 e 3. Considere que a foto capta o perfil lateral do plano inclinado sem distorções ópticas ou efeitos de paralaxe. Em seguida, faça o que se pede:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Se Δx₃ = 0,75 m, determine os valores de Δx₂, Δx₁ e o deslocamento total do bloco.",
+                    "valor": 3.34,
+                    "resposta_esperada": "Δx₂ = 0,45 m, Δx₁ = 0,15 m, deslocamento total = 1,35 m.",
+                    "resolucao_referencia": "Nos três intervalos iguais a partir do repouso, os deslocamentos estão na razão 1:3:5.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "estime o valor do coeficiente de atrito cinético entre a superfície do bloco e do plano inclinado;",
+                    "valor": 3.33,
+                    "resposta_esperada": "μₖ = √3 − 1,5 ≈ 0,23 (≈ 0,20 com a aproximação do caderno).",
+                    "resolucao_referencia": "De Δx₃, obtenha a = 7,5 m/s² e aplique a = g(sen 60° − μₖ cos 60°).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "considere agora que δt ainda é pequeno, mas seu efeito já não é mais desprezível. Determine o valor de δt para que, na quarta captura, a imagem seja um retângulo de dimensões l por 2l.",
+                    "valor": 3.33,
+                    "resposta_esperada": "δt ≈ 0,010 s",
+                    "resolucao_referencia": "Na quarta captura o instante é 0,6 s e o rastro acrescenta 0,045 m. Resolva 0,045 = 4,5δt + 3,75δt².",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Física",
+            "enunciado": "Considere uma partícula P1, de massa m1, inicialmente em repouso. Em seguida, essa partícula é acelerada por uma força constante ⃗F1, durante um intervalo de tempo Δt₁. Após este intervalo de tempo, P1 move-se livremente sem atrito por um plano, até colidir com uma partícula P2, de massa m2 = 2m1. Após a colisão, P2 sai em uma trajetória que faz um ângulo de θ = π/6 rad com relação à trajetória inicial (pré-colisão) de P1. Após um breve deslocamento, uma força constante ⃗F2, com direção contrária à da velocidade da partícula P2, atua durante um intervalo de tempo ∆t2 =√3Δt₁ até a parada total de P2. Sabendo que a colisão entre P1 e P2 é inelástica e resulta em uma perda de 25% da energia mecânica do sistema, determine a magnitude da força F1 em termos da magnitude de F2.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q02.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "F₁ = 3(2 − √2)F₂",
+                    "resolucao_referencia": "Use os impulsos antes e depois da colisão mais conservação do momento e razão de energias 3/4. A outra raiz implica coeficiente de restituição negativo para partículas que se separam.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Física",
+            "enunciado": "Considere um recipiente que contém uma coluna de água de altura H. Um pequeno furo é feito na parede a uma altura h, de tal forma que um filete de água é expelido horizontalmente, como na figura. Considere a água um fluido incompressível e de viscosidade desprezível. A aceleração local da gravidade vale g. Determine:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q03.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a trajetória y(x) do filete de água descrito;",
+                    "valor": 5.0,
+                    "resposta_esperada": "y(x) = h − x²/[4(H − h)]",
+                    "resolucao_referencia": "A lei de Torricelli dá v = √(2g(H−h)). Elimine t de x = vt e y = h − gt²/2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o lugar geométrico dos pontos P (x,y ) que podem ser atingidos por um filete de água, considerando que a altura h possa ser escolhida entre 0 e H.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Região 0 ≤ x ≤ H e 0 ≤ y ≤ H − x. A fronteira superior é y = H − x.",
+                    "resolucao_referencia": "Para x dado, maximize y em h. Escrever y = H − (H−h) − x²/[4(H−h)] dá máximo H−x quando H−h=x/2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Física",
+            "enunciado": "Considere uma nave espacial esférica, de raio R, com paredes de espessura h ≪ R. No espaço profundo, existe uma radiação cósmica de fundo de temperatura T₀ (aproximadamente 2,7 K). Seja a temperatura da parede interna da nave Tᵢ, e a temperatura da parede externa Tₑ, com Tᵢ > Tₑ > T₀. A condutividade térmica do material que compõe a parede da nave é κ; o seu calor específico é c e sua densidade de massa é ρ. A emissividade da nave é unitária e a constante de Stefan-Boltzmann é dada por σ. Quando ocorrem pequenas variações de temperatura na parede interna da nave, a condição de fluxo estacionário de calor é perturbada e o sistema tende a uma nova situação de fluxo estacionário de energia. A constante de tempo característica τ desse processo pode ser estimada apenas em termos das características do material que compõem o revestimento da nave – κ, c e ρ – bem como sua espessura h. Faça o que se pede:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "obtenha a equação polinomial cuja raiz forneça Te com os coeficientes em termos de κ, σ, h, Ti e T0, considerando a condição de fluxo de calor estacionário;",
+                    "valor": 5.0,
+                    "resposta_esperada": "σhTₑ⁴ + κTₑ − κTᵢ − σhT₀⁴ = 0",
+                    "resolucao_referencia": "Iguale por unidade de área o fluxo de condução κ(Tᵢ−Tₑ)/h e o fluxo líquido de radiação σ(Tₑ⁴−T₀⁴).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "estime, por análise dimensional, uma expressão para τ.",
+                    "valor": 5.0,
+                    "resposta_esperada": "τ ∼ ρch²/κ",
+                    "resolucao_referencia": "A difusividade térmica é κ/(ρc), então o tempo de difusão varia com h² dividido pela difusividade.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Física",
+            "enunciado": "Um emissor de onda sonora esférica de frequência fs executa um movimento circular uniforme com velocidade angular ω e raio r em torno da origem O do plano xy, de acordo com a figura. Ao mesmo tempo, um receptor sonoro executa um movimento no eixo y de forma que sua posição sempre coincida com a coordenada y do emissor. A velocidade do som é designada como vsom. Sabe-se que o gráfico da frequência da onda sonora detectada no receptor, fob, em função da coordenada x do emissor, aproxima-se de uma cônica para o caso em que ωr ≪ v_som. Determine:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q05.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a velocidade máxima alcançada pelo receptor;",
+                    "valor": 5.0,
+                    "resposta_esperada": "ωr",
+                    "resolucao_referencia": "A ordenada do emissor oscila harmonicamente com amplitude r e frequência angular ω.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a cônica e sua equação.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Elipse: x²/r² + [(f_ob − f_s)/(f_s ωr/v_som)]² ≈ 1.",
+                    "resolucao_referencia": "Na primeira ordem do efeito Doppler, a diferença relativa de frequências tem módulo igual à componente radial da velocidade do emissor dividida por v_som. Essa componente tem módulo ω√(r²−x²).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Física",
+            "enunciado": "Considere um metamaterial, de índice de refração n₁ < 0 e espessura d₁, depositado sobre um meio de índice de refração n₂ > 0. Nesse meio, um objeto A dista d2 da interface com o metamaterial, como na figura. Considere pequeno o ângulo θ que se forma entre o raio óptico que vai do objeto ao observador e a normal da interface entre o metamaterial e o ar. Nesse caso, vale a aproximação tg θ ≈ sen θ. Determine n1 em função de n2, d1 e d2 para que a imagem final do objeto se forme na interface entre o ar e o metamaterial.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q06.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "n₁ = −n₂d₁/d₂",
+                    "resolucao_referencia": "Na aproximação paraxial, o deslocamento lateral dos raios entre A e a superfície superior deve somar zero. Combine isso com a lei de Snell.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Física",
+            "enunciado": "Uma roda de raio d pode girar livremente com relação ao seu centro O, a partir de t = 0, partindo do repouso. Na roda, são fixadas oito cargas elétricas de magnitude q (q > 0), equiespaçadas, como na figura da direita. Na região, há um campo elétrico não uniforme no sentido positivo do eixo x. A magnitude desse campo é dada pelo gráfico à esquerda, sendo y = 0 a extremidade inferior da roda, como na figura da direita. A respeito do movimento, determine:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q07.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "o sentido de rotação da roda imediatamente após o início do movimento, justificando sua resposta;",
+                    "valor": 5.0,
+                    "resposta_esperada": "Sentido anti-horário",
+                    "resolucao_referencia": "As cargas abaixo do centro estão em um campo de maior módulo e produzem torque anti-horário dominante.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o módulo do torque por causa da força elétrica, em t = 0, relativamente ao centro da roda.",
+                    "valor": 5.0,
+                    "resposta_esperada": "τ = qdE₀",
+                    "resolucao_referencia": "Use E(y)=E₀(1−y/(4d)). A soma dos braços relativos ao centro é zero, e a soma dos quadrados dos oito braços é 4d².",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Física",
+            "enunciado": "Um laboratório de paredes adiabáticas possui N computadores de alta performance que precisam ser mantidos a uma temperatura T . Para isso, é instalado um ar-condicionado que atua como uma máquina térmica de máxima eficiência possível, operando entre a temperatura do laboratório e a temperatura do meio externo Te. Cada computador possui nc circuitos. A Figura 1 é o esquema de um circuito. Cada resistor de cada circuito é formado por um fio de cobre de diâmetro ϵ, com nv voltas por unidade de comprimento, enrolado em um cilindro de cerâmica de raio r e comprimento ℓ, como na Figura 2. Determine:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q08.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a potência dissipada pelos computadores, considerando ρ0 a resistividade do cobre a uma temperatura padrão T0 e α o seu coeficiente de temperatura;",
+                    "valor": 5.0,
+                    "resposta_esperada": "P = N n_c πϵ² V²/[8ρ₀(1+α(T−T₀)) ℓ √(1 + (2π n_v(r+ϵ/2))²)].",
+                    "resolucao_referencia": "O circuito dissipa V²/(2R). O comprimento da hélice é ℓ√(1+(2πn_v(r+ϵ/2))²) e a área do fio é πϵ²/4. Aceite também a aproximação de fio fino r+ϵ/2 ≈ r.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a energia consumida pelo ar-condicionado em 1 dia.",
+                    "valor": 5.0,
+                    "resposta_esperada": "E = P·86400·(Tₑ−T)/T, em joules, com temperaturas em kelvin.",
+                    "resolucao_referencia": "O coeficiente de desempenho máximo de um refrigerador entre os dois reservatórios é T/(Tₑ−T).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Física",
+            "enunciado": "Considere duas barras metálicas longas, 1 e 2, dispostas paralelamente uma à outra, em um plano horizontal sem atrito. Seja L o comprimento das barras; 2r, o diâmetro da seção transversal circular; ρ, a densidade volumétrica de massa; e σ, a condutividade elétrica. A barra 1 está conectada a uma fonte de tensão contínua U1. A barra 2 é presa em seu centro de massa por uma mola de constante elástica k. Inicialmente, a barra 2 está conectada a uma fonte de corrente I2 e encontra-se em equilíbrio estático a uma distância d da barra 1. No instante t₁, a fonte de corrente é desconectada da barra 2, a qual passa a mover-se livremente no plano. Calcule a velocidade máxima adquirida pela barra 2.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2023-fase2-fisica-q09.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "v_máx = μ₀σr |U₁ I₂|/[2d√(πρLk)]",
+                    "resolucao_referencia": "No equilíbrio inicial a força entre as barras iguala kx₀, com I₁ = πr²σU₁/L. Depois converta a energia elástica em cinética da barra, de massa ρπr²L.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Física",
+            "enunciado": "Feixes de luz de comprimentos de onda 590 nm, 450 nm e 380 nm incidem sobre uma superfície metálica. Com um aparato experimental, são medidas as velocidades dos fotoelétrons ejetados. Sabendo que a maior velocidade detectada foi de 640 km/s, faça o que se pede:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "determine a função trabalho do material;",
+                    "valor": 3.34,
+                    "resposta_esperada": "≈ 2,09 eV (≈ 3,35 × 10⁻¹⁹ J)",
+                    "resolucao_referencia": "O feixe de 380 nm produz a maior energia cinética. Subtraia mₑv²/2 de hc/λ.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "determine a frequência de corte;",
+                    "valor": 3.33,
+                    "resposta_esperada": "≈ 5,05 × 10¹⁴ Hz",
+                    "resolucao_referencia": "Divida a função trabalho pela constante de Planck.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "justifique se é possível que um elétron livre absorva um fóton, tal como ocorre no efeito fotoelétrico em um material. Um elétron livre é um elétron sem interações com outros corpos, além do referido fóton.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Não. Um elétron livre não consegue absorver sozinho um único fóton e conservar simultaneamente energia e momento.",
+                    "resolucao_referencia": "No referencial inicial de repouso, o momento final teria módulo hf/c e a energia final não pode ser mₑc²+hf para esse momento.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

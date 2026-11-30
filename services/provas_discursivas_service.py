@@ -10,6 +10,19 @@ from models.questao_discursiva import (
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+EDICOES_ITA_DISCURSIVAS = (2023, 2024, 2025, 2026)
+DISCIPLINAS_ITA_DISCURSIVAS = {
+    "matematica": "Matemática",
+    "fisica": "Física",
+    "quimica": "Química",
+}
+
+
+def obter_prova_discursiva_ita(ano, disciplina):
+    if ano not in EDICOES_ITA_DISCURSIVAS or disciplina not in DISCIPLINAS_ITA_DISCURSIVAS:
+        raise ValueError("Edição ou disciplina inválida para a segunda fase do ITA.")
+    return obter_prova_discursiva(f"ita/{ano}/2_fase/{disciplina}.json")
+
 
 
 def carregar_dados_prova(caminho_arquivo: str) -> dict:

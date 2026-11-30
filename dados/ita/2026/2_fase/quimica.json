@@ -1,0 +1,514 @@
+{
+    "instituicao": "ITA",
+    "ano": 2026,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Química",
+    "tempo": "4 horas",
+    "convencoes": [
+        "N_A = 6,02 × 10²³ mol⁻¹; F = 9,65 × 10⁴ C/mol; e = 1,60 × 10⁻¹⁹ C.",
+        "R = 8,21 × 10⁻² atm·L/(K·mol) = 8,31 J/(K·mol) = 1,98 cal/(K·mol).",
+        "h = 6,63 × 10⁻³⁴ J·s; c = 3,0 × 10⁸ m/s; número de Euler ≈ 2,72.",
+        "Condições ambiente: 25 °C e 1 atm. Condições padrão: 1 bar e atividade unitária.",
+        "ln 2 ≈ 0,693; ln 3 ≈ 1,099; ln 5 ≈ 1,609; exp(−0,3465) ≈ 0,707.",
+        "Massas molares (g/mol): H = 1,01; B = 10,81; C = 12,01; N = 14,01; O = 16,00; F = 19,00; Na = 22,99; Si = 28,09; S = 32,06; K = 39,10; Ca = 40,08; Cr = 52,00; Cu = 63,55; Nb = 92,91; Pt = 195,08."
+    ],
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Química",
+            "enunciado": "Considere as seguintes soluções aquosas, a 25 °C e 1 atm:\n\n‹Solução 1›: formada por um ácido monoprótico fraco (K_(A) = 10⁻¹²).\n\n‹Solução 2›: formada pela transferência de 4 mL da Solução I para um balão volumétrico de 20 mL, que em seguida foi completado com água e homogeneizado.\n\n‹Solução 3›: formada por uma base monoprótica forte.\n\nEm um procedimento experimental, 2 mL da Solução 2 reagiram com 38 mL da Solução 3, atingindo-se o ponto de equivalência. Sabendo-se que o pH da mistura final é igual a 12, determine o valor numérico da concentração",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "do ácido na Solução 2;",
+                    "valor": 3.33,
+                    "resposta_esperada": "0,40 mol/L",
+                    "resolucao_referencia": "No ponto de equivalência o pH 12 dá [OH⁻] = 0,01 M. Como K_h = K_w/K_a = 0,01, a concentração analítica do sal após misturar é 0,020 M. Use 2 mL para 40 mL.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "do ácido na Solução 1;",
+                    "valor": 3.34,
+                    "resposta_esperada": "2,0 mol/L",
+                    "resolucao_referencia": "A primeira diluição passa de 4 a 20 mL. A concentração original é cinco vezes a da solução 2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "da base na Solução 3.",
+                    "valor": 3.33,
+                    "resposta_esperada": "0,021 mol/L",
+                    "resolucao_referencia": "Os mols de base em 38 mL igualam 0,40 mol/L × 2 mL de ácido.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Química",
+            "enunciado": "A decomposição do peróxido de hidrogênio (H₂O₂) ocorre segundo esta equação: 2H₂O₂(aq) → 2H₂O(l) + O₂(g). Em um experimento, 100 mL de uma solução 0,5 mol·L⁻¹ de H₂O₂ decompõem-se na presença de um catalisador. Sabendo que a constante de velocidade é 0,0693 min⁻¹, calcule os seguintes valores numéricos:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "volume de O₂(g) produzido a 25 °C e 1 atm, ao término da reação;",
+                    "valor": 5.0,
+                    "resposta_esperada": "0,612 L de O₂ (aproximadamente 0,61 L)",
+                    "resolucao_referencia": "A amostra contém 0,050 mol de H₂O₂ e produz 0,025 mol de O₂. Aplique PV = nRT a 298 K.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "concentração de H₂O₂ restante em 5 minutos.",
+                    "valor": 5.0,
+                    "resposta_esperada": "0,3535 mol/L (aproximadamente 0,354 mol/L)",
+                    "resolucao_referencia": "A unidade de k indica primeira ordem. Calcule 0,5 exp(−0,0693 × 5).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Química",
+            "enunciado": "Uma solução aquosa a 100 °C recebe energia na forma de calor a partir de uma fonte com potência igual a 540 cal·s⁻¹. A solução possui um volume inicial de 1 L e contém 2·10⁻³ mol de uma substância A⁺ e 1·10⁻³ mol de uma substância B⁻. Essas substâncias podem formar um sólido de acordo com a reação\n\nA⁺(aq)+B⁻(aq) ⇌ AB(s).\n\nConsiderações: i) as substâncias A e B têm volume desprezível na solução; ii) a ebulição ocorre nas condições padrão; iii) efeitos coligativos são desprezíveis; e iv) toda a energia é utilizada para a ebulição da água.\n\nForneça os seguintes valores numéricos:\n\nDados:\n\nK_(PS)(AB)=1·10⁻⁵; ΔH_(ebulição)^(o)(H₂O)=540 cal·g⁻¹; massa específica da água (ρ)=1 g·mL⁻¹",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "tempo esperado, em segundos, para que o sólido comece a ser formado na solução;",
+                    "valor": 5.0,
+                    "resposta_esperada": "552,8 s (aproximadamente 553 s)",
+                    "resolucao_referencia": "Imponha (0,002/V)(0,001/V) = 10⁻⁵. A saturação ocorre a V ≈ 0,4472 L. A água evapora a 1 g/s.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "concentrações de A⁺ e B⁻ quando o volume da solução se reduz à metade do valor correspondente ao do início da precipitação.",
+                    "valor": 5.0,
+                    "resposta_esperada": "[A⁺] ≈ 6,1 × 10⁻³ mol/L e [B⁻] ≈ 1,63 × 10⁻³ mol/L.",
+                    "resolucao_referencia": "A diferença das concentrações é 0,001/V e o produto é 10⁻⁵. Use V ≈ 0,224 L. As pequenas diferenças entre 6,09 e 6,12 decorrem do arredondamento.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Química",
+            "enunciado": "Considere o sólido BGN com composição em porcentagem molar de 60SiO₂‐36CaO‐4Nb₂O₅. A fonte de nióbio empregada no preparo do BGN é o oxalato amoniacal de nióbio hidratado (NH₄[NbO(C₂O₄)₂]·nH₂O). Para determinar o teor de nióbio presente no oxalato amoniacal de nióbio hidratado, foi empregada a termogravimetria em atmosfera oxidante, a qual apresentou uma massa residual de 28,5% após aquecimento a 1 000 °C. Esse resíduo foi caracterizado como pentóxido de nióbio.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Apresente o valor numérico da massa necessária do oxalato amoniacal de nióbio hidratado para o preparo de 10 gramas de BGN.",
+                    "valor": 5.0,
+                    "resposta_esperada": "5,58 g",
+                    "resolucao_referencia": "A massa molar média dos óxidos é 66,88 g/mol. Em 10 g de BGN há cerca de 1,59 g de Nb₂O₅, que correspondem a 28,5% da massa do precursor.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Determine o valor de \"n\" no NH₄[NbO(C₂O₄)₂]·nH₂O.",
+                    "valor": 5.0,
+                    "resposta_esperada": "n = 9",
+                    "resolucao_referencia": "Cada dois mols de precursor produzem um mol de Nb₂O₅. Iguale 265,82/[2(303,0+18,02n)] a 0,285 e arredonde o número de hidratação ao inteiro.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Química",
+            "enunciado": "Considere os elementos com as seguintes configurações eletrônicas:\n\nA = 1s¹ R = [He] 2s² 2p⁴\nZ = [He] 2s² 2p¹ Y = [He] 2s² 2p⁵\nX = [He] 2s² 2p² Q = [Ne] 3s² 3p⁴\nG = [He] 2s² 2p³\n\nIdentifique os átomos e faça o que se pede:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Quantos arranjos atômicos são possíveis formar para o ânion (-1), com a composição de 1X, 1G e 1Q?",
+                    "valor": 2.5,
+                    "resposta_esperada": "3 arranjos atômicos: S–C–N, C–N–S e C–S–N",
+                    "resolucao_referencia": "A composição é C, N e S. Para contar conectividades lineares distintas, escolha o átomo central. Inverter as extremidades não cria outra conectividade.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Indique a fórmula molecular de uma molécula com geometria trigonal planar e uma pirâmide trigonal com os átomos descritos acima.",
+                    "valor": 2.5,
+                    "resposta_esperada": "BF₃ (trigonal plana) e NH₃ (piramidal trigonal), ou exemplos equivalentes com os elementos dados",
+                    "resolucao_referencia": "Em BF₃, B tem três ligações e nenhum par isolado; em NH₃, N tem três ligações e um par isolado.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "O Composto formado por 6X, 5A e 1Y reage com HNO₃ (concentrado), H₂SO₄ a 25 ºC. Considerando essa reação, desenhe a(s) estrutura(s) molecular(es) do(s) produto(s) principal(is) formado(s).",
+                    "valor": 2.5,
+                    "resposta_esperada": "1-fluoro-2-nitrobenzeno e 1-fluoro-4-nitrobenzeno",
+                    "resolucao_referencia": "O substrato usual é fluorobenzeno. O flúor dirige a substituição eletrofílica para orto e para.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Dadas as moléculas compostas por (i) 2A e 1R; (ii) 2A e 1Q e (iii) 1X, 4A e 1R, coloque-as em ordem crescente de ponto de ebulição.",
+                    "valor": 2.5,
+                    "resposta_esperada": "(ii) < (iii) < (i), ou H₂S < CH₃OH < H₂O",
+                    "resolucao_referencia": "O sulfeto de hidrogênio não forma ligações de hidrogênio fortes. A associação por ligações de hidrogênio é mais extensa na água que no metanol.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Química",
+            "enunciado": "Considere as reações e os dados abaixo:\n\nReação 1. CH₃CCH + H₂O ⇌ CH₃CC⁻ + H₃O⁺\nReação 2. CH₃CCH + NH₃ ⇌ CH₃CC⁻ + NH₄⁺\nReação 3. CH₃CCH + NaNH₂ ⇌ CH₃CCNa + NH₃\n\nDados:\npKₐ [propino] = 25,00 pK_(b) [H₂O] = 15,70 pK_(b) [amônia] = 4,75 pK_(b) [NH₂⁻] = –22,00\n\nDetermine os valores numéricos de pKₐ e pK_(b) para as demais espécies e utilize esses valores para indicar se o equilíbrio de cada uma das reações abaixo favorece ou não a formação dos produtos.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Reação 1.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Favorece os reagentes. Na convenção do Farias Brito, pK_b(CH₃C≡C⁻) = −9,30 e pK₁ = 25,00. Na convenção aquosa de pK_w = 14, também vale pK_b(CH₃C≡C⁻) = −11,00 e pKₐ(H₃O⁺) = −1,70.",
+                    "resolucao_referencia": "A reação com água corresponde à desprotonação do propino. As duas convenções dão uma constante muito menor que 1.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Reação 2.",
+                    "valor": 3.34,
+                    "resposta_esperada": "Favorece os reagentes. pKₐ(NH₄⁺) = 10,95 e pK₂ = 14,05 na convenção do Farias Brito. Na convenção de pK_w = 14, aceite pKₐ(NH₄⁺) = 9,25 e pK₂ = 15,75.",
+                    "resolucao_referencia": "Subtraia o pK_b da amônia da referência para pares conjugados. Em ambas, NH₄⁺ é mais ácido que o propino.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Reação 3.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Favorece os produtos. pKₐ(NH₃) = 37,70 e pK₃ = −12,70 na convenção do Farias Brito. Na convenção de pK_w = 14, aceite pKₐ(NH₃) = 36,00 e pK₃ = −11,00.",
+                    "resolucao_referencia": "Em ambas as convenções, o amideto desprotona o propino e a amônia é o ácido mais fraco.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Química",
+            "enunciado": "Uma célula fotoeletroquímica utiliza um semicondutor sensível à luz como eletrodo fotoativo, capaz de promover a decomposição da água pela energia luminosa, gerando hidrogênio (H₂) no cátodo e oxigênio (O₂) no ânodo:\n\n2H₂O(l)→2H₂(g)+O₂(g) ∆H°=+572kJ·mol⁻¹.\n\nO semicondutor absorve luz com comprimento de onda máximo de 450 nm. A energia dessa luz é utilizada para excitar elétrons e iniciar a reação de oxirredução da água. Suponha que cada fóton absorvido gere um elétron.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Escreva as semirreações que ocorrem no cátodo e no ânodo durante a decomposição da água.",
+                    "valor": 2.0,
+                    "resposta_esperada": "Cátodo: 2H⁺ + 2e⁻ → H₂. Ânodo: 2H₂O → O₂ + 4H⁺ + 4e⁻. Aceite semirreações balanceadas equivalentes em meio básico.",
+                    "resolucao_referencia": "A redução produz H₂ e a oxidação produz O₂. Uma descrição integral em meio básico usa H₂O no cátodo e OH⁻ no ânodo.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Sabendo que o semicondutor absorve luz com comprimento de onda igual a 450 nm, determine o valor numérico da energia fornecida pela luz no processo fotoeletroquímico para gerar 1 mol de H₂ pela decomposição da água.",
+                    "valor": 2.0,
+                    "resposta_esperada": "≈ 532 kJ para 1 mol de H₂",
+                    "resolucao_referencia": "São necessários dois fótons por molécula de H₂. Use 2N_Ahc/(450 nm).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Suponha que a célula receba uma potência luminosa de 10 W·m⁻² durante 1 hora, com fótons de 450 nm incidindo em uma área de 0,2 m². Determine o valor numérico da quantidade máxima de H₂, em mols, que poderia ser gerada nesse tempo, assumindo eficiência quântica de 100%.",
+                    "valor": 2.0,
+                    "resposta_esperada": "≈ 1,35 × 10⁻² mol de H₂",
+                    "resolucao_referencia": "A energia incidente é 7 200 J. Divida pela energia luminosa para produzir 1 mol de H₂.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Sabendo que o tanque de um carro movido a hidrogênio armazena 5,65 kg de H₂ comprimido a 700 bar, determine o valor numérico da energia mínima necessária para gerar essa quantidade de gás pela fotodecomposição da água, utilizando o semicondutor. Despreze os efeitos da alta pressão.",
+                    "valor": 2.0,
+                    "resposta_esperada": "≈ 0,80 GJ como mínimo termodinâmico, conforme o Farias Brito. Aceite também ≈ 1,49 GJ caso a resposta explicite energia luminosa a 450 nm.",
+                    "resolucao_referencia": "Multiplique os mols de H₂ por 286 kJ/mol para o mínimo termodinâmico ou por 2N_Ahc/(450 nm) para a energia da luz no modelo fotoquímico.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "e",
+                    "enunciado": "Determine o valor numérico do comprimento de onda máximo, em nm, que um semicondutor deveria absorver para que, de forma hipotética, a energia da luz incidente seja suficiente para gerar 5,65 kg de H₂, igualando a energia liberada na combustão dessa mesma quantidade de gás. Considere que não há perdas energéticas no processo e que existe uma proporção 1:1 entre elétrons e fótons.",
+                    "valor": 2.0,
+                    "resposta_esperada": "≈ 837 nm",
+                    "resolucao_referencia": "Iguale 2N_Ahc/λ a 286 kJ/mol. A quantidade de H₂ cancela da igualdade.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Química",
+            "enunciado": "Considere um motor-foguete hipotético que utiliza metano criogênico e oxigênio gasoso, funcionando em regime permanente. Nesse motor, uma pequena porcentagem do combustível é injetada (vaporizada) com o oxidante em uma pré-câmara de combustão na qual os gases de combustão (mistura rica em oxigênio) acionam uma turbobomba que pressuriza o combustível a ser queimado na câmara principal, junto com os gases de combustão da pré-câmara.\n\nSão fornecidos os seguintes requisitos para esse sistema.\n\nI. O calor gerado na câmara de combustão deve ser de 12 MJ. A combustão é completa e gera apenas produtos gasosos.\n\nII. A tubeira (região de exaustão dos gases) absorve 0,25% do calor gerado na câmara de combustão. Esse calor deve ser trocado com CH₄(l), que serve também como fluido de refrigeração, sendo que esse material pode ser aquecido até uma temperatura de 188 K antes de ser injetado, na forma gasosa, na câmara de combustão. Desconsidere o custo de energia na transição de fase do metano, que pode ser realizada por meio da mudança de pressão durante a injeção na câmara principal.\n\nIII. A turbobomba opera com uma eficiência de 30%, ou seja, do calor gerado na pré-câmara de combustão, 30% se tornam energia útil para a pressurização do metano. Também considere que, para cada grama de metano a ser pressurizado, a turbobomba precisa gerar 40 J de energia.\n\nSão fornecidas as entalpias de formação em kJ·mol⁻¹: CH₄(g)=-75, O₂(g)=0, CO₂(g)=-393 e H₂O(l)=-286, além da entalpia de vaporização da água = 45 kJ·mol⁻¹. Também são dados o calor específico e a temperatura inicial do metano: 5/3 J·g⁻¹·K⁻¹ e 98 K, respectivamente. Considere que os dados termodinâmicos independem da temperatura e pressão.\n\nA partir dessas informações, faça o que se pede.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2026-fase2-quimica-q08.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Escreva a equação química balanceada da reação de combustão do metano e calcule a entalpia da combustão, conforme o requisito I.",
+                    "valor": 2.5,
+                    "resposta_esperada": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g); ΔH = −800 kJ/mol de CH₄",
+                    "resolucao_referencia": "Use ΔH_f da água gasosa = −286 + 45 = −241 kJ/mol. A soma dos produtos menos a dos reagentes é −800 kJ/mol.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Calcule as massas necessárias, em g, de combustível e oxidante para atender ao requisito I, considerando a reação balanceada do item “a”.",
+                    "valor": 2.5,
+                    "resposta_esperada": "240 g de CH₄ e 960 g de O₂. A massa de CH₄ também pode ser escrita ≈ 241 g ao usar as massas molares da tabela.",
+                    "resolucao_referencia": "Os 12 MJ correspondem à combustão de 15 mol de CH₄ e ao consumo de 30 mol de O₂.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Calcule a massa de CH₄(g), em g, que deve ser injetada na pré-câmara de combustão.",
+                    "valor": 2.5,
+                    "resposta_esperada": "≈ 0,64 g de CH₄",
+                    "resolucao_referencia": "Use o requisito III como balanço ideal para pressurizar a massa do item b. A energia térmica requerida é ≈ 32 kJ.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Calcule a massa mínima de CH₄(l), em g, necessária para resfriar a tubeira, conforme II.",
+                    "valor": 2.5,
+                    "resposta_esperada": "200 g de CH₄",
+                    "resolucao_referencia": "O calor absorvido é 30 000 J e cada grama recebe no máximo (5/3)×90 = 150 J.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Química",
+            "enunciado": "O seguinte experimento foi realizado para analisar alguns conceitos de eletrólise: uma solução aquosa de sulfato de cobre (azul) e uma solução aquosa de dicromato de potássio (alaranjada) foram misturadas em concentrações equimolares, resultando em uma solução de coloração marrom. Essa mistura foi colocada em uma célula eletrolítica em forma de U que foi, então, cuidadosamente preenchida de ambos os lados com uma solução de ácido sulfúrico diluído (incolor). Duas placas de platina (Pt₁ e Pt₂) foram imersas na solução, uma em cada braço do tubo em U, e conectadas aos polos (P₁ e P₂) de uma fonte externa, conforme mostra o esquema da Figura (A). A Figura (B) indica as frações de coloração da solução na célula, após um certo período de eletrólise da solução.\n\nCom base nessas informações, faça o que se pede.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2026-fase2-quimica-q09.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Liste todas as espécies iônicas presentes no meio.",
+                    "valor": 2.5,
+                    "resposta_esperada": "Principais: H₃O⁺ (ou H⁺), K⁺, Cu²⁺, SO₄²⁻ e Cr₂O₇²⁻. HSO₄⁻, HCrO₄⁻, CrO₄²⁻ e OH⁻ podem ser indicados como espécies de equilíbrio.",
+                    "resolucao_referencia": "Considere os eletrólitos dissolvidos e, se detalhar a especiação, seus equilíbrios ácido-base.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Explique de forma sucinta por que surgem as camadas de solução de cor azul e alaranjada, observadas na Figura (B), após a eletrólise.",
+                    "valor": 2.5,
+                    "resposta_esperada": "Cu²⁺ migra para Pt₁ e origina a camada azul; Cr₂O₇²⁻ migra para Pt₂ e origina a camada alaranjada.",
+                    "resolucao_referencia": "Os íons de cobre são cátions e os de dicromato são ânions. As cores identificam o sentido de migração de cada grupo.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Indique qual placa de platina (Pt₁ e Pt₂) atua como anodo e como catodo e escreva as respectivas semirreações que ocorrem preferencialmente nesses eletrodos.",
+                    "valor": 2.5,
+                    "resposta_esperada": "Pt₁ é o cátodo: 2H⁺ + 2e⁻ → H₂. Pt₂ é o ânodo: 2H₂O → O₂ + 4H⁺ + 4e⁻.",
+                    "resolucao_referencia": "A configuração inicial põe os eletrodos de platina em contato com ácido diluído. O cátodo reduz H⁺ e o ânodo oxida água.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Indique qual dos polos da fonte (P₁ e P₂) é positivo, qual é negativo e qual a direção da corrente elétrica.",
+                    "valor": 2.5,
+                    "resposta_esperada": "P₁ negativo e P₂ positivo. A corrente convencional passa de P₂ para P₁ pela célula e de P₁ para P₂ dentro da fonte. Aceite o sentido indicado com o trecho correspondente.",
+                    "resolucao_referencia": "O circuito é fechado. A corrente convencional sai do terminal positivo pela célula e retorna ao negativo. A indicação inversa se aplica ao trajeto interno da fonte.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Química",
+            "enunciado": "Um elemento J possui massa atômica igual a 238 e número atômico 92. J sofre decaimentos de partículas alfa e forma o elemento A_(Z)^(X), em que X representa a massa e Z o número de prótons. Considerações: i) o elemento A é isóbaro de E; ii) E é isótono de G; iii) G pode ser formado pelo decaimento de uma partícula beta (e⁻) do elemento Q, que possui massa 232 e número atômico 89 e iv) o elemento E apresenta 84 prótons.\n\nCom base nessas informações, determine",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "X;",
+                    "valor": 3.33,
+                    "resposta_esperada": "X = 226",
+                    "resolucao_referencia": "O decaimento β⁻ dá G com número de massa 232 e Z = 90. G e E têm 142 nêutrons. A massa de E e de A é 142 + 84.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Z;",
+                    "valor": 3.34,
+                    "resposta_esperada": "Z = 86",
+                    "resolucao_referencia": "A perda de 12 unidades de massa corresponde a três emissões alfa, cada uma reduzindo Z em duas unidades.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "número de partículas alfa emitidas por J.",
+                    "valor": 3.33,
+                    "resposta_esperada": "3 partículas alfa",
+                    "resolucao_referencia": "Cada emissão alfa reduz o número de massa em 4. Logo (238−226)/4 = 3.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

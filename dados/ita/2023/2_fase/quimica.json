@@ -1,0 +1,384 @@
+{
+    "instituicao": "ITA",
+    "ano": 2023,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Química",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Nₐ = 6,02 × 10²³ mol⁻¹; F = 9,65 × 10⁴ C/mol; carga elementar = 1,60 × 10⁻¹⁹ C.",
+        "R = 8,21 × 10⁻² atm·L/(mol·K) = 8,31 J/(mol·K) = 1,98 cal/(mol·K). h = 6,63 × 10⁻³⁴ J·s; c = 3,0 × 10⁸ m/s; e ≈ 2,72.",
+        "1 atm = 760 Torr = 1,01325 × 10⁵ Pa. 1 J = 6,24 × 10¹⁸ eV. CNTP: 0 °C e 1 atm (22,4 L/mol). Condições ambientes: 25 °C e 1 atm.",
+        "Condições padrão: 1 bar, atividade unitária e forma cristalina mais estável. ln X ≈ 2,3 log X.",
+        "Massas molares (g/mol): H 1,01; Li 6,94; C 12,01; N 14,01; O 16,00; Na 22,99; Mg 24,31; Al 26,98; S 32,06; Cl 35,45; Ca 40,08; Cu 63,55; Zn 65,38; Br 79,90; Os 190,23; Sg 269."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=129",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Química",
+            "enunciado": "Considere dois líquidos voláteis, A e B, que são completamente miscíveis entre si e que formam uma solução ideal em toda a amplitude de concentrações. Esses líquidos são adicionados a um tanque fechado, inicialmente sob vácuo, e mantido em temperatura constante (T), na proporção molar 1:1. Considere que a mistura causa um abaixamento na pressão de vapor do líquido A igual a 40 Torr e que a pressão de vapor do líquido B puro é igual a 20 Torr. Determine os valores numéricos:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "da pressão de vapor do líquido A puro na temperatura T;",
+                    "valor": 3.34,
+                    "resposta_esperada": "80 Torr",
+                    "resolucao_referencia": "Na aproximação de líquido equimolar, o abaixamento é P_A°/2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "da pressão de vapor da solução, depois de atingido o equilíbrio do sistema;",
+                    "valor": 3.33,
+                    "resposta_esperada": "50 Torr",
+                    "resolucao_referencia": "Aplique a lei de Raoult e some 40 e 10 Torr.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "da composição molar da fase vapor em equilíbrio com a fase líquida presente no tanque.",
+                    "valor": 3.33,
+                    "resposta_esperada": "y(A) = 0,80 e y(B) = 0,20",
+                    "resolucao_referencia": "Divida as pressões parciais pela pressão total.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Química",
+            "enunciado": "O ácido fórmico pode ser obtido por meio de uma reação de duas etapas. Na primeira etapa, em temperatura de 200 °C e pressão de 10 atm, monóxido de carbono e hidróxido de sódio reagem. Na segunda, o produto dessa primeira etapa reage com ácido sulfúrico, formando-se o ácido fórmico. Sobre esse processo, apresente:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a fórmula estrutural do produto gerado na primeira etapa;",
+                    "valor": 3.34,
+                    "resposta_esperada": "H–C(=O)–O⁻ Na⁺ (formiato de sódio)",
+                    "resolucao_referencia": "O produto é o sal de sódio do ácido metanoico.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a equação química balanceada da primeira etapa;",
+                    "valor": 3.33,
+                    "resposta_esperada": "CO + NaOH → HCOONa",
+                    "resolucao_referencia": "A estequiometria entre monóxido e hidróxido é 1:1.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "a equação química balanceada da segunda etapa.",
+                    "valor": 3.33,
+                    "resposta_esperada": "2HCOONa + H₂SO₄ → 2HCOOH + Na₂SO₄, ou HCOONa + H₂SO₄ → HCOOH + NaHSO₄.",
+                    "resolucao_referencia": "Protone o formiato com ácido sulfúrico. Aceite a forma com hidrogenossulfato na proporção 1:1.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Química",
+            "enunciado": "Um determinado sistema consiste em dois sólidos, A e B, cada qual com uma quantidade igual a 1 mol. Considere que os sólidos estão fisicamente separados, mas em contato térmico por meio de uma parede condutora de calor, a qual garante que estejam em equilíbrio térmico em todos os instantes. A temperatura inicial desse sistema é igual a −10 °C. O sistema é aquecido até atingir a temperatura de 20 °C. A temperatura de fusão de A é igual a 0 °C e a de B é igual a 10 °C. Considere ainda os dados a seguir.\n\nI. Variação de entalpia de fusão, de A, ∆Hfusão(A) = 1 kJ mol−1, e de B, ∆Hfusão(B) = 2 kJ mol−1; II. Capacidade calorífica molar sob pressão constante, de A sólido, Cp,sólido(A) = 30 J mol−1 K−1, e de B sólido, Cp,sólido(B) = 20 J mol−1 K−1; III. Capacidade calorífica molar sob pressão constante, de A líquido, Cp,líquido(A) = 50 J mol−1 K−1, e de B líquido, Cp,líquido(B) = 100 J mol−1 K−1. Desenhe um gráfico da temperatura do sistema, em °C, em função da quantidade de calor fornecida, em kJ, indicando o fenômeno físico e o valor numérico da quantidade de calor fornecida em cada etapa do processo de aquecimento, até a temperatura final ser atingida.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "Gráfico por segmentos (Q em kJ, T em °C): (0,−10) → (0,5;0) → (1,5;0) → (2,2;10) → (4,2;10) → (5,7;20). Calores das etapas: 0,5; 1,0; 0,7; 2,0; 1,5 kJ. Patamares de fusão de A em 0 °C e de B em 10 °C.",
+                    "resolucao_referencia": "Use as capacidades caloríficas somadas entre patamares e a respectiva entalpia de fusão em cada patamar.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Química",
+            "enunciado": "Duas soluções aquosas, contendo os cátions genéricos, A+ e B+, são preparadas com as concentrações iniciais descritas a seguir.\n\nSolução 1: [A+] = 2 × 10−2 mol L−1 e [B+] = 1 × 10−4 mol L−1.\n\nSolução 2: [A+] = 5 × 10−2 mol L−1 e [B+] = 1 × 10−3 mol L−1. A cada uma dessas soluções são adicionadas quantidades progressivas de um ânion C−, sem variação significativa do volume das soluções. Considere que os produtos de solubilidade dos sólidos AC(s) e BC(s) são iguais a 1 × 10−7 e 1 × 10−9, respectivamente. Com base nessas informações, determine o que se pede para a solução 1 e para a solução 2.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Qual sólido será formado primeiro com a adição progressiva de C− a cada uma das soluções? Justifique a sua resposta.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Solução 1: AC primeiro. Solução 2: BC primeiro.",
+                    "resolucao_referencia": "Compare [C⁻] crítica = Kps/[cátion]. Na solução 1 os limiares são 5×10⁻⁶ e 10⁻⁵ mol/L; na solução 2 são 2×10⁻⁶ e 10⁻⁶ mol/L.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Conforme C− é progressivamente adicionado, o segundo sólido começa a se formar. Nesse momento, qual é a concentração em solução do cátion desse primeiro sólido precipitado em cada solução?",
+                    "valor": 5.0,
+                    "resposta_esperada": "Solução 1: [A⁺] = 1,0 × 10⁻² mol/L. Solução 2: [B⁺] = 5,0 × 10⁻⁴ mol/L.",
+                    "resolucao_referencia": "Calcule a concentração do cátion do primeiro precipitado no limiar de formação do segundo.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Química",
+            "enunciado": "Uma amostra de 5,480 g de uma mistura de óxido e carbonato de um mesmo metal (com um estado de oxidação igual a +2 nesses compostos) é completamente dissolvida em excesso de ácido clorídrico. Nesse processo, 0,448 L (condições normais) de gás são liberados. Com base nessas informações, determine os valores numéricos",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "da composição da mistura, em frações mássicas, se a quantidade em mol de carbonato na mistura é duas vezes maior do que a quantidade do óxido;",
+                    "valor": 5.0,
+                    "resposta_esperada": "Fração mássica de óxido ≈ 0,28 e de carbonato ≈ 0,72.",
+                    "resolucao_referencia": "O gás é CO₂, gerado por 0,020 mol de carbonato. Há 0,010 mol de óxido. A massa da amostra permite obter a massa molar do metal, próxima à do bário.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "da concentração molar do sal formado na solução resultante, se o volume final da dissolução é igual a 200 mL.",
+                    "valor": 5.0,
+                    "resposta_esperada": "0,15 mol/L",
+                    "resolucao_referencia": "Formam-se 0,030 mol do cloreto em 0,200 L.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Química",
+            "enunciado": "Suponha que, em medições experimentais realizadas no espaço sideral, foi descoberto um sistema formado de gás hidrogênio atômico excitado. A energia desse hidrogênio excitado é igual a −0,34 meV, fazendo com que o sistema emita um espectro de ondas eletromagnéticas de forma aparentemente contínua. Considere o modelo do átomo proposto por Bohr para descrever esse sistema. Considere, ainda, que a energia do átomo de hidrogênio no estado fundamental é −13,6 eV e que o raio do átomo de hidrogênio no estado fundamental é igual a 53 pm. Acerca desse sistema, determine o que se pede a seguir.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Qual é o nível de energia no qual os átomos de hidrogênio excitados se encontram?",
+                    "valor": 3.34,
+                    "resposta_esperada": "n = 200",
+                    "resolucao_referencia": "Iguale −13,6/n² e −0,00034 eV.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Qual é o raio da órbita do elétron ao redor do próton nesses átomos de hidrogênio?",
+                    "valor": 3.33,
+                    "resposta_esperada": "2,12 μm (2,12 × 10⁻⁶ m)",
+                    "resolucao_referencia": "O raio aumenta como n²; multiplique 53 pm por 40000.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Qual é a razão entre a velocidade do elétron do átomo de hidrogênio no estado fundamental e no estado excitado?",
+                    "valor": 3.33,
+                    "resposta_esperada": "v_fundamental/v_excitado = 200",
+                    "resolucao_referencia": "A velocidade no modelo de Bohr é proporcional a 1/n.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Química",
+            "enunciado": "A primeira determinação experimental do tamanho de um núcleo foi feita a partir dos resultados do espalhamento de Rutherford de partículas α. Os resultados evidenciaram uma dependência entre o raio nuclear (R) e o número de massa (A), através da relação: R = R0A1/3, em que R0 é uma constante. Com base nessas informações, calcule o valor numérico:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "da densidade nuclear para o 29Cu63, considerando que o raio para 30Zn64 é 4,8 × 10−15 m;",
+                    "valor": 3.34,
+                    "resposta_esperada": "≈ 2,3 × 10¹⁷ kg/m³",
+                    "resolucao_referencia": "Use R₀ = 4,8×10⁻¹⁵ m/4 e aproxime a massa do núcleo por A unidades de massa atômica.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "da razão entre os raios nucleares do isótopo de magnésio 12Mg24 e do isótopo de ósmio 76Os192;",
+                    "valor": 3.33,
+                    "resposta_esperada": "R(Mg)/R(Os) = 1/2",
+                    "resolucao_referencia": "A razão é ∛(24/192).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "da densidade nuclear para o seabórgio 106Sg271, comparando-a com o valor da densidade nuclear do\n\n29Cu63 obtida no item (a) acima.",
+                    "valor": 3.33,
+                    "resposta_esperada": "≈ 2,3 × 10¹⁷ kg/m³, aproximadamente igual à do cobre.",
+                    "resolucao_referencia": "Com massa proporcional a A e volume proporcional a R³, o fator A cancela.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Química",
+            "enunciado": "O método de obtenção de magnésio metálico consiste nas seguintes etapas: I. Uma amostra de carbonato de cálcio sólido é aquecida a altas temperaturas, formando um produto sólido A e um gasoso B. II. Em seguida, o sólido A é tratado com água do mar, formando-se um hidróxido pouco solúvel que se ioniza formando os produtos C e D. III. Os ânions D reagem com cátions Mg2+ da água do mar. O resultado é um precipitado E. IV. O composto E é separado por filtração e dissolvido por meio da adição de uma solução aquosa de ácido clorídrico. V. A seguir, o solvente da solução é evaporado, obtendo-se o sal iônico F seco. VI. Finalmente, o sal F é submetido a uma eletrólise ígnea. Determine o que se pede.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Apresente as equações químicas balanceadas que representam as reações, identificando os produtos A, B, C, D, E e F formados.",
+                    "valor": 5.0,
+                    "resposta_esperada": "A=CaO, B=CO₂, C=Ca²⁺, D=OH⁻, E=Mg(OH)₂, F=MgCl₂. CaCO₃ → CaO+CO₂; CaO+H₂O → Ca(OH)₂ ⇌ Ca²⁺+2OH⁻; Mg²⁺+2OH⁻ → Mg(OH)₂; Mg(OH)₂+2HCl → MgCl₂+2H₂O.",
+                    "resolucao_referencia": "Identifique os produtos de calcinação, hidratação, precipitação e neutralização. O cloreto seco é isolado na evaporação.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Em relação à eletrólise ígnea, mostre as semi-equações que representam as semi-reações que ocorreram no anodo e no catodo, assim como a reação global.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Ânodo: 2Cl⁻ → Cl₂ + 2e⁻. Cátodo: Mg²⁺ + 2e⁻ → Mg. Global: MgCl₂ fundido → Mg + Cl₂.",
+                    "resolucao_referencia": "Na eletrólise ígnea, o cátion reduz e o cloreto oxida.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Química",
+            "enunciado": "Apresente os compostos orgânicos formados a partir das reações do etanoato de metila com os seguintes reagentes: I. solução aquosa de ácido clorídrico. II. solução aquosa de hidróxido de sódio. III. amônia gasosa. IV. Li(AlH4) dissolvido em dietil éter, seguido da adição de uma solução aquosa ácida.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "I: ácido etanoico e metanol. II: etanoato de sódio e metanol. III: etanamida e metanol. IV: etanol e metanol.",
+                    "resolucao_referencia": "São, respectivamente, hidrólise ácida, saponificação, aminólise e redução do éster a álcoois.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Química",
+            "enunciado": "Considere o composto de fórmula C4H8. Apresente:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "os seis isômeros estruturais e geométricos;",
+                    "valor": 5.0,
+                    "resposta_esperada": "But-1-eno, cis-but-2-eno, trans-but-2-eno, 2-metilpropeno, ciclobutano e metilciclopropano.",
+                    "resolucao_referencia": "A insaturação correspondente a C₄H₈ pode ser uma ligação dupla ou um anel.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a fórmula estrutural dos produtos dibromados formados nas reações de cada um desses seis isômeros com Br2. Considere que as condições das reações são adequadas para que ocorram de forma completa e produtos dibromados sejam gerados.",
+                    "valor": 5.0,
+                    "resposta_esperada": "But-1-eno → BrCH₂CHBrCH₂CH₃ (racêmico); cis-but-2-eno → CH₃CHBrCHBrCH₃ (racêmico); trans-but-2-eno → CH₃CHBrCHBrCH₃ (meso); 2-metilpropeno → BrCH₂CBr(CH₃)₂; ciclobutano → Br(CH₂)₄Br; metilciclopropano → BrCH₂CH₂CHBrCH₃ (racêmico).",
+                    "resolucao_referencia": "A adição anti à dupla distingue os dois but-2-enos. Nas condições de abertura dos anéis indicadas na questão, os bromos ocupam as extremidades da ligação rompida.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

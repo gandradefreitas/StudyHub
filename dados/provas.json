@@ -37,7 +37,9 @@
             "Inglês"
         ],
         "tempo": "05:00:00",
-        "arquivo": "ita/2025/1_fase.json"
+        "arquivo": "ita/2025/1_fase.json",
+        "ano": 2025,
+        "total_questoes": 48
     },
     {
         "id": 4,
@@ -48,7 +50,9 @@
             "Língua Portuguesa"
         ],
         "tempo": "04:00:00",
-        "arquivo": "ita/2025/2_fase/portugues.json"
+        "arquivo": "ita/2025/2_fase/portugues.json",
+        "ano": 2025,
+        "total_questoes": 15
     },
     {
         "id": 5,
@@ -75,5 +79,198 @@
         "tempo": "05:00:00",
         "total_questoes": 89,
         "arquivo": "enem/2026_dia2.json"
+    },
+    {
+        "id": 7,
+        "tipo": "ENEM",
+        "nome": "ENEM 2024",
+        "dia": "Primeiro Dia",
+        "areas": [
+            "Linguagens",
+            "Ciências Humanas"
+        ],
+        "tempo": "05:30:00",
+        "total_questoes": 90,
+        "arquivo": "enem/2024_dia1.json"
+    },
+    {
+        "id": 8,
+        "tipo": "ENEM",
+        "nome": "ENEM 2024",
+        "dia": "Segundo Dia",
+        "areas": [
+            "Ciências da Natureza",
+            "Matemática"
+        ],
+        "tempo": "05:00:00",
+        "total_questoes": 89,
+        "arquivo": "enem/2024_dia2.json"
+    },
+    {
+        "id": 9,
+        "tipo": "ENEM",
+        "nome": "ENEM 2023",
+        "dia": "Primeiro Dia",
+        "areas": [
+            "Linguagens",
+            "Ciências Humanas"
+        ],
+        "tempo": "05:30:00",
+        "total_questoes": 90,
+        "arquivo": "enem/2023_dia1.json"
+    },
+    {
+        "id": 10,
+        "tipo": "ENEM",
+        "nome": "ENEM 2023",
+        "dia": "Segundo Dia",
+        "areas": [
+            "Ciências da Natureza",
+            "Matemática"
+        ],
+        "tempo": "05:00:00",
+        "total_questoes": 89,
+        "arquivo": "enem/2023_dia2.json"
+    },
+    {
+        "id": 11,
+        "tipo": "ENEM",
+        "nome": "ENEM 2022",
+        "dia": "Primeiro Dia",
+        "areas": [
+            "Linguagens",
+            "Ciências Humanas"
+        ],
+        "tempo": "05:30:00",
+        "total_questoes": 90,
+        "arquivo": "enem/2022_dia1.json"
+    },
+    {
+        "id": 12,
+        "tipo": "ENEM",
+        "nome": "ENEM 2022",
+        "dia": "Segundo Dia",
+        "areas": [
+            "Ciências da Natureza",
+            "Matemática"
+        ],
+        "tempo": "05:00:00",
+        "total_questoes": 89,
+        "arquivo": "enem/2022_dia2.json"
+    },
+    {
+        "id": 13,
+        "tipo": "ENEM",
+        "nome": "ENEM 2021",
+        "dia": "Primeiro Dia",
+        "areas": [
+            "Linguagens",
+            "Ciências Humanas"
+        ],
+        "tempo": "05:30:00",
+        "total_questoes": 90,
+        "arquivo": "enem/2021_dia1.json"
+    },
+    {
+        "id": 14,
+        "tipo": "ENEM",
+        "nome": "ENEM 2021",
+        "dia": "Segundo Dia",
+        "areas": [
+            "Ciências da Natureza",
+            "Matemática"
+        ],
+        "tempo": "05:00:00",
+        "total_questoes": 89,
+        "arquivo": "enem/2021_dia2.json"
+    },
+    {
+        "id": 15,
+        "tipo": "ENEM",
+        "nome": "ENEM 2020",
+        "dia": "Primeiro Dia",
+        "areas": [
+            "Linguagens",
+            "Ciências Humanas"
+        ],
+        "tempo": "05:30:00",
+        "total_questoes": 90,
+        "arquivo": "enem/2020_dia1.json"
+    },
+    {
+        "id": 16,
+        "tipo": "ENEM",
+        "nome": "ENEM 2020",
+        "dia": "Segundo Dia",
+        "areas": [
+            "Ciências da Natureza",
+            "Matemática"
+        ],
+        "tempo": "05:00:00",
+        "total_questoes": 88,
+        "arquivo": "enem/2020_dia2.json"
+    },
+    {
+        "id": 17,
+        "tipo": "ITA",
+        "nome": "ITA 2026",
+        "ano": 2026,
+        "dia": "Primeira Fase",
+        "areas": [
+            "Matemática",
+            "Física",
+            "Química",
+            "Inglês"
+        ],
+        "tempo": "05:00:00",
+        "arquivo": "ita/2026/1_fase.json",
+        "total_questoes": 47
+    },
+    {
+        "id": 18,
+        "tipo": "ITA",
+        "nome": "ITA 2026 — Segunda Fase",
+        "ano": 2026,
+        "dia": "Português",
+        "areas": [
+            "Língua Portuguesa"
+        ],
+        "tempo": "04:00:00",
+        "arquivo": "ita/2026/2_fase/portugues.json",
+        "total_questoes": 15
+    },
+    {
+        "id": 19,
+        "tipo": "ITA",
+        "nome": "ITA 2024",
+        "ano": 2024,
+        "dia": "Primeira Fase",
+        "areas": [
+            "Física",
+            "Português",
+            "Inglês",
+            "Matemática",
+            "Química"
+        ],
+        "tempo": "05:00:00",
+        "arquivo": "ita/2024/1_fase.json",
+        "total_questoes": 59
+    },
+    {
+        "id": 20,
+        "tipo": "ITA",
+        "nome": "ITA 2023",
+        "ano": 2023,
+        "dia": "Primeira Fase",
+        "areas": [
+            "Física",
+            "Português",
+            "Inglês",
+            "Matemática",
+            "Química"
+        ],
+        "tempo": "05:00:00",
+        "arquivo": "ita/2023/1_fase.json",
+        "total_questoes": 58
     }
 ]

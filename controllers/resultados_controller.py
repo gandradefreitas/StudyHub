@@ -76,6 +76,7 @@ def obter_historico(usuario_id):
         historico.append({
             "id": tentativa_id,
             "modalidade": "discursiva",
+            "ano": ano,
             "data_realizacao": data_historico,
             "prova": f"{instituicao} {ano} — {fase}",
             "disciplina": disciplina,

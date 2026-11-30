@@ -1,0 +1,225 @@
+{
+    "instituicao": "ITA",
+    "ano": 2023,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Matemática",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Considere coordenadas cartesianas, salvo indicação contrária. ℕ = {1, 2, 3, …}. ℝ e ℂ designam os reais e os complexos.",
+        "i² = −1. Mₙ(ℝ) é o conjunto das matrizes reais de ordem n. m(AB) denota o comprimento do segmento AB."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=129",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Matemática",
+            "enunciado": "Sejam a e b números reais positivos. Considere o sistema linear nas incógnitas x, y e z:\n\n−ax + by + az = 0\nb²x + a³y + 4a²z = 0\n4a²x + a³y + b²z = 0\n\nSabendo que esse sistema admite solução não trivial, determine b em função de a. Determine o conjunto solução do sistema para a = 1/2.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "b = 2a. Para a = 1/2, S = {(t, 16t/15, −17t/15) : t ∈ ℝ}.",
+                    "resolucao_referencia": "Subtrair as duas últimas equações dá (b² − 4a²)(x − z) = 0. Se b ≠ 2a, o sistema só tem a solução nula. Para a = 1/2 e b = 1, resolva x − 2y − z = 0 e x + y/8 + z = 0.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Matemática",
+            "enunciado": "Considere as matrizes A = [[1, −2], [−2, 1]], B = [[0, 6], [6, 0]] e C = [[3, 3], [3, 3]]. Determine os números α ∈ ℝ tais que M = α²A + αB + C é invertível.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "α ∈ ℝ ∖ {0, 2, 3 − √15, 3 + √15}",
+                    "resolucao_referencia": "Uma matriz com diagonais u e termos fora da diagonal v tem determinante (u + v)(u − v). Os fatores aqui são −α² + 6α + 6 e 3α² − 6α.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Matemática",
+            "enunciado": "Determine o conjunto solução da inequação log na base (2 − x) de (−∛(x² + 2x − 3)) > log na base (2 − x) de (∛3).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "x ∈ (−2, 0)",
+                    "resolucao_referencia": "O logaritmando impõe −3 < x < 1, de modo que a base é maior que 1. Comparar os argumentos dá x² + 2x < 0.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Matemática",
+            "enunciado": "Considere o polinômio p(x) = x⁴ − x³ + x² − x + 1. Determine o quociente e o resto da divisão do polinômio q(x) = x¹⁰ − 1 por p(x) e encontre todas as raízes complexas de p(x).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "Quociente (x⁵ − 1)(x + 1), resto 0. Raízes e^(iπ/5), e^(3iπ/5), e^(7iπ/5) e e^(9iπ/5).",
+                    "resolucao_referencia": "Como (x+1)p(x)=x⁵+1, use a diferença de quadrados para a divisão e descarte −1 das raízes de x⁵+1.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Matemática",
+            "enunciado": "Sejam A = cos(α) + cos(β) e B = sen(α) − sen(β), com α, β ∈ ℝ. Calcule sen(α − β) em função de A e B, sabendo que A e B não são ambos nulos.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "2AB/(A² + B²)",
+                    "resolucao_referencia": "As fórmulas de soma e diferença dão um fator 2cos((α + β)/2) em A e B. Cancele-o ao formar 2AB/(A²+B²).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Matemática",
+            "enunciado": "Considere um triângulo ABC tal que m(AB) = 4, m(AC) = 5 e BÂC = 60°. Seja D um ponto no lado AB tal que m(AD) = 1. Encontre o raio do círculo inscrito no triângulo BCD.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "15√3/[2(3 + 2√21)]",
+                    "resolucao_referencia": "Pela lei dos cossenos BC = CD = √21. A área é 15√3/4. Divida a área pelo semiperímetro.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Matemática",
+            "enunciado": "Determine os pontos P pertencentes à elipse E definida pela equação x²/4 + y² = 1, tais que os segmentos de reta que ligam P aos focos de E formam um ângulo de 60°.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "(±4√2/3, ±1/3), com os sinais independentes",
+                    "resolucao_referencia": "As distâncias focais somam 4 e a lei dos cossenos dá produto 4/3. Somando os quadrados das distâncias, obtém-se x²+y²=11/3.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Matemática",
+            "enunciado": "Um cilindro equilátero é apoiado sobre uma de suas bases e parcialmente preenchido com água. Quando uma esfera é colocada em seu interior, de modo a tocar o fundo, o nível de água atinge a altura do cilindro. Se o raio da esfera é igual ao raio da base do cilindro e o volume de água é 2000π/3 cm³, determine a área da superfície lateral do cilindro e o volume da esfera.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "Área lateral 400π cm². Volume da esfera 4000π/3 cm³.",
+                    "resolucao_referencia": "A água ocupa 2πr³ − 4πr³/3, dando r = 10 cm. A altura do cilindro é 2r.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Matemática",
+            "enunciado": "Um triângulo tem perímetro 20 e seus ângulos internos α, β e γ satisfazem sen(α) + sen(β) + sen(γ) = 2. Sabendo que um dos lados desse triângulo mede 8, determine a medida dos outros dois lados.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "6 + √11 e 6 − √11",
+                    "resolucao_referencia": "A lei dos senos dá raio circunscrito 5 e sen do ângulo oposto a 8 igual a 4/5. A lei dos cossenos elimina o ângulo obtuso e dá produto dos outros lados igual a 25.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Matemática",
+            "enunciado": "Em um decágono convexo, de quantas formas podemos escolher duas diagonais que não se interceptam?",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "175 formas",
+                    "resolucao_referencia": "Há 35 diagonais. Subtraia de C(35,2) as C(10,4) interseções internas e os 10·C(7,2) pares com vértice comum.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

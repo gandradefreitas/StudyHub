@@ -6,7 +6,10 @@ from pathlib import Path
 
 from database.resultados_repository import listar_resultados_usuario, listar_acertos_por_tentativa
 from database.respostas_discursivas_repository import listar_tentativas_discursivas_usuario
-from services.provas_service import obter_prova
+from services.notas_ita_service import (
+    AREAS_ITA, CORTES_FINAIS, areas_primeira_fase, carregar_edicoes_ita, formatar_nota, nota_portugues, nota_primeira,
+)
+from services.provas_service import listar_provas, obter_prova
 
 
 AREAS_ENEM = {
@@ -15,7 +18,6 @@ AREAS_ENEM = {
     "Natureza": "Ciências da Natureza",
     "Matematica": "Matemática",
 }
-AREAS_ITA = ("Matemática", "Física", "Química", "Inglês")
 
 
 @lru_cache(maxsize=1)
@@ -38,14 +40,19 @@ def faixa_enem(area, acertos, total):
     return faixas[equivalente], equivalente, maximo
 
 
-def avaliar_ita(acertos):
-    ciencias = sum(acertos[area] for area in AREAS_ITA[:3])
-    abaixo_do_minimo = [area for area in AREAS_ITA if acertos[area] < 5]
+def avaliar_ita(acertos, ano=None):
+    areas = areas_primeira_fase(ano)
+    classificatorias = areas[:-1]
+    total = len(classificatorias) * 12
+    ciencias = sum(acertos[area] for area in classificatorias)
+    abaixo_do_minimo = [area for area in areas if acertos[area] < 5]
     return {
-        "nota": ciencias * 10 / 36,
+        "nota": ciencias * 10 / total,
         "ciencias": ciencias,
+        "total_classificatorias": total,
+        "acertos_por_area": {area: acertos[area] for area in areas},
         "disciplinas_abaixo": abaixo_do_minimo,
-        "eliminado": bool(abaixo_do_minimo or ciencias < 18),
+        "eliminado": bool(abaixo_do_minimo or ciencias < total // 2),
     }
 
 
@@ -73,7 +80,9 @@ def detalhar_enem(prova, resultado, acertos):
     return areas
 
 
-def carregar_notas(usuario_id):
+def carregar_notas(usuario_id, envios_redacao):
+    catalogo = listar_provas()
+    anos_ita = {p["id"]: p["ano"] for p in catalogo if p["tipo"] == "ITA"}
     respostas = defaultdict(list)
     for linha in listar_acertos_por_tentativa(usuario_id):
         respostas[linha["resultado_id"]].append(linha["questao_numero"])
@@ -103,15 +112,26 @@ def carregar_notas(usuario_id):
                 "areas": detalhar_enem(prova, resultado, acertos) if tem_detalhes else [],
             })
         elif prova.tipo == "ITA":
-            ita_objetivas.append({
+            acertos.update(prova.creditos_por_area)
+            tentativa = {
                 **resultado,
                 "primeira_fase": prova.dia == "Primeira Fase",
-                "avaliacao": avaliar_ita(acertos) if prova.dia == "Primeira Fase" and tem_detalhes else None,
-            })
+                "creditos_por_area": prova.creditos_por_area,
+                "nota_portugues": formatar_nota(nota_portugues(resultado))
+                if prova.dia == "Português" else None,
+                "avaliacao": avaliar_ita(acertos, anos_ita[prova_id])
+                if prova.dia == "Primeira Fase" and tem_detalhes else None,
+            }
+            tentativa["nota_primeira"] = formatar_nota(nota_primeira(tentativa))
+            ita_objetivas.append(tentativa)
 
     ita_discursivas = [
         {**tentativa, **resumir_correcao_discursiva(tentativa)}
         for tentativa in listar_tentativas_discursivas_usuario(usuario_id)
         if tentativa["instituicao"] == "ITA" and tentativa["status"] in ("finalizada", "corrigida")
     ]
-    return {"enem": enem, "ita_objetivas": ita_objetivas, "ita_discursivas": ita_discursivas}
+    return {
+        "enem": enem, "ita_objetivas": ita_objetivas, "ita_discursivas": ita_discursivas,
+        "ita_edicoes": carregar_edicoes_ita(catalogo, ita_objetivas, ita_discursivas, envios_redacao),
+        "ita_cortes": CORTES_FINAIS,
+    }

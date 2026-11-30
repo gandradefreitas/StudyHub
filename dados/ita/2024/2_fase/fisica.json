@@ -1,0 +1,330 @@
+{
+    "instituicao": "ITA",
+    "ano": 2024,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Física",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Aceleração local da gravidade g = 10 m/s².",
+        "Constante de gravitação universal G = 6,7 × 10⁻¹¹ N·m²/kg³. Velocidade da luz no vácuo c = 3,0 × 10⁸ m/s.",
+        "Se necessário, use (1 + x)ⁿ ≈ 1 + nx para |x| ≪ 1."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=141",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Física",
+            "enunciado": "Considere um banco de três pernas, todas de mesmo comprimento, com um assento em formato de disco de raio R e massa m. Este banco está sobre uma superfície horizontal perfeitamente plana e os seus pés tocam o solo em três pontos que correspondem aos vértices de um triângulo equilátero de aresta l. O banco é construído de tal forma que o eixo de simetria do assento intercepta o centro geométrico do triângulo. Uma barra de massa M e comprimento L > 2R é afixada sobre o banco, de modo que uma de suas extremidades permanece junto à borda do assento e a outra ultrapassa os seus limites. A barra passa pelo centro do assento e está orientada na mesma direção que uma das mediatrizes do triângulo equilátero. A figura mostra o banco, com a barra, em vista superior.\n\nConsiderando este sistema, responda aos seguintes itens:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q01.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "supondo que o sistema está em condição de equilíbrio, determine a expressão da reação normal do piso sobre o pé do banco que está apoiado no ponto A;",
+                    "valor": 5.0,
+                    "resposta_esperada": "Nₐ = (m + M)g/3 − Mg(L − 2R)/(√3ℓ)",
+                    "resolucao_referencia": "Tome momentos em torno da reta BC. A altura do triângulo de apoio é √3ℓ/2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "determine o intervalo de valores de L para os quais o banco permanece em equilíbrio, mantidos todos os outros parâmetros fixos.",
+                    "valor": 5.0,
+                    "resposta_esperada": "2R < L ≤ min(4R, 2R + (m+M)ℓ/(√3M))",
+                    "resolucao_referencia": "Exija o centro de massa da barra sobre o assento e reação Nₐ não negativa.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Física",
+            "enunciado": "Um professor desenvolveu um projeto para o estudo de ondas estacionárias em cordas. Para tal, utilizou um gerador de frequência f, um fio de náilon de densidade linear de massa μ, dois pedestais universais, uma roldana e um bloco de massa m. A distância da roldana até o gerador é ℓ₀. Toda a montagem foi acoplada sobre uma plataforma de madeira com rodas permitindo sua locomoção ao longo do eixo x, conforme mostra a figura. A massa total do sistema era M. Em repouso, o gerador de frequências foi ajustado para que a vibração na corda apresentasse uma única crista.\n\nUma vez que a frequência de ajuste no gerador seja dobrada com relação à frequência inicial, qual deve ser a força F⃗ aplicada sobre o sistema para que se visualize uma única crista novamente? Despreze o atrito.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q02.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "F = √15 Mg, no sentido positivo do eixo x",
+                    "resolucao_referencia": "Dobrar a frequência para o mesmo modo exige quadruplicar a tração. No referencial acelerado, T = m√(g² + a²), logo a = √15 g.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Física",
+            "enunciado": "Considere duas situações: (i) uma partícula A de massa m e carga q, sob influência de um campo elétrico constante E⃗ = Eî, é colocada para oscilar pela ação de uma mola de rigidez k e comprimento livre ℓ₀, ao longo do eixo x; (ii) uma segunda partícula, B, é conectada à A, pela mesma mola, na presença de E⃗. A partícula B é neutra e tem massa m.\n\nDesconsiderando efeitos de radiação eletromagnética e de atrito, determine:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q03.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "o período de oscilação do sistema massa-mola na situação (i);",
+                    "valor": 3.34,
+                    "resposta_esperada": "T = 2π√(m/k)",
+                    "resolucao_referencia": "O campo elétrico desloca a posição de equilíbrio, sem alterar a frequência.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a frequência angular ω de oscilação da massa A em relação ao centro de massa na situação (ii);",
+                    "valor": 3.33,
+                    "resposta_esperada": "ω = √(2k/m)",
+                    "resolucao_referencia": "No referencial do centro de massa, a coordenada relativa tem massa reduzida m/2.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "a equação horária de cada partícula em (ii), sabendo que, inicialmente, a massa A está em repouso e passa pela origem do sistema de coordenadas, ao passo que a massa B também está em repouso e se encontra a uma distância ℓ₀ de A.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Com ω = √(2k/m), xₐ(t) = qEt²/(4m) + qE(1 − cos(ωt))/(4k); xᵦ(t) = ℓ₀ + qEt²/(4m) − qE(1 − cos(ωt))/(4k).",
+                    "resolucao_referencia": "Separe a aceleração uniforme do centro de massa da oscilação relativa e aplique as posições e velocidades iniciais.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Física",
+            "enunciado": "Um grupo de estudantes estava trabalhando na concepção de termômetro a gás a volume constante, conforme a figura. Com intuito de calibrar o termômetro, os estudantes mediram a pressão do gás, P₀, a 0 °C. Em seguida, o bulbo de vidro do termômetro foi posto em contato com uma quantidade de água a 100 °C, resultando em uma elevação h da coluna de mercúrio, constituindo assim uma escala de temperatura. Entretanto, notou-se que a altura h, atingida pelo mercúrio, não correspondia, de forma precisa, aos valores calculados inicialmente. Após muitas discussões os estudantes concluíram que a expansão térmica do bulbo foi a causa dessa discrepância.\n\nDado o exposto e assumindo que a densidade do mercúrio seja dada por ρ e a aceleração gravitacional por g, responda aos itens abaixo.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q04.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Assumindo que o gás no interior do bulbo seja ideal, calcule o valor relativo à altura h desconsiderando o efeito de dilatação térmica do bulbo.",
+                    "valor": 5.0,
+                    "resposta_esperada": "h₀ = (100/273,15) P₀/(ρg)",
+                    "resolucao_referencia": "A volume constante, P/P₀ = 373,15/273,15 e ρgh₀ é a diferença de pressões.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Sabendo que V₀ é o volume do bulbo à 0 °C e que α é o coeficiente de dilatação linear do vidro, calcule qual deve ser a diferença entre o valor medido de h e o valor calculado inicialmente se esta fosse a única causa da discrepância. Despreze as dimensões do orifício de contato entre o bulbo e o capilar.",
+                    "valor": 5.0,
+                    "resposta_esperada": "h medido − h₀ = −(373,15/273,15)(P₀/(ρg)) · 300α/(1 + 300α)",
+                    "resolucao_referencia": "O volume em 100 °C é V₀(1 + 300α) na aproximação de dilatação volumétrica de primeira ordem. A elevação medida é menor.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Física",
+            "enunciado": "Considere dois objetos idênticos inicialmente em equilíbrio térmico à temperatura T₁. Um refrigerador realiza trabalho W e faz um dos objetos atingir a temperatura T₂. Considere que os objetos não trocam calor com o meio externo e tudo acontece a pressão constante. Sendo Cₚ a capacidade térmica de cada objeto a pressão constante, qual o valor mínimo de W?\n\nDado: A variação de entropia ΔS a pressão constante entre temperaturas Tᵢ e T_f é ΔS = Cₚ ln(T_f/Tᵢ).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "W mínimo = Cₚ(T₂ + T₁²/T₂ − 2T₁) = Cₚ(T₂ − T₁)²/T₂",
+                    "resolucao_referencia": "Para o mínimo, o processo é reversível. A soma das entropias é zero e a temperatura final do outro corpo é T₁²/T₂.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Física",
+            "enunciado": "Um observatório analisa a frequência de uma emissão eletromagnética, de frequência natural fₑ, proveniente de duas estrelas que formam um sistema binário com órbitas circulares. O gráfico obtido está representado na figura. Com base nesse gráfico, estime:",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q06.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "a distância que separa as duas estrelas em metros;",
+                    "valor": 5.0,
+                    "resposta_esperada": "Aproximadamente 7,4 × 10¹⁰ m",
+                    "resolucao_referencia": "As velocidades pelo efeito Doppler são cerca de 3,0 × 10⁵ e 1,5 × 10⁵ m/s. Divida a soma pela frequência angular de período igual a 12 dias.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "a massa de cada uma das estrelas em quilogramas.",
+                    "valor": 5.0,
+                    "resposta_esperada": "Estrela 1: 7,5 × 10³¹ kg; estrela 2: 1,5 × 10³² kg, aproximadamente",
+                    "resolucao_referencia": "Cada aceleração centrípeta é igual à aceleração gravitacional produzida pela outra estrela.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Física",
+            "enunciado": "Deseja-se focalizar um feixe monocromático paralelo em torno de um ponto F. Devido ao baixo comprimento de onda λ e efeitos de absorção no material, não é possível utilizar uma lente convergente usual para focalizar essa radiação. Como alternativa, utiliza-se uma rede de difração constituída por um arranjo de anéis concêntricos em torno de um círculo absorvedor de raio r₁. Os anéis concêntricos intercalam regiões com obstáculos absorvedores (preto) e sem obstáculos absorvedores (cinza), como indicado na figura.\n\nObtenha uma expressão para os raios rₙ (n > 1) dos anéis concêntricos, que podem ser absorvedores (n ímpar) ou sem obstáculos (n par), em função de λ, r₁, da distância f do centro dos anéis ao ponto F e do índice inteiro n, de forma que o arranjo funcione como um focalizador.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q07.png",
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "rₙ = √((√(r₁² + f²) + (n − 1)λ/2)² − f²)",
+                    "resolucao_referencia": "A cada anel, o caminho até F cresce em λ/2. Os anéis transmissivos alternados têm diferença de caminho λ.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Física",
+            "enunciado": "Quatro cargas idênticas de valor q1 estão dispostas nos vértices de um quadrado de lado 2a e quatro cargas q2 estão posicionadas nos pontos médios das arestas, conforme mostra a figura.\n\nConsiderando que o sistema esteja no vácuo, faça o que se pede nos itens a seguir.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q08.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Obtenha a energia potencial deste sistema de cargas em termos da permissividade elétrica no vácuoϵ0, q1, q2 e a.",
+                    "valor": 5.0,
+                    "resposta_esperada": "U = [q₁²(4 + √2)/2 + q₂²(2√2 + 1) + 8q₁q₂(1 + 1/√5)]/(4πε₀a)",
+                    "resolucao_referencia": "Some a energia de cada par. Os vértices têm quatro pares adjacentes e dois diagonais; faça o mesmo para os pontos médios e some os 16 pares mistos.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Sabendo que as cargas q2 estão fixas, determine qual deve ser a razão q1/q2 para que o sistema permaneça em equilíbrio estático.",
+                    "valor": 5.0,
+                    "resposta_esperada": "q₁/q₂ = −(1 + 3/(5√5))/(1/4 + 1/(8√2)) ≈ −3,75",
+                    "resolucao_referencia": "As cargas têm sinais opostos. Nas componentes da força sobre um vértice, as outras cargas q₁ contribuem com 1/4 + 1/(8√2) e os pontos médios com 1 + 3/(5√5), na unidade 1/(4πε₀a²).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 5.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Física",
+            "enunciado": "Um painel solar é um gerador elétrico capaz de converter energia luminosa em energia elétrica. Uma vez exposto à luz solar, processos físicos geram uma diferença de potencial elétrico capaz de gerar corrente elétrica. Uma curva característica I – V de um dispositivo como esse é fornecida abaixo.\n\nFaça o que se pede nos itens a seguir.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-fisica-q09.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Obtenha a força eletromotriz do painel solar.",
+                    "valor": 3.34,
+                    "resposta_esperada": "46 V aproximadamente",
+                    "resolucao_referencia": "A força eletromotriz é a tensão em circuito aberto, no zero de I.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Determine a corrente elétrica gerada pela célula solar quando seus terminais são ligados por resistências de 2,5 Ω, 5 Ω e 10 Ω, respectivamente. Descreva o procedimento usado para chegar à resposta.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Aproximadamente 8,1 A, 7,6 A e 4,3 A, respectivamente",
+                    "resolucao_referencia": "Leia as interseções da curva do painel com as retas I = V/R.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Faça um esboço do gráfico da potência elétrica P fornecida pela célula solar em função da tensão V entre os terminais do gerador. Indique os pontos de potência nula e se há algum ponto de operação de potência máxima.",
+                    "valor": 3.33,
+                    "resposta_esperada": "P(V) = V·I(V). P é nula em V = 0 e V ≈ 46 V. A curva sobe quase linearmente até um máximo próximo de 37–38 V e cai até zero.",
+                    "resolucao_referencia": "Multiplique a ordenada da curva I–V pela tensão. O máximo fica próximo do joelho da curva, com potência em torno de 290 W.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Física",
+            "enunciado": "Em um acelerador cíclotron, uma partícula 1 carregada com carga q, massa m₀ e energia cinética K, submetida a um campo magnético B⃗ = −Bẑ, percorre uma trajetória curvilínea de raio r₁ em um plano xy. No mesmo acelerador, uma partícula 2 carregada com carga 2q, massa 2m₀ e energia cinética 4K, submetida ao mesmo campo magnético, percorre outra trajetória curvilínea de raio r₂. Considerando efeitos relativísticos, estime a razão r₂/r₁ em termos da energia cinética K, massa m₀ e velocidade da luz c.\n\nDado: No referencial do acelerador, a expressão equivalente à resultante centrípeta no contexto da mecânica relativística é p²/(γm₀r), onde p é o momento relativístico, γ é o fator de Lorentz e r é o raio da trajetória circular.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": null,
+                    "enunciado": null,
+                    "valor": 10.0,
+                    "resposta_esperada": "r₂/r₁ = 2√((K + m₀c²)/(K + 2m₀c²))",
+                    "resolucao_referencia": "Use r = p/(|q|B) e pc = √(K(K + 2mc²)) para cada partícula.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 10.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -4,15 +4,11 @@ import re
 import unicodedata
 
 from corretor_discursivo import gerar_correcao, preparar_dados_correcao
-from services.provas_discursivas_service import obter_prova_discursiva
+from services.provas_discursivas_service import (
+    DISCIPLINAS_ITA_DISCURSIVAS, obter_prova_discursiva_ita,
+)
 from validador import calcular_nota
 
-
-ARQUIVOS_PROVA_ITA = {
-    "matematica": "ita/2025/2_fase/matematica.json",
-    "fisica": "ita/2025/2_fase/fisica.json",
-    "quimica": "ita/2025/2_fase/quimica.json",
-}
 
 CRITERIO_RESPOSTA_FINAL = "Comparar a resposta final com o gabarito cadastrado."
 CRITERIO_Q8A_GEOMETRIA = "Identificar quatro partículas nos vértices de um quadrado."
@@ -194,20 +190,20 @@ def _pontos_item(item):
     )
 
 
-def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matematica"):
+def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matematica", *, ano=2025):
     """Avalia as respostas finais da prova, sem pontuar o processo de resolução."""
-    disciplina_slug = {
-        "Matemática": "matematica", "matematica": "matematica",
-        "Física": "fisica", "fisica": "fisica",
-        "Química": "quimica", "quimica": "quimica",
-    }.get(disciplina)
-    if disciplina_slug not in ARQUIVOS_PROVA_ITA:
-        raise ValueError(f"Disciplina não suportada para resposta final: {disciplina}")
-    prova = obter_prova_discursiva(ARQUIVOS_PROVA_ITA[disciplina_slug])
+    disciplina_slug = next(
+        (slug for slug, nome in DISCIPLINAS_ITA_DISCURSIVAS.items() if disciplina in (slug, nome)),
+        None,
+    )
+    prova = obter_prova_discursiva_ita(ano, disciplina_slug)
+
+    # Estas exceções envolvem itens específicos da prova de 2025.
+    disciplina_legada = disciplina_slug if ano == 2025 else None
 
     originais = []
     correcoes = []
-    itens_em_branco = []
+    itens_avaliados_localmente = []
 
     for questao in prova.questoes:
         for item in questao.itens:
@@ -216,7 +212,7 @@ def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matem
             resposta = str(
                 respostas.get((questao.numero, item.letra), "") or ""
             ).strip()
-            criterios_originais = _criterios_item(disciplina_slug, letra, item.valor)
+            criterios_originais = _criterios_item(disciplina_legada, letra, item.valor)
             original = {
                 "letra": letra,
                 "valor": item.valor,
@@ -224,22 +220,31 @@ def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matem
             }
             originais.append(original)
 
-            if not resposta:
-                itens_em_branco.append({
+            mesma_resposta = (
+                disciplina_legada is None
+                and unicodedata.normalize("NFC", resposta)
+                == unicodedata.normalize("NFC", item.resposta_esperada.strip())
+            )
+            if not resposta or mesma_resposta:
+                justificativa = (
+                    "A resposta final coincide com o gabarito."
+                    if mesma_resposta else "Nenhuma resposta foi registrada para este item; foi atribuído zero."
+                )
+                itens_avaliados_localmente.append({
                     "letra": letra,
                     "status": "avaliado",
                     "pontos_maximos": item.valor,
                     "criterios": [{
                         "criterio": criterio["criterio"],
                         "pontos_maximos": criterio["valor"],
-                        "pontos_sugeridos": 0,
-                        "status": "nao_atendido",
-                        "justificativa": "Nenhuma resposta foi registrada para este item; foi atribuído zero.",
+                        "pontos_sugeridos": criterio["valor"] if mesma_resposta else 0,
+                        "status": "atendido" if mesma_resposta else "nao_atendido",
+                        "justificativa": justificativa,
                         "evidencias": [],
                         "erros": [],
                         "omissoes": [],
                     } for criterio in criterios_originais],
-                    "justificativa": "Nenhuma resposta foi registrada para este item; foi atribuído zero.",
+                    "justificativa": justificativa,
                 })
                 continue
 
@@ -274,13 +279,13 @@ def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matem
             "resumo": {"pontos_fortes": [], "pontos_a_melhorar": []},
             "itens": [],
             "alertas": [],
-            "observacoes_gerais": "Não houve respostas preenchidas; os itens receberam zero.",
+            "observacoes_gerais": "",
         }
 
     itens_por_letra = {
         item.get("letra"): item for item in resposta_ia.get("itens", [])
     }
-    for item in itens_em_branco:
+    for item in itens_avaliados_localmente:
         itens_por_letra[item["letra"]] = item
 
     resposta_ia["itens"] = [
@@ -303,7 +308,7 @@ def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matem
     # conceder pontos de procedimento nem pontuação parcial por etapas.
     for item in resposta_ia["itens"]:
         criterios = item.get("criterios", [])
-        if item.get("letra") == "Q8a" and disciplina_slug == "fisica":
+        if item.get("letra") == "Q8a" and disciplina_legada == "fisica":
             avaliacao = _avaliar_configuracao_q8a(
                 respostas_por_letra["Q8a"], item["pontos_maximos"]
             )
@@ -314,7 +319,7 @@ def corrigir_tentativa_resposta_final(tentativa_id, respostas, disciplina="matem
         avaliador_deterministico = {
             ("quimica", "Q7a"): _avaliar_quimica_q7a,
             ("quimica", "Q10c"): _avaliar_quimica_q10c,
-        }.get((disciplina_slug, item.get("letra")))
+        }.get((disciplina_legada, item.get("letra")))
         if avaliador_deterministico:
             avaliacao = avaliador_deterministico(
                 respostas_por_letra[item["letra"]], item["pontos_maximos"]

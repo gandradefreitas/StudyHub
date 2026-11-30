@@ -98,7 +98,18 @@ def test_temas_enem_usam_instrucoes_compartilhadas(monkeypatch, dados_discursivo
     with app.test_client() as cliente:
         with cliente.session_transaction() as sessao:
             sessao["usuario_id"] = dados_discursivos["usuarios"][0]
-        for tema in ("sus-2026", "envelhecimento-2025", "teatro-2025"):
+        lista = cliente.get("/redacoes").get_data(as_text=True)
+        assert 'href="/redacoes/tema/heranca-africana-2024"' in lista
+        assert "Desafios para a valorização da herança africana no Brasil" in lista
+        assert 'href="/redacoes/tema/trabalho-de-cuidado-2023"' in lista
+        assert "Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil" in lista
+        assert 'href="/redacoes/tema/povos-tradicionais-2022"' in lista
+        assert "Desafios para a valorização de comunidades e povos tradicionais no Brasil" in lista
+        assert 'href="/redacoes/tema/registro-civil-2021"' in lista
+        assert "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil" in lista
+        assert 'href="/redacoes/tema/estigma-saude-mental-2020"' in lista
+        assert "O estigma associado às doenças mentais na sociedade brasileira" in lista
+        for tema in ("sus-2026", "envelhecimento-2025", "teatro-2025", "heranca-africana-2024", "trabalho-de-cuidado-2023", "povos-tradicionais-2022", "registro-civil-2021", "estigma-saude-mental-2020"):
             pagina = cliente.get(f"/redacoes/tema/{tema}").get_data(as_text=True)
             assert pagina.count('id="instrucoes-redacao"') == 1
             assert pagina.index('id="instrucoes-redacao"') < pagina.index('id="aviso-linhas"')
@@ -107,6 +118,42 @@ def test_temas_enem_usam_instrucoes_compartilhadas(monkeypatch, dados_discursivo
                 assert "Material provisório" not in pagina
                 assert "<h3>Texto IV</h3>" in pagina
                 assert "expectativas sociais" in pagina
+            if tema == "heranca-africana-2024":
+                assert "Desafios para a valorização da herança africana no Brasil" in pagina
+                apoio = pagina.split('id="apoio"', 1)[1].split("</section>", 1)[0]
+                assert all(f"<h3>Texto {numero}</h3>" in apoio for numero in ("I", "II", "IV", "V"))
+                assert "<h3>Texto III</h3>" not in apoio
+                assert "<h3>Texto VI</h3>" not in apoio
+                assert "<img" not in apoio
+            if tema == "trabalho-de-cuidado-2023":
+                assert "Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil" in pagina
+                apoio = pagina.split('id="apoio"', 1)[1].split("</section>", 1)[0]
+                assert all(f"<h3>Texto {numero}</h3>" in apoio for numero in ("I", "II", "III"))
+                assert "<h3>Texto IV</h3>" not in apoio
+                assert "<img" not in apoio
+                assert '<th scope="row">Homens</th><td>11,0</td>' in apoio
+                assert '<th scope="row">Mulheres</th><td>21,4</td>' in apoio
+            if tema == "povos-tradicionais-2022":
+                assert "Desafios para a valorização de comunidades e povos tradicionais no Brasil" in pagina
+                apoio = pagina.split('id="apoio"', 1)[1].split("</section>", 1)[0]
+                assert all(f"<h3>Texto {numero}</h3>" in apoio for numero in ("I", "III", "IV"))
+                assert "<h3>Texto II</h3>" not in apoio
+                assert "<img" not in apoio
+
+            if tema == "registro-civil-2021":
+                assert "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil" in pagina
+                apoio = pagina.split('id="apoio"', 1)[1].split("</section>", 1)[0]
+                assert all(f"<h3>Texto {numero}</h3>" in apoio for numero in ("I", "III"))
+                assert "<h3>Texto II</h3>" not in apoio
+                assert "<h3>Texto IV</h3>" not in apoio
+                assert "<img" not in apoio
+            if tema == "estigma-saude-mental-2020":
+                assert "O estigma associado às doenças mentais na sociedade brasileira" in pagina
+                apoio = pagina.split('id="apoio"', 1)[1].split("</section>", 1)[0]
+                assert all(f"<h3>Texto {numero}</h3>" in apoio for numero in ("I", "II"))
+                assert "<h3>Texto III</h3>" not in apoio
+                assert "<img" not in apoio
+
 
 
 def test_ita_usa_titulo_rubrica_e_escala_proprios(monkeypatch, dados_discursivos):

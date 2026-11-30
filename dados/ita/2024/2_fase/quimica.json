@@ -1,0 +1,593 @@
+{
+    "instituicao": "ITA",
+    "ano": 2024,
+    "fase": "Segunda Fase",
+    "tipo": "discursiva",
+    "disciplina": "Química",
+    "tempo": "4 horas",
+    "convencoes": [
+        "Nₐ = 6,02 × 10²³ mol⁻¹, F = 9,65 × 10⁴ C/mol, carga elementar = 1,60 × 10⁻¹⁹ C.",
+        "R = 8,21 × 10⁻² atm·L/(mol·K) = 8,31 J/(mol·K) = 1,98 cal/(mol·K). h = 6,63 × 10⁻³⁴ J·s e c = 3,0 × 10⁸ m/s. e ≈ 2,72.",
+        "1 atm = 760 Torr = 1,01325 × 10⁵ Pa. 1 J = 1 N·m = 1 kg·m²/s² = 6,24 × 10¹⁸ eV.",
+        "CNTP: 0 °C e 1 atm (22,4 L/mol). Condições ambientes: 25 °C e 1 atm. Condições padrão: 1 bar, atividade unitária e sólido cristalino mais estável.",
+        "ln X = 2,3 log X e log 2 = 0,30. EPH: eletrodo padrão de hidrogênio.",
+        "Massas molares (g/mol): H 1,01; B 10,81; C 12,01; N 14,01; O 16,00; Na 22,99; S 32,06; Cl 35,45; K 39,10; Zn 65,38; Se 78,97; Nb 92,91; Ag 107,87; Te 127,60; Po 209,00."
+    ],
+    "fonte_resolucoes": "https://comentario.fariasbrito.com.br/vest/index.php?vid=141",
+    "questoes": [
+        {
+            "numero": 1,
+            "area": "Química",
+            "enunciado": "Para cada par de substâncias abaixo, indique qual apresenta maior ponto de fusão e justifique sua indicação.",
+            "imagem": "https://res.cloudinary.com/nwfhf2sc/image/upload/ita-2024-fase2-quimica-q01.png",
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Benzeno ou naftaleno",
+                    "valor": 2.0,
+                    "resposta_esperada": "Naftaleno",
+                    "resolucao_referencia": "A molécula maior apresenta forças de dispersão mais intensas.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Ácido etanoico ou propanona",
+                    "valor": 2.0,
+                    "resposta_esperada": "Ácido etanoico",
+                    "resolucao_referencia": "O ácido estabelece ligações de hidrogênio intermoleculares.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "H₂O ou D₂O",
+                    "valor": 2.0,
+                    "resposta_esperada": "D₂O",
+                    "resolucao_referencia": "O ponto de fusão da água pesada é maior por efeito isotópico.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "CSe₂ ou CS₂",
+                    "valor": 2.0,
+                    "resposta_esperada": "CSe₂",
+                    "resolucao_referencia": "A maior polarizabilidade intensifica as forças de dispersão.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                },
+                {
+                    "letra": "e",
+                    "enunciado": "Os dois isômeros representados na figura.",
+                    "valor": 2.0,
+                    "resposta_esperada": "4-hidroxibenzoato de metila, o isômero para à esquerda",
+                    "resolucao_referencia": "No isômero orto predomina a ligação de hidrogênio intramolecular, que reduz as interações intermoleculares.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "area": "Química",
+            "enunciado": "Considere as seguintes substâncias:\n\nI. 2-metil-1-butanol II. 3-metil-2-butanol\n\nEscreva as equações químicas que descrevem as reações abaixo, apresentando a fórmula estrutural dos compostos orgânicos envolvidos, ou seja, reagentes, eventuais produtos intermediários e produtos finais.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "I com excesso de agente oxidante.",
+                    "valor": 2.5,
+                    "resposta_esperada": "HOCH₂CH(CH₃)CH₂CH₃ → OHCCH(CH₃)CH₂CH₃ → HOOCCH(CH₃)CH₂CH₃",
+                    "resolucao_referencia": "Oxide o álcool primário passando pelo 2-metilbutanal até o ácido 2-metilbutanoico.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "II com excesso de agente oxidante.",
+                    "valor": 2.5,
+                    "resposta_esperada": "CH₃CH(OH)CH(CH₃)CH₃ + [O] → CH₃COCH(CH₃)CH₃ + H₂O",
+                    "resolucao_referencia": "A oxidação do álcool secundário dá 3-metilbutan-2-ona.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "II com o produto final da reação do item a), em meio ácido.",
+                    "valor": 2.5,
+                    "resposta_esperada": "CH₃CH₂CH(CH₃)COOH + HOCH(CH₃)CH(CH₃)CH₃ ⇌ CH₃CH₂CH(CH₃)COOCH(CH₃)CH(CH₃)CH₃ + H₂O",
+                    "resolucao_referencia": "A esterificação em meio ácido produz 2-metilbutanoato de 3-metilbutan-2-ila.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Produto orgânico final do item b) com NaBH4(aq), seguido de tratamento com ácido diluído.",
+                    "valor": 2.5,
+                    "resposta_esperada": "CH₃COCH(CH₃)CH₃ → CH₃CH(O⁻)CH(CH₃)CH₃ → CH₃CH(OH)CH(CH₃)CH₃",
+                    "resolucao_referencia": "O borohidreto reduz a carbonila. A protonação do alcóxido produz 3-metilbutan-2-ol, em mistura racêmica.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "area": "Química",
+            "enunciado": "São descritos dois experimentos (Exp. 1 e Exp. 2) a respeito de uma solução aquosa de uma substância A, de massa molar igual a 50 g mol−1 , que não se dissocia e não se volatiliza. Os experimentos foram realizados a 25 °C.\n\nExp. 1 – Em um béquer, foram dissolvidos 100 g da substância A em 360 mL de água pura. A seguir, colocou-se o béquer em um recipiente que foi fechado. Exp. 2 – Em um béquer denominado I, preparou-se a mesma solução descrita no Exp.1, e em outro béquer denominado II, adicionou-se 360 mL de água pura. Em seguida, os béqueres I e II foram colocados em um recipiente que foi fechado.\n\nConsidere que a solução aquosa de A se comporte idealmente, a massa específica da água seja 1 g cm−3 e a pressão de vapor da água seja 23,8 Torr a 25 °C. A partir das informações acima:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "determine os valores numéricos das frações molares da substância A e da água na solução do Exp. 1;",
+                    "valor": 2.5,
+                    "resposta_esperada": "x(A) = 1/11 ≈ 0,091 e x(H₂O) = 10/11 ≈ 0,909",
+                    "resolucao_referencia": "Há 2 mol de A e 20 mol de água.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "determine o valor numérico da fração molar da água na fase de vapor no Exp.1;",
+                    "valor": 2.5,
+                    "resposta_esperada": "1",
+                    "resolucao_referencia": "A água é o único componente volátil.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "determine o valor numérico da pressão de vapor da água, em Torr, no Exp. 1;",
+                    "valor": 2.5,
+                    "resposta_esperada": "21,64 Torr, aproximadamente",
+                    "resolucao_referencia": "Pela lei de Raoult, 23,8 Torr vezes 10/11.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "desconsiderando o efeito causado pelo volume do recipiente no Exp. 2, descreva sucintamente e de forma qualitativa o que acontecerá com o volume do líquido no béquer I após o equilíbrio ter sido atingido.",
+                    "valor": 2.5,
+                    "resposta_esperada": "O volume do líquido no béquer I aumenta",
+                    "resolucao_referencia": "A água migra da água pura para a solução, cuja pressão de vapor é menor.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 4,
+            "area": "Química",
+            "enunciado": "Considere as semicélulas descritas e os respectivos potenciais do elemento galvânico em relação ao eletrodo padrão de hidrogênio.\n\nSemicélula A: Ag₂O(s) | Ag(s) em meio básico. E° = 0,342 V.\nSemicélula B: NbO₂(s) | Nb(s) em meio ácido. E° = −0,690 V.\n\nCom base nas informações fornecidas, apresente:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "As equações químicas balanceadas que representam as semirreações, especificando o catodo e o anodo.",
+                    "valor": 3.34,
+                    "resposta_esperada": "Cátodo: Ag₂O(s) + H₂O(l) + 2e⁻ → 2Ag(s) + 2OH⁻(aq). Ânodo: Nb(s) + 2H₂O(l) → NbO₂(s) + 4H⁺(aq) + 4e⁻.",
+                    "resolucao_referencia": "O maior potencial de redução pertence ao eletrodo de prata.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "A equação química que representa a reação global.",
+                    "valor": 3.33,
+                    "resposta_esperada": "2Ag₂O(s) + Nb(s) → 4Ag(s) + NbO₂(s)",
+                    "resolucao_referencia": "Some as semirreações e cancele elétrons e água após a neutralização de H⁺ e OH⁻.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "O valor numérico da força eletromotriz.",
+                    "valor": 3.33,
+                    "resposta_esperada": "1,032 V",
+                    "resolucao_referencia": "Subtraia −0,690 V de 0,342 V.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 5,
+            "area": "Química",
+            "enunciado": "Os dados da tabela abaixo foram obtidos em um estudo de determinação dos parâmetros cinéticos de uma reação hipotética e irreversível do tipo A + B → C + D.\n\nExperimento | [A] (mol/L) | [B] (mol/L) | T (K) | v (mol·L⁻¹·min⁻¹)\n1 | 0,50 | 0,50 | 400 | 1,25 × 10⁻²\n2 | 0,50 | 0,25 | 400 | 6,25 × 10⁻³\n3 | 1,00 | 0,25 | 400 | 2,50 × 10⁻²\n4 | 0,50 | 0,50 | 500 | 1,25 × 10⁻¹\n\nNão havendo mudança no mecanismo da reação no intervalo de temperatura considerado, determine os seguintes valores numéricos:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Ordem da reação em relação ao reagente A.",
+                    "valor": 1.67,
+                    "resposta_esperada": "2",
+                    "resolucao_referencia": "Dos experimentos 2 e 3, dobrar [A] quadruplica a taxa.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.67
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Ordem da reação em relação ao reagente B.",
+                    "valor": 1.67,
+                    "resposta_esperada": "1",
+                    "resolucao_referencia": "Dos experimentos 2 e 1, dobrar [B] duplica a taxa.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.67
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Ordem global da reação.",
+                    "valor": 1.67,
+                    "resposta_esperada": "3",
+                    "resolucao_referencia": "Some as ordens parciais.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.67
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "Constante de velocidade da reação a 400 K, com sua respectiva unidade de medida.",
+                    "valor": 1.67,
+                    "resposta_esperada": "0,10 L²·mol⁻²·min⁻¹",
+                    "resolucao_referencia": "Divida a taxa do experimento 1 por [A]²[B].",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.67
+                        }
+                    ]
+                },
+                {
+                    "letra": "e",
+                    "enunciado": "Constante de velocidade da reação a 500 K, com sua respectiva unidade de medida.",
+                    "valor": 1.66,
+                    "resposta_esperada": "1,0 L²·mol⁻²·min⁻¹",
+                    "resolucao_referencia": "No experimento 4 as concentrações são iguais às do 1, e a taxa é dez vezes maior.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.66
+                        }
+                    ]
+                },
+                {
+                    "letra": "f",
+                    "enunciado": "Energia de ativação da reação, em kcal mol−1 .",
+                    "valor": 1.66,
+                    "resposta_esperada": "9,1 kcal/mol aproximadamente",
+                    "resolucao_referencia": "A equação de Arrhenius dá Eₐ = R ln(10)/(1/400 − 1/500).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 1.66
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 6,
+            "area": "Química",
+            "enunciado": "Considere que a água destilada esteja em equilíbrio com a atmosfera, em dois ambientes distintos (I e II), nos quais a pressão parcial de CO₂ foi medida em pCO₂,I = 300 × 10⁻⁶ atm e pCO₂,II = 600 × 10⁻⁶ atm. Com base nessas informações e considerando apenas a primeira dissociação do ácido carbônico,",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "escreva a equação química que representa o equilíbrio entre a água e o CO2;",
+                    "valor": 3.34,
+                    "resposta_esperada": "CO₂(g) + 2H₂O(l) ⇌ H₃O⁺(aq) + HCO₃⁻(aq)",
+                    "resolucao_referencia": "Pode-se separar dissolução, hidratação a H₂CO₃ e primeira ionização.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "escreva uma expressão matemática para o pH da amostra de água em função da pressão parcial de CO2;",
+                    "valor": 3.33,
+                    "resposta_esperada": "pH = −½ log₁₀(Kₐ,₁ Kₕ pCO₂), com Kₕ incluindo os equilíbrios anteriores à dissociação",
+                    "resolucao_referencia": "A concentração de H⁺ praticamente iguala a de bicarbonato. Pela lei de Henry e pela ionização, o produto é proporcional à pressão de CO₂.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "determine o valor numérico da diferença de pH (pHII – pHI) entre as duas amostras de água.",
+                    "valor": 3.33,
+                    "resposta_esperada": "pH(II) − pH(I) = −0,15",
+                    "resolucao_referencia": "A pressão no ambiente II é o dobro da de I. Logo, a diferença é −½ log₁₀(2).",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 7,
+            "area": "Química",
+            "enunciado": "Uma solução foi preparada por meio da dissolução de 1,330 g de uma mistura de NaCl(s) e KCl(s) em água. A essa solução, foram adicionados 10 mL de uma solução 4,0 mol.L-1 em AgNO3 para precipitar todo cloreto na amostra. Posteriormente, o sólido foi removido e uma placa de zinco foi adicionada à solução sobrenadante. Após um tempo suficiente para a reação completa, verificou-se uma variação de massa de 1,506 g na placa de zinco. Com base nessas informações, determine as quantidades, em mol, de:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "zinco consumido na placa;",
+                    "valor": 3.34,
+                    "resposta_esperada": "0,010 mol de Zn",
+                    "resolucao_referencia": "Cada mol de Zn perdido acrescenta dois mols de Ag à placa. O ganho líquido é 150,36 g/mol de Zn.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "cloreto na solução inicial;",
+                    "valor": 3.33,
+                    "resposta_esperada": "0,020 mol de cloreto",
+                    "resolucao_referencia": "Dos 0,040 mol de Ag⁺ iniciais, 0,020 mol são consumidos na placa. O restante precipita cloreto.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "NaCl(s) e KCl(s) na mistura inicial.",
+                    "valor": 3.33,
+                    "resposta_esperada": "0,010 mol de NaCl e 0,010 mol de KCl",
+                    "resolucao_referencia": "Use a soma de quantidades de cloreto e a massa total de 1,330 g.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 8,
+            "area": "Química",
+            "enunciado": "As resinas epoxídicas contêm pelo menos dois grupos epóxidos terminais por molécula e reagem com um agente de cura para a formação de um polímero por meio de uma reação de cura (ou reticulação). Uma forma comum de se obter resina epoxídica envolve a reação entre epicloridrina (1-cloro-2,3-epoxipropano) e bisfenol-A (4,4′-di-hidroxi-2,2-difenilpropano).",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Apresente a fórmula estrutural da epicloridrina e do bisfenol-A.",
+                    "valor": 3.34,
+                    "resposta_esperada": "Epicloridrina: oxirano com um substituinte –CH₂Cl. Bisfenol A: (p-HOC₆H₄)₂C(CH₃)₂.",
+                    "resolucao_referencia": "O epóxido é um éter de três membros. As duas hidroxilas fenólicas do bisfenol A são para em relação ao carbono central.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Escreva a equação química balanceada entre as substâncias do item a) para a formação de uma resina epoxídica.",
+                    "valor": 3.33,
+                    "resposta_esperada": "Para n = 0, bisfenol A + 2 epicloridrinas → diglicidil éter do bisfenol A (DGEBA) + 2 HCl. Em meio básico, pode-se escrever bisfenol A + 2 epicloridrinas + 2 NaOH → DGEBA + 2 NaCl + 2 H₂O. Para n unidades de prolongamento, (n+1) bisfenol A + (n+2) epicloridrina → resina com dois epóxidos terminais + (n+2) HCl.",
+                    "resolucao_referencia": "A transformação forma éteres nas hidroxilas fenólicas. A resina conserva grupos oxirano nos terminais e pode conter unidades internas β-hidroxiladas.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Escreva a equação química entre um anel epóxido e o agente de cura 4,4′-diaminodifenilmetano (DDM).",
+                    "valor": 3.33,
+                    "resposta_esperada": "O –NH₂ do DDM abre o anel epóxido e gera R–CH(OH)–CH₂–NH–C₆H₄–CH₂–C₆H₄–NH₂, com substituições para. A reação com outros anéis promove reticulação.",
+                    "resolucao_referencia": "Na abertura, o nitrogênio forma ligação com o carbono do epóxido, e o oxigênio passa a hidroxila.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 9,
+            "area": "Química",
+            "enunciado": "Seja a reação A → B, que apresenta lei de velocidade de primeira ordem (em relação a A) e constante de velocidade k₁ igual a 5 × 10⁻⁴ s⁻¹ a 300 K. A reação reversa, B → A, também é de primeira ordem (em relação a B) e, a 300 K, tem uma constante de velocidade k₂ igual a um milésimo de k₁. A constante de velocidade total em direção ao equilíbrio é dada pela soma das constantes de velocidade direta e reversa, e para cada aumento de 10 K na temperatura, os valores de k₁ são duplicados e os de k₂ são quadruplicados.\n\nDeseja-se realizar essa reação buscando a máxima constante de velocidade total possível, mas utilizando um reator limitado a uma temperatura de trabalho de até 500 K, e mantendo um rendimento mínimo de 24,41%, representado por [B]eq/[A]eq ≥ 1/4,096. Com base nessas restrições, determine:",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "qual das propriedades constitui o limitante para a operação do reator, a temperatura ou o rendimento;",
+                    "valor": 2.5,
+                    "resposta_esperada": "O rendimento mínimo",
+                    "resolucao_referencia": "K = k₁/k₂ decresce com a temperatura e atinge o limite antes de 500 K.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "o valor numérico da temperatura de operação;",
+                    "valor": 2.5,
+                    "resposta_esperada": "420 K",
+                    "resolucao_referencia": "A razão a 300 K é 1000 e cai pela metade a cada 10 K. A condição-limite é atingida após 12 passos.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "o valor numérico do rendimento de operação;",
+                    "valor": 2.5,
+                    "resposta_esperada": "24,41% (razão [B]eq/[A]eq ≈ 0,2441)",
+                    "resolucao_referencia": "Substitua 12 passos em 1000/2¹², usando a definição do enunciado.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                },
+                {
+                    "letra": "d",
+                    "enunciado": "se a constante de velocidade total na condição de operação supera o valor de 10 s−1 .",
+                    "valor": 2.5,
+                    "resposta_esperada": "Sim, aproximadamente 10,44 s⁻¹",
+                    "resolucao_referencia": "Some 5 × 10⁻⁴·2¹² e 5 × 10⁻⁷·4¹².",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 2.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "numero": 10,
+            "area": "Química",
+            "enunciado": "Sejam as substâncias simples na forma alotrópica mais estável nas condições padrão dos elementos de números atômicos Z, (Z-2) e (Z-3). Considere que 96,0 g da substância simples gasosa de um calcogênio de número atômico Z reage estequiometricamente com\n\nI. a substância simples sólida do elemento de número atômico (Z-2), formando aproximadamente 132,0 g de um gás; II. a substância simples sólida do elemento de número atômico (Z-3), formando aproximadamente 139,2 g de um sólido.\n\nResponda as questões abaixo, utilizando as informações fornecidas.",
+            "imagem": null,
+            "itens": [
+                {
+                    "letra": "a",
+                    "enunciado": "Identifique os elementos químicos de números atômicos Z, (Z-2) e (Z-3).",
+                    "valor": 3.34,
+                    "resposta_esperada": "Z = 8 (oxigênio), Z − 2 = 6 (carbono), Z − 3 = 5 (boro)",
+                    "resolucao_referencia": "O calcogênio gasoso é O₂; as diferenças de massas das reações identificam carbono e boro.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.34
+                        }
+                    ]
+                },
+                {
+                    "letra": "b",
+                    "enunciado": "Apresente a equação química balanceada que representa a reação entre as substâncias simples dos elementos de números atômicos Z e (Z-2).",
+                    "valor": 3.33,
+                    "resposta_esperada": "C(s, grafite) + O₂(g) → CO₂(g)",
+                    "resolucao_referencia": "A massa de carbono combinada é 36 g.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                },
+                {
+                    "letra": "c",
+                    "enunciado": "Apresente a equação química balanceada que representa a reação entre as substâncias simples dos elementos de números atômicos Z e (Z-3).",
+                    "valor": 3.33,
+                    "resposta_esperada": "4B(s) + 3O₂(g) → 2B₂O₃(s)",
+                    "resolucao_referencia": "A massa de boro combinada é 43,2 g.",
+                    "criterios_correcao": [
+                        {
+                            "criterio": "Comparar a resposta final com o gabarito cadastrado.",
+                            "pontos": 3.33
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
