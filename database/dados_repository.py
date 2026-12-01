@@ -2,10 +2,12 @@ from database.conexao import conectar
 
 
 def obter_dados_exportacao(usuario_id):
+    with conectar() as conexao, conexao.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        return _consultar_dados_exportacao(cursor, usuario_id)
 
-    conexao = conectar()
-    cursor = conexao.cursor()
 
+def _consultar_dados_exportacao(cursor, usuario_id):
     cursor.execute("""
         SELECT
             id,
@@ -113,8 +115,13 @@ def obter_dados_exportacao(usuario_id):
             WHERE t.usuario_id = %s ORDER BY r.id""",
         "experiencia": """SELECT origem, referencia, exp_decimos, registrado_em
             FROM experiencia_atividades WHERE usuario_id = %s ORDER BY registrado_em, origem, referencia""",
-        "leituras_idiomas": """SELECT texto_id, palavras, concluido_em, acertos
+        "leituras_idiomas": """SELECT texto_id, palavras, concluido_em, acertos, ultimo_envio_em
             FROM leituras_idiomas WHERE usuario_id = %s ORDER BY concluido_em, texto_id""",
+        "rascunhos_provas_objetivas": """SELECT id, prova_id, inicio
+            FROM tentativas_provas_objetivas
+            WHERE usuario_id = %s AND resultado_id IS NULL ORDER BY inicio, id""",
+        "molduras_equipadas": """SELECT nivel FROM molduras_equipadas WHERE usuario_id = %s""",
+        "niveis_notificados": """SELECT nivel FROM niveis_notificados WHERE usuario_id = %s""",
         "redacoes": """SELECT instituicao, ano, tema, titulo, texto, notas, nota, tempo_segundos, criado_em
             FROM redacoes WHERE usuario_id = %s ORDER BY id""",
         "rascunhos_redacoes_surpresa": """SELECT instituicao, rodada, segundos, texto, titulo
@@ -123,8 +130,6 @@ def obter_dados_exportacao(usuario_id):
     for nome, consulta in consultas.items():
         cursor.execute(consulta, (usuario_id,))
         adicionais[nome] = cursor.fetchall()
-
-    conexao.close()
 
     return {
         "usuario": usuario,

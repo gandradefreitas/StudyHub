@@ -2,8 +2,12 @@ import os
 from datetime import datetime, timezone
 from secrets import token_urlsafe
 
+from authlib.integrations.base_client import OAuthError
 from authlib.integrations.flask_client import OAuth
 from flask import abort, flash, redirect, render_template, request, session, url_for
+from joserfc.errors import JoseError
+from psycopg.errors import UniqueViolation
+from requests.exceptions import RequestException
 
 from controllers.web.configuracoes_controller import excluir_conta as excluir_conta_controller
 from controllers.web.login_controller import realizar_login
@@ -37,8 +41,22 @@ def login_google():
 
 
 def google_callback():
+    exclusao = session.get("google_exclusao")
+    if exclusao and exclusao["estado"] != request.args.get("state"):
+        exclusao = None
 
-    token = google.authorize_access_token()
+    try:
+        token = google.authorize_access_token()
+    except (OAuthError, JoseError, RequestException):
+        if exclusao:
+            session.pop("google_exclusao", None)
+            flash("A confirmação da exclusão pelo Google foi interrompida.", "mensagem-erro")
+            return redirect(url_for("pagina_configuracoes"))
+        flash("Não foi possível entrar com Google. Tente novamente.", "mensagem-erro")
+        return redirect(url_for("pagina_login"))
+
+    if exclusao:
+        session.pop("google_exclusao", None)
 
     userinfo = token.get("userinfo")
 
@@ -47,18 +65,15 @@ def google_callback():
 
     google_id = userinfo.get("sub")
     email = userinfo.get("email")
-    nome = userinfo.get("name")
     email_verificado = userinfo.get("email_verified")
 
     if not google_id or not email:
         return "O Google não forneceu os dados necessários.", 400
 
-    if not email_verificado:
+    if email_verificado is not True:
         return "O e-mail da conta Google não foi verificado.", 400
 
-    exclusao = session.get("google_exclusao")
-    if exclusao and exclusao["estado"] == request.args.get("state"):
-        session.pop("google_exclusao", None)
+    if exclusao:
         usuario_id = session.get("usuario_id")
         conta = obter_usuario_por_id(usuario_id) if usuario_id else None
         if (
@@ -68,66 +83,59 @@ def google_callback():
             or conta["google_id"] != google_id
             or conta["senha"] is not None
         ):
-            flash("Confirme a exclusão com a conta Google vinculada ao StudyHub.", "mensagem-erro")
+            flash("Confirme a exclusão com a conta Google vinculada ao Ektiva.", "mensagem-erro")
             return redirect(url_for("pagina_configuracoes"))
         if not excluir_usuario(usuario_id):
             flash("Não foi possível excluir a conta.", "mensagem-erro")
             return redirect(url_for("pagina_configuracoes"))
         return _sair_de_conta_excluida()
 
-    # 1. Procurar uma conta já vinculada ao Google
     usuario = buscar_por_google_id(google_id)
-
     if usuario:
+        return _entrar_com_google(usuario["id"], usuario["nome"])
 
-        session.clear()
-        session["usuario_id"] = usuario["id"]
-        session["nome"] = usuario["nome"]
-
-        return redirect(
-            url_for("dashboard")
-        )
-
-    # 2. Procurar uma conta existente pelo e-mail
     usuario = buscar_por_email(email)
+    if not usuario:
+        nome = (userinfo.get("name") or "").strip() or email.split("@", 1)[0]
+        usuario_id = salvar_usuario_google(nome, email, google_id)
+        if usuario_id is not None:
+            return _entrar_com_google(usuario_id, nome)
 
-    if usuario:
+        # Outro pedido pode ter registrado a conta enquanto este estava em andamento.
+        usuario = buscar_por_google_id(google_id)
+        if usuario:
+            return _entrar_com_google(usuario["id"], usuario["nome"])
+        usuario = buscar_por_email(email)
+
+    if usuario and usuario["google_id"] is None and usuario["senha"] is not None:
         session["google_vinculo_email"] = email
         session["google_vinculo_id"] = google_id
+        return redirect(url_for("vincular_google_conta"))
 
-        return redirect(
-            url_for("vincular_google_conta")
-        )
+    return _falha_vinculo_google()
 
-    # 3. Criar uma nova conta Google
-    usuario_id = salvar_usuario_google(
-        nome,
-        email,
-        google_id
-    )
 
+def _entrar_com_google(usuario_id, nome):
     session.clear()
     session["usuario_id"] = usuario_id
     session["nome"] = nome
+    return redirect(url_for("dashboard"))
 
-    return redirect(
-        url_for("dashboard")
-    )
+
+def _falha_vinculo_google():
+    session.pop("google_vinculo_email", None)
+    session.pop("google_vinculo_id", None)
+    flash("Não foi possível vincular a conta Google. Tente acessar com seu método de login atual.", "mensagem-erro")
+    return redirect(url_for("pagina_login"))
 
 
 def vincular_google_conta():
+    email = session.get("google_vinculo_email")
+    google_id = session.get("google_vinculo_id")
+    if not email or not google_id:
+        return redirect(url_for("pagina_login"))
 
     if request.method == "POST":
-
-        email = session.get("google_vinculo_email")
-        google_id = session.get("google_vinculo_id")
-
-        if not email or not google_id:
-
-            return redirect(
-                url_for("pagina_login")
-            )
-
         senha = request.form.get("senha", "")
         chave = _chave_limite_login(email)
         if not reservar_tentativa(chave):
@@ -150,19 +158,15 @@ def vincular_google_conta():
                 "vincular_google.html"
             )
 
-        vincular_google(
-            usuario["id"],
-            google_id
-        )
+        try:
+            vinculado = vincular_google(usuario["id"], google_id, email=email, senha=usuario["senha"])
+        except UniqueViolation:
+            return _falha_vinculo_google()
+        if not vinculado:
+            return _falha_vinculo_google()
 
         limpar_tentativas(chave)
-        session.clear()
-        session["usuario_id"] = usuario["id"]
-        session["nome"] = usuario["nome"]
-
-        return redirect(
-            url_for("dashboard")
-        )
+        return _entrar_com_google(usuario["id"], usuario["nome"])
 
     return render_template(
         "vincular_google.html"

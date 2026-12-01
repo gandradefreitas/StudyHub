@@ -4,7 +4,7 @@ O servidor web salva provas e redações e retorna ao aluno a página de resulta
 
 ## Execução local
 
-Na pasta do StudyHub, configure as variáveis de ambiente que você usa no site. Execute `python -m database.criar_banco` para aplicar as migrações. Use `python executar_local.py` para iniciar o site e o worker em processos separados. Pressionar Ctrl+C encerra ambos. Se preferir executá-los em terminais distintos, use `python app.py` e `python worker_correcao_discursiva.py`. Não é necessário iniciar a fila ao entrar no site nem depender do Agendador de Tarefas do Windows.
+Na pasta do Ektiva, configure as variáveis de ambiente que você usa no site. Execute `python -m database.criar_banco` para aplicar as migrações. Use `python executar_local.py` para iniciar o site e o worker em processos separados. Pressionar Ctrl+C encerra ambos. Se preferir executá-los em terminais distintos, use `python app.py` e `python worker_correcao_discursiva.py`. Não é necessário iniciar a fila ao entrar no site nem depender do Agendador de Tarefas do Windows.
 
 O worker precisa de `DATABASE_URL` e `GEMINI_API_KEY`. Ao usar um banco cujo nome difira de `studyhub` ou `studyhub_test`, configure também `STUDYHUB_BANCO_WORKER` com o nome real do banco de destino.
 

@@ -1,5 +1,5 @@
 from calendar import monthrange
-from datetime import date
+from datetime import datetime
 
 from services.dados import preparar_exportacao
 from database.questoes_repository import obter_desempenho_questoes, obter_desempenho_questoes_por_area
@@ -8,6 +8,7 @@ from services.metricas_estudo import (
     obter_evolucao_estudos, obter_tempo_total_estudado, resumir_desempenho_objetivo,
 )
 from services.provas_service import listar_provas
+from utils.horario import SAO_PAULO
 
 
 def obter_dados_relatorio(usuario_id):
@@ -25,7 +26,7 @@ def obter_dados_relatorio(usuario_id):
                 registro["prova"] = f"Prova {prova_id}"
                 registro["instituicao"] = None
 
-    hoje = date.today()
+    hoje = datetime.now(SAO_PAULO).date()
     inicio = hoje.replace(day=1)
     fim = hoje.replace(day=monthrange(hoje.year, hoje.month)[1])
     dados["estatisticas"] = {

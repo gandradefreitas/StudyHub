@@ -1,5 +1,5 @@
 """
-Motor de verificação matemática do StudyHub.
+Motor de verificação matemática do Ektiva.
 
 Este arquivo é a fachada pública: reexporta a API dos módulos da pasta motor_matematico/
 e mantém o bloco de testes (execute este arquivo para rodar a bateria de regressão).

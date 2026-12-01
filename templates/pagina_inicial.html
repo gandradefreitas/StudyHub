@@ -1,7 +1,7 @@
 {% extends "base_publico.html" %}
-{% block titulo %}StudyHub | Estudos para ENEM e ITA{% endblock %}
-{% block descricao %}Organize sua rotina, pratique provas do ENEM e do ITA, escreva redações e acompanhe sua evolução no StudyHub.{% endblock %}
-{% block og_titulo %}StudyHub | Estudos para ENEM e ITA{% endblock %}
+{% block titulo %}Ektiva | Estudos para ENEM e ITA{% endblock %}
+{% block descricao %}Organize sua rotina, pratique provas do ENEM e do ITA, escreva redações e acompanhe sua evolução no Ektiva.{% endblock %}
+{% block og_titulo %}Ektiva | Estudos para ENEM e ITA{% endblock %}
 {% block og_descricao %}Questões, simulados, redações, leitura em inglês e espanhol e organização de estudos.{% endblock %}
 {% block css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='paginas/entrada.css') }}">
@@ -12,7 +12,7 @@
 <a class="entrada-pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="entrada-topo entrada-largura">
     <a class="entrada-marca" href="{{ url_for('pagina_inicial') }}">
-        <span><i class="bi bi-book-half" aria-hidden="true"></i></span>StudyHub
+        <span><i class="bi bi-book-half" aria-hidden="true"></i></span>Ektiva
     </a>
     <nav aria-label="Página inicial">
         <a href="#recursos">Recursos</a>
@@ -56,7 +56,7 @@
 
     <section id="recursos" class="entrada-recursos" aria-labelledby="titulo-recursos">
         <div class="entrada-largura">
-            <h2 id="titulo-recursos">O que você pode fazer no StudyHub</h2>
+            <h2 id="titulo-recursos">O que você pode fazer no Ektiva</h2>
             <div class="entrada-grade">
                 {% for icone, titulo, descricao in [
                     ('journal-check', 'Questões e simulados', 'Pratique com questões objetivas do ENEM e do ITA e faça provas discursivas da segunda fase do ITA.'),
@@ -96,7 +96,7 @@
     </section>
 </main>
 <footer class="entrada-largura entrada-rodape">
-    <strong>StudyHub</strong>
+    <strong>Ektiva</strong>
     <span>Ferramenta independente de preparação para estudos. As estimativas não são notas oficiais.</span>
 </footer>
 {% endblock %}

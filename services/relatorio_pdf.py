@@ -34,15 +34,15 @@ def gerar_relatorio_pdf(dados):
         leftMargin=1.7 * cm,
         topMargin=1.7 * cm,
         bottomMargin=2 * cm,
-        title="Relatório de dados - StudyHub",
-        author="StudyHub"
+        title="Relatório de dados - Ektiva",
+        author="Ektiva"
     )
 
     estilos = getSampleStyleSheet()
 
     estilos.add(
         ParagraphStyle(
-            name="TituloStudyHub",
+            name="TituloEktiva",
             parent=estilos["Title"],
             fontName="Helvetica-Bold",
             fontSize=24,
@@ -55,7 +55,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="SubtituloStudyHub",
+            name="SubtituloEktiva",
             parent=estilos["Normal"],
             fontSize=10,
             alignment=TA_CENTER,
@@ -66,7 +66,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="SecaoStudyHub",
+            name="SecaoEktiva",
             parent=estilos["Heading2"],
             fontName="Helvetica-Bold",
             fontSize=13,
@@ -80,7 +80,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="TextoStudyHub",
+            name="TextoEktiva",
             parent=estilos["BodyText"],
             fontName="Helvetica",
             fontSize=8.5,
@@ -92,7 +92,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="TextoPequenoStudyHub",
+            name="TextoPequenoEktiva",
             parent=estilos["BodyText"],
             fontName="Helvetica",
             fontSize=7.5,
@@ -104,8 +104,8 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="CabecalhoTabelaStudyHub",
-            parent=estilos["TextoPequenoStudyHub"],
+            name="CabecalhoTabelaEktiva",
+            parent=estilos["TextoPequenoEktiva"],
             fontName="Helvetica-Bold",
             textColor=colors.white
         )
@@ -113,7 +113,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="IndicadorValorStudyHub",
+            name="IndicadorValorEktiva",
             parent=estilos["Heading2"],
             fontName="Helvetica-Bold",
             fontSize=19,
@@ -126,7 +126,7 @@ def gerar_relatorio_pdf(dados):
 
     estilos.add(
         ParagraphStyle(
-            name="IndicadorRotuloStudyHub",
+            name="IndicadorRotuloEktiva",
             parent=estilos["Normal"],
             fontSize=8,
             leading=11,
@@ -256,7 +256,7 @@ def gerar_relatorio_pdf(dados):
         elementos.append(
             Paragraph(
                 titulo,
-                estilos["SecaoStudyHub"]
+                estilos["SecaoEktiva"]
             )
         )
 
@@ -269,7 +269,7 @@ def gerar_relatorio_pdf(dados):
             [
                 Paragraph(
                     formatar_texto(coluna),
-                    estilos["CabecalhoTabelaStudyHub"]
+                    estilos["CabecalhoTabelaEktiva"]
                 )
                 for coluna in cabecalho
             ]
@@ -280,7 +280,7 @@ def gerar_relatorio_pdf(dados):
             dados_tabela.append([
                 Paragraph(
                     formatar_texto(valor),
-                    estilos["TextoPequenoStudyHub"]
+                    estilos["TextoPequenoEktiva"]
                 )
                 for valor in linha
             ])
@@ -371,12 +371,12 @@ def gerar_relatorio_pdf(dados):
         for valor, rotulo in indicadores:
             valor_formatado = Paragraph(
                 formatar_texto(valor),
-                estilos["IndicadorValorStudyHub"]
+                estilos["IndicadorValorEktiva"]
             )
 
             rotulo_formatado = Paragraph(
                 formatar_texto(rotulo),
-                estilos["IndicadorRotuloStudyHub"]
+                estilos["IndicadorRotuloEktiva"]
             )
 
             celulas.append([
@@ -488,22 +488,22 @@ def gerar_relatorio_pdf(dados):
 
     elementos.append(
         Paragraph(
-            "StudyHub",
-            estilos["TituloStudyHub"]
+            "Ektiva",
+            estilos["TituloEktiva"]
         )
     )
 
     elementos.append(
         Paragraph(
             "Relatório de desempenho acadêmico",
-            estilos["SubtituloStudyHub"]
+            estilos["SubtituloEktiva"]
         )
     )
 
     elementos.append(
         Paragraph(
             f"Exportado em {datetime.now(SAO_PAULO).strftime('%d/%m/%Y às %H:%M')}",
-            estilos["TextoStudyHub"]
+            estilos["TextoEktiva"]
         )
     )
 
@@ -597,7 +597,7 @@ def gerar_relatorio_pdf(dados):
         if dias_com_atividade:
             adicionar_tabela(["Dia", "Tempo estudado"], dias_com_atividade, [8 * cm, 8 * cm])
         else:
-            elementos.append(Paragraph("Nenhum tempo registrado neste mês.", estilos["TextoStudyHub"]))
+            elementos.append(Paragraph("Nenhum tempo registrado neste mês.", estilos["TextoEktiva"]))
 
     # --------------------------------------------------
     # DESEMPENHO POR ÁREA — PROVAS
@@ -606,7 +606,7 @@ def gerar_relatorio_pdf(dados):
     for prova, areas in estatisticas["desempenho_provas"].items():
         adicionar_secao(f"{prova} — Questões objetivas por área")
         if not areas:
-            elementos.append(Paragraph("Nenhuma questão respondida.", estilos["TextoStudyHub"]))
+            elementos.append(Paragraph("Nenhuma questão respondida.", estilos["TextoEktiva"]))
             continue
         adicionar_tabela(
             ["Área", "Questões", "Acertos", "Erros", "Aproveitamento"],
@@ -665,7 +665,7 @@ def gerar_relatorio_pdf(dados):
             Paragraph(
                 "Ainda não há questões praticadas suficientes "
                 "para apresentar esta análise.",
-                estilos["TextoStudyHub"]
+                estilos["TextoEktiva"]
             )
         )
 
@@ -740,7 +740,7 @@ def gerar_relatorio_pdf(dados):
     if destaques:
         adicionar_tabela(["Indicador", "Resultado"], destaques, [6 * cm, 10 * cm])
     else:
-        elementos.append(Paragraph("Nenhuma questão respondida.", estilos["TextoStudyHub"]))
+        elementos.append(Paragraph("Nenhuma questão respondida.", estilos["TextoEktiva"]))
 
     # --------------------------------------------------
     # RESULTADOS DAS PROVAS
@@ -826,7 +826,7 @@ def gerar_relatorio_pdf(dados):
         canvas.drawString(
             1.7 * cm,
             1 * cm,
-            "StudyHub | Relatório pessoal"
+            "Ektiva | Relatório pessoal"
         )
 
         canvas.drawRightString(

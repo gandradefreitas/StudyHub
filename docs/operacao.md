@@ -1,9 +1,9 @@
-# Operação do StudyHub
+# Operação do Ektiva
 
 ## Publicação
 
 1. Execute os testes matemáticos e web separadamente. Os web exigem um PostgreSQL dedicado chamado `studyhub_test`.
-2. Instale as dependências de `requirements.txt` da mesma revisão que será publicada. As versões diretas estão fixadas. Atualize-as em uma revisão própria e rode a suíte novamente.
+2. Use Python 3.11 ou superior e instale as dependências de `requirements.txt` da mesma revisão que será publicada. As versões diretas estão fixadas. Atualize-as em uma revisão própria e rode a suíte novamente.
 3. Antes de migrar o banco publicado, obtenha um backup PostgreSQL ou um ponto de restauração do provedor. Valide em um banco isolado usando a mesma revisão do aplicativo.
 4. Com `DATABASE_URL` apontando para o destino pretendido, execute `python -m database.criar_banco` uma vez. O processo registra as versões e serializa execuções concorrentes. O servidor web e o worker não aplicam migrações na inicialização.
 5. Inicie `gunicorn app:app` e o processo indicado no [guia da fila de correções](fila-correcoes.md). Confira o endpoint `/health`, o login e as páginas autenticadas, e verifique o estado da fila.

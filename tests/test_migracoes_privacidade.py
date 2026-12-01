@@ -173,3 +173,23 @@ def test_inicializacao_local_nao_migra_banco_remoto(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "postgresql://remoto.example/studyhub_test")
     criar_banco.migrar_banco_local()
     assert chamadas == [True]
+
+
+def test_exportacao_preserva_escopo_dos_rascunhos_e_preferencias(dados_discursivos):
+    from database.dados_repository import obter_dados_exportacao
+
+    usuario, outro = dados_discursivos["usuarios"]
+    rascunho, rascunho_alheio = uuid4(), uuid4()
+    with conectar() as conexao:
+        conexao.execute("""
+            INSERT INTO tentativas_provas_objetivas (id, usuario_id, prova_id)
+            VALUES (%s, %s, 3), (%s, %s, 3)
+        """, (rascunho, usuario, rascunho_alheio, outro))
+        conexao.execute("INSERT INTO molduras_equipadas VALUES (%s, 2), (%s, 9)", (usuario, outro))
+        conexao.execute("INSERT INTO niveis_notificados VALUES (%s, 3), (%s, 8)", (usuario, outro))
+
+    dados = obter_dados_exportacao(usuario)
+    assert [registro["id"] for registro in dados["rascunhos_provas_objetivas"]] == [rascunho]
+    assert dados["molduras_equipadas"] == [{"nivel": 2}]
+    assert dados["niveis_notificados"] == [{"nivel": 3}]
+    assert set(dados["usuario"]) == {"id", "nome", "email"}

@@ -561,7 +561,7 @@ def gerar_fachada(por_modulo, ordem, bloco_main, modulo_de):
 
     blocos = [
         '"""\n'
-        "Motor de verificação matemática do StudyHub.\n\n"
+        "Motor de verificação matemática do Ektiva.\n\n"
         "Este arquivo é a fachada pública: reexporta a API dos módulos "
         f"da pasta {NOME_PACOTE}/\ne mantém o bloco de testes "
         "(execute este arquivo para rodar a bateria de regressão).\n"

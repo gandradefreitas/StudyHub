@@ -1,8 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import json
 import re
 from uuid import uuid4
 
+import pytest
 from flask import Flask, request
 from database.conexao import conectar
 from security.limite_login import LIMITE_TENTATIVAS, limpar_tentativas, reservar_tentativa
@@ -85,6 +87,8 @@ def test_csp_de_autenticacao_usa_nonce_distinto_por_resposta():
         respostas = [cliente.get("/login"), cliente.get("/login")]
     nonces = []
     for resposta in respostas:
+        assert resposta.cache_control.no_store
+        assert resposta.cache_control.private
         diretiva = resposta.headers["Content-Security-Policy"].split("script-src ", 1)[1].split(";", 1)[0]
         nonce = re.search(r"'nonce-([^']+)'", diretiva)[1]
         assert "'unsafe-inline'" not in diretiva
@@ -117,3 +121,36 @@ def test_senha_ausente_invalida_ou_longa_nao_interrompe_autenticacao():
     assert not verificar_senha(senha, None)
     assert not verificar_senha(senha, "hash-invalido")
     assert not validar_senha("Áé" * 30 + "1!")[0]
+
+
+@pytest.mark.parametrize("primeira_senha", [False, True])
+def test_senhas_concorrentes_so_confirmam_uma_gravacao(dados_discursivos, monkeypatch, primeira_senha):
+    from database.usuario_repository import obter_senha_usuario
+    from security.hash import gerar_hash, verificar_senha
+    from services import configuracoes
+
+    usuario = dados_discursivos["usuarios"][0]
+    atual = "Anterior!123"
+    senha_inicial = None if primeira_senha else gerar_hash(atual)
+    with conectar() as conexao:
+        conexao.execute("UPDATE usuarios SET senha = %s WHERE id = %s", (senha_inicial, usuario))
+
+    barreira = Barrier(2, timeout=15)
+
+    def gerar_apos_validar(senha):
+        barreira.wait()
+        return gerar_hash(senha)
+
+    monkeypatch.setattr(configuracoes, "gerar_hash", gerar_apos_validar)
+    senhas = ("Primeira!124", "Segunda!124")
+
+    def solicitar(senha):
+        if primeira_senha:
+            return configuracoes.definir_senha_usuario(usuario, senha, senha)
+        return configuracoes.alterar_senha_usuario(usuario, atual, senha, senha)
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        resultados = list(executor.map(solicitar, senhas))
+    gravadas = [senha for senha, (sucesso, _) in zip(senhas, resultados) if sucesso]
+    assert len(gravadas) == 1
+    assert verificar_senha(gravadas[0], obter_senha_usuario(usuario))

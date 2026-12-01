@@ -1,4 +1,4 @@
-"""Migrações explícitas do StudyHub. Execute com python -m database.criar_banco."""
+"""Migrações explícitas do Ektiva. Execute com python -m database.criar_banco."""
 
 import os
 import re

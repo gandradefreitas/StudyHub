@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titulo %}Rank · StudyHub{% endblock %}
+{% block titulo %}Rank · Ektiva{% endblock %}
 {% block css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='paginas/rank.css') }}">
 {% endblock %}
@@ -31,7 +31,7 @@
     <header class="rank-topo">
         <div>
             <h1>Rank</h1>
-            <p>Os 50 primeiros do StudyHub pelo total acumulado.</p>
+            <p>Os 50 primeiros do Ektiva pelo total acumulado.</p>
         </div>
         <form class="rank-filtro" method="get" action="{{ url_for('rank.listar') }}">
             <div>

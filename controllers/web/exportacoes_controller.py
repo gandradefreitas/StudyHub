@@ -29,7 +29,7 @@ def exportar_dados():
         mimetype="application/json",
         headers={
             "Content-Disposition":
-                "attachment; filename=studyhub_dados.json"
+                'attachment; filename="ektiva_dados.json"'
         }
     )
 
@@ -50,7 +50,7 @@ def exportar_dados_pdf():
         mimetype="application/pdf",
         headers={
             "Content-Disposition":
-                'attachment; filename="studyhub_relatorio.pdf"',
+                'attachment; filename="ektiva_relatorio.pdf"',
             "Cache-Control": "no-store"
         }
     )

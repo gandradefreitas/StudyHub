@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 
 from database.conexao import conectar
@@ -13,6 +14,82 @@ def test_horarios_render_e_locais(monkeypatch):
     assert horario_studyhub(datetime(2026, 11, 24, 2, tzinfo=timezone.utc)).day == 23
     monkeypatch.delenv("RENDER")
     assert horario_studyhub(datetime(2026, 11, 24, 10)).hour == 10
+
+
+def test_formularios_cronometro_estudo_com_csrf(dados_discursivos):
+    usuario = dados_discursivos["usuarios"][0]
+    endereco = "https://localhost"
+
+    def token(pagina):
+        return re.search(
+            r'name="csrf_token"\s+value="([^"]+)"', pagina
+        ).group(1)
+
+    with app.test_client() as cliente:
+        with cliente.session_transaction(base_url=endereco) as sessao:
+            sessao["usuario_id"] = usuario
+
+        pagina = cliente.get("/estudos", base_url=endereco)
+        assert pagina.status_code == 200
+        html = pagina.get_data(as_text=True)
+        assert 'action="/estudos/iniciar"' in html
+        cabecalhos = {"Referer": f"{endereco}/estudos"}
+        sem_csrf = cliente.post("/estudos/iniciar", base_url=endereco, headers=cabecalhos)
+        assert sem_csrf.status_code == 400
+
+        inicio = cliente.post(
+            "/estudos/iniciar", base_url=endereco, headers=cabecalhos,
+            data={"csrf_token": token(html)}, follow_redirects=True,
+        )
+        assert inicio.status_code == 200
+        assert inicio.request.path == "/estudos"
+        html = inicio.get_data(as_text=True)
+        assert 'action="/estudos/finalizar"' in html
+        assert re.search(r'data-inicio="[^"]+[-+]\d{2}:\d{2}"', html)
+
+        fim = cliente.post(
+            "/estudos/finalizar", base_url=endereco, headers=cabecalhos,
+            data={"csrf_token": token(html)}, follow_redirects=True,
+        )
+        assert fim.status_code == 200
+        assert 'action="/estudos/iniciar"' in fim.get_data(as_text=True)
+
+
+def test_mes_estatisticas_e_exportacao_usam_fuso_sao_paulo(monkeypatch):
+    from controllers.web import estatisticas_controller
+    from services import exportacao_dados
+
+    class InicioDoMesEmUTC(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 1, 2, tzinfo=timezone.utc).astimezone(tz)
+
+    for modulo in (estatisticas_controller, exportacao_dados):
+        monkeypatch.setattr(modulo, "datetime", InicioDoMesEmUTC)
+
+    def intervalo(usuario_id, inicio, fim):
+        return [inicio.isoformat(), fim.isoformat()]
+
+    monkeypatch.setattr(estatisticas_controller, "obter_evolucao_estudos", intervalo)
+    with app.test_client() as cliente:
+        with cliente.session_transaction() as sessao:
+            sessao["usuario_id"] = 1
+        resposta = cliente.get("/estatisticas/evolucao")
+        assert resposta.get_json() == ["2026-11-01", "2026-11-30"]
+
+    monkeypatch.setattr(
+        exportacao_dados, "preparar_exportacao",
+        lambda _: {"resultados_provas": [], "respostas_provas": []},
+    )
+    monkeypatch.setattr(exportacao_dados, "listar_provas", lambda: [])
+    monkeypatch.setattr(exportacao_dados, "obter_desempenho_por_area", lambda *a, **kw: {})
+    monkeypatch.setattr(exportacao_dados, "obter_resumo_usuario", lambda _: {})
+    monkeypatch.setattr(exportacao_dados, "obter_tempo_total_estudado", lambda _: 0)
+    monkeypatch.setattr(exportacao_dados, "obter_evolucao_estudos", intervalo)
+    monkeypatch.setattr(exportacao_dados, "obter_desempenho_questoes_por_area", lambda _: {})
+    monkeypatch.setattr(exportacao_dados, "obter_desempenho_questoes", lambda *_: {})
+    estatisticas = exportacao_dados.obter_dados_relatorio(1)["estatisticas"]
+    assert estatisticas["evolucao_mensal"] == ["2026-11-01", "2026-11-30"]
 
 
 def test_questoes_bloqueadas_dao_lugar_a_conclusao(dados_discursivos):

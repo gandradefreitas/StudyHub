@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const cronometro = document.querySelector(
-        "#cronometro-estudos, #cronometro-questoes"
+        "#cronometro-estudos"
     );
 
     if (!cronometro) {
@@ -15,9 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const inicio = Date.parse(
-        valorInicio.replace(" ", "T") + "Z"
-    );
+    const inicio = Date.parse(valorInicio);
 
     if (!Number.isFinite(inicio)) {
 

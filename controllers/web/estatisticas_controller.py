@@ -1,5 +1,5 @@
 from calendar import monthrange
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from flask import jsonify, redirect, render_template, request, session, url_for
 
@@ -11,6 +11,7 @@ from services.metricas_estudo import (
     obter_evolucao_estudos, obter_tempo_total_estudado, resumir_desempenho_objetivo,
 )
 from services.provas_service import obter_catalogo_por_id
+from utils.horario import SAO_PAULO
 
 
 def pagina_estatisticas():
@@ -112,7 +113,7 @@ def estatisticas_evolucao():
             "erro": "Usuário não autenticado."
         }), 401
 
-    hoje = date.today()
+    hoje = datetime.now(SAO_PAULO).date()
     if "dias" in request.args:
         dias = request.args.get("dias", type=int)
         if dias is None or not 1 <= dias <= 366:

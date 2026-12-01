@@ -266,8 +266,6 @@ function carregarConteudoQuestao(questao) {
     const container =
         document.getElementById("conteudo-questao");
 
-    console.log("QUESTÃO ATUAL:", questao);
-    console.log("PERGUNTA:", questao.pergunta);
     container.innerHTML = "";
 
 
@@ -672,9 +670,6 @@ function carregarQuestao() {
 
 
                 atualizarEstadoQuestoes();
-
-
-                console.log(respostas);
 
             }
         );

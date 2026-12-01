@@ -81,7 +81,8 @@ def alterar_senha_usuario(usuario_id,senha_atual,nova_senha,confirmar_senha):
     senha_hash = gerar_hash(nova_senha)
 
 
-    atualizar_senha(usuario_id,senha_hash)
+    if not atualizar_senha(usuario_id, senha_hash, senha_esperada=usuario["senha"]):
+        return False, "A senha foi alterada recentemente. Tente novamente."
 
     return True, "Senha alterada com sucesso."
 
@@ -105,10 +106,8 @@ def definir_senha_usuario(usuario_id, nova_senha, confirmar_senha):
 
     senha_hash = gerar_hash(nova_senha)
 
-    atualizar_senha(
-        usuario_id,
-        senha_hash
-    )
+    if not atualizar_senha(usuario_id, senha_hash, senha_esperada=None):
+        return False, "Esta conta já possui uma senha ou foi removida."
 
     return True, "Senha definida com sucesso."
 

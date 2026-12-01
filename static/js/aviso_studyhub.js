@@ -1,9 +1,9 @@
 window.avisoStudyHub = function (mensagem, aoFechar) {
     const janela = document.createElement('dialog');
     janela.className = 'studyhub-aviso';
-    janela.setAttribute('aria-label', 'Aviso do StudyHub');
+    janela.setAttribute('aria-label', 'Aviso do Ektiva');
     const titulo = document.createElement('h2');
-    titulo.textContent = 'Aviso do StudyHub';
+    titulo.textContent = 'Aviso do Ektiva';
     const texto = document.createElement('p');
     texto.textContent = mensagem;
     const form = document.createElement('form');

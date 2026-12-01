@@ -1,44 +1,53 @@
-# StudyHub
+# Ektiva
+
+O domínio principal é [ektiva.com.br](https://ektiva.com.br). O endereço
+`studyhub-48md.onrender.com` também continua disponível. Os dois endereços
+mantêm o caminho `/login/google/callback` para a autenticação com Google.
+
+O nome anterior, StudyHub, permanece em identificadores técnicos com usuários
+existentes, incluindo nomes de banco, a tabela `studyhub_migracoes`, variáveis
+`STUDYHUB_*`, chaves locais do navegador e endereços de arquivos estáticos.
+As capturas do README registram a interface da versão anterior.
 
 Sistema web de gerenciamento de estudos desenvolvido em Python com Flask, voltado para organização acadêmica, acompanhamento de estudos, tarefas, questões e provas.
 
-O StudyHub permite que o usuário organize sua rotina de estudos, acompanhe seu progresso e pratique questões de provas do ENEM em uma interface web responsiva.
+O Ektiva permite que o usuário organize sua rotina de estudos, acompanhe seu progresso e pratique questões de provas do ENEM em uma interface web responsiva.
 
 ## Interface
 
 ### Autenticação
 
-![Login do StudyHub](docs/images/login.png)
+![Login do Ektiva](docs/images/login.png)
 
 O sistema possui autenticação por e-mail e senha, além da opção de continuar com uma conta Google por meio de OAuth.
 
 ### Dashboard
 
-![Dashboard do StudyHub](docs/images/dashboard.png)
+![Dashboard do Ektiva](docs/images/dashboard.png)
 
 O dashboard apresenta uma visão geral das principais informações do usuário e centraliza o acesso às funcionalidades do sistema.
 
 ### Tarefas
 
-![Tarefas do StudyHub](docs/images/tarefas.png)
+![Tarefas do Ektiva](docs/images/tarefas.png)
 
 A área de tarefas permite organizar atividades acadêmicas, com recursos para criação, edição, conclusão, reabertura e exclusão.
 
 ### Estudos
 
-![Estudos do StudyHub](docs/images/estudos.png)
+![Estudos do Ektiva](docs/images/estudos.png)
 
 A área de estudos permite registrar e acompanhar sessões de estudo.
 
 ### Provas
 
-![Provas do StudyHub](docs/images/provas.png)
+![Provas do Ektiva](docs/images/provas.png)
 
-O StudyHub disponibiliza provas do ENEM para estudo e prática.
+O Ektiva disponibiliza provas do ENEM para estudo e prática.
 
 ### Questões
 
-![Questões de prova do StudyHub](docs/images/questoes_provas.png)
+![Questões de prova do Ektiva](docs/images/questoes_provas.png)
 
 A interface de questões permite resolver questões das provas e acompanhar seu histórico e status de resolução.
 
@@ -182,7 +191,7 @@ As versões utilizadas podem ser consultadas no arquivo `requirements.txt`.
 
 ## Arquitetura
 
-O StudyHub utiliza uma arquitetura organizada em camadas, com responsabilidades separadas entre aplicação web, regras de negócio, acesso a dados e funcionalidades de segurança.
+O Ektiva utiliza uma arquitetura organizada em camadas, com responsabilidades separadas entre aplicação web, regras de negócio, acesso a dados e funcionalidades de segurança.
 
 A estrutura principal do projeto é organizada da seguinte forma:
 
@@ -216,7 +225,7 @@ studyhub/
 
 ## Banco de dados
 
-O StudyHub utiliza **PostgreSQL** como banco de dados.
+O Ektiva utiliza **PostgreSQL** como banco de dados.
 
 A conexão com o banco é configurada através da variável de ambiente:
 
@@ -230,7 +239,7 @@ Em ambiente de desenvolvimento, o projeto pode utilizar uma instância local do 
 
 ## Configuração do ambiente
 
-Para executar o StudyHub localmente, é necessário ter o **Python** instalado e uma instância do **PostgreSQL** disponível.
+Para executar o Ektiva localmente, é necessário ter o **Python 3.11 ou superior** instalado e uma instância do **PostgreSQL** disponível.
 
 ### 1. Clone o repositório
 
@@ -310,7 +319,7 @@ Confira os procedimentos de publicação e recuperação no [guia de operação]
 
 ## Deploy
 
-A versão de produção do StudyHub utiliza **Render** como plataforma de hospedagem.
+A versão de produção do Ektiva utiliza **Render** como plataforma de hospedagem.
 
 A aplicação é executada utilizando **Gunicorn** e utiliza **PostgreSQL** como banco de dados.
 
@@ -326,13 +335,13 @@ gunicorn app:app
 
 ## Responsividade
 
-O StudyHub possui uma interface web responsiva, permitindo a utilização em diferentes tamanhos de tela, incluindo **computadores, tablets e dispositivos móveis**.
+O Ektiva possui uma interface web responsiva, permitindo a utilização em diferentes tamanhos de tela, incluindo **computadores, tablets e dispositivos móveis**.
 
 As páginas foram desenvolvidas considerando a adaptação da interface para diferentes resoluções.
 
 ## V1
 
-A versão 1.0 do StudyHub contempla:
+A versão 1.0 do Ektiva contempla:
 
 * Cadastro e login de usuários
 * Autenticação com Google
@@ -350,7 +359,7 @@ A versão 1.0 do StudyHub contempla:
 
 ## Objetivo do projeto
 
-O StudyHub foi desenvolvido como um projeto de aplicação web para colocar em prática conceitos de desenvolvimento de software e desenvolvimento web, incluindo:
+O Ektiva foi desenvolvido como um projeto de aplicação web para colocar em prática conceitos de desenvolvimento de software e desenvolvimento web, incluindo:
 
 * Desenvolvimento com Python
 * Desenvolvimento web com Flask
@@ -367,7 +376,7 @@ O StudyHub foi desenvolvido como um projeto de aplicação web para colocar em p
 
 **Versão 1.0 — Concluída**
 
-A primeira versão do StudyHub está concluída e publicada em ambiente de produção.
+A primeira versão do Ektiva está concluída e publicada em ambiente de produção.
 O projeto encontra-se em fase de testes, ajustes e aprimoramentos após o deploy.
 Novas funcionalidades e melhorias poderão ser adicionadas em vers
 

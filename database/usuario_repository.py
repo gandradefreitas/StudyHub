@@ -179,22 +179,13 @@ def obter_foto_perfil(usuario_id):
     return foto["imagem"] if foto else None
 
 
-def atualizar_senha(usuario_id, senha):
-
-    conexao = conectar()
-    cursor = conexao.cursor()
-
-    cursor.execute("""
-        UPDATE usuarios
-        SET senha = %s
-        WHERE id = %s
-    """, (
-        senha,
-        usuario_id
-    ))
-
-    conexao.commit()
-    conexao.close()
+def atualizar_senha(usuario_id, senha, *, senha_esperada):
+    with conectar() as conexao:
+        return conexao.execute("""
+            UPDATE usuarios
+            SET senha = %s
+            WHERE id = %s AND senha IS NOT DISTINCT FROM %s
+        """, (senha, usuario_id, senha_esperada)).rowcount == 1
 
 
 def salvar_tema(usuario_id, tema):
@@ -321,6 +312,7 @@ def salvar_usuario_google(nome, email, google_id):
         cursor.execute("""
             INSERT INTO usuarios(nome, email, senha, google_id)
             VALUES (%s, %s, %s, %s)
+            ON CONFLICT DO NOTHING
             RETURNING id
         """, (
             nome,
@@ -329,7 +321,10 @@ def salvar_usuario_google(nome, email, google_id):
             google_id
         ))
 
-        usuario_id = cursor.fetchone()["id"]
+        inserido = cursor.fetchone()
+        if inserido is None:
+            return None
+        usuario_id = inserido["id"]
 
         cursor.execute("""
             INSERT INTO configuracoes_usuario(usuario_id)
@@ -366,29 +361,16 @@ def buscar_por_google_id(google_id):
 
     return usuario
 
-def vincular_google(usuario_id, google_id):
-
-    conexao = conectar()
-    cursor = conexao.cursor()
-
-    try:
-
-        cursor.execute("""
+def vincular_google(usuario_id, google_id, *, email, senha):
+    with conectar() as conexao:
+        registro = conexao.execute("""
             UPDATE usuarios
             SET google_id = %s
-            WHERE id = %s
-        """, (google_id, usuario_id))
-
-        conexao.commit()
-
-    except Exception:
-
-        conexao.rollback()
-        raise
-
-    finally:
-
-        conexao.close()
+            WHERE id = %s AND email = %s AND senha = %s
+                AND (google_id IS NULL OR google_id = %s)
+            RETURNING id
+        """, (google_id, usuario_id, email, senha, google_id)).fetchone()
+    return registro is not None
 
 def usuario_possui_senha(usuario_id):
 

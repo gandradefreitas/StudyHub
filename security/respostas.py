@@ -38,7 +38,9 @@ def configurar_protecao_http(app):
                 "https://www.googletagmanager.com"
             ))
         if request.endpoint != "static" and (
-            session.get("usuario_id") or request.cookies.get(app.config["SESSION_COOKIE_NAME"])
+            session.modified
+            or session.get("usuario_id")
+            or request.cookies.get(app.config["SESSION_COOKIE_NAME"])
         ):
             resposta.cache_control.no_store = True
             resposta.cache_control.private = True

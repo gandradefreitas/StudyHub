@@ -162,6 +162,10 @@ def dados_discursivos(verificar_banco_de_testes):
 
                 if usuarios_ids:
                     conexao.execute(
+                        "DELETE FROM estudos WHERE usuario_id = ANY(%s)",
+                        (usuarios_ids,),
+                    )
+                    conexao.execute(
                         """
                         DELETE FROM usuarios
                         WHERE id = ANY(%s)

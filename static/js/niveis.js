@@ -94,7 +94,7 @@
         dialogo.querySelector("h2").textContent = "Parabéns por chegar ao nível " + dados.nivel + "!";
         mensagem.textContent = nova
             ? "Molduras conquistadas: " + ultimas.map(moldura => moldura.nome).join(", ") + "."
-            : "Continue praticando e evoluindo no StudyHub.";
+            : "Continue praticando e evoluindo no Ektiva.";
         if (ultimas.length === 1) mensagem.textContent = "Moldura conquistada: " + nova.nome + ".";
         conquista.hidden = !nova;
         window.clearTimeout(timer);

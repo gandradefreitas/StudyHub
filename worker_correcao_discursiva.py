@@ -1,4 +1,4 @@
-"""Worker persistente de correções do StudyHub. Veja docs/fila-correcoes.md."""
+"""Worker persistente de correções do Ektiva. Veja docs/fila-correcoes.md."""
 
 import argparse
 import json

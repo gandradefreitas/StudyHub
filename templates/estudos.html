@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='componentes/sidebar.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='componentes/header_dashboard.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='paginas/estudos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='componentes/flash_messages.css') }}">
     <title>Estudos</title>
 </head>
 <body class="sidebar-toggle" data-tema="{{ usuario['tema'] }}">
@@ -25,6 +26,7 @@
     {% include "componentes/header_dashboard.html" %}
 
     <main class="estudos">
+        {% include "componentes/flash_messages.html" %}
 
         <section class="estudos-card">
 
@@ -40,7 +42,7 @@
 
             {% if estudo_ativo %}
 
-                <div id="cronometro-estudos" class="estudos-cronometro" data-inicio="{{ estudo_ativo['inicio']}}">
+                <div id="cronometro-estudos" class="estudos-cronometro" data-inicio="{{ (estudo_ativo['inicio'] | horario_studyhub).isoformat(timespec='milliseconds') }}">
                     00:00:00
                 </div>
 

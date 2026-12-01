@@ -444,6 +444,28 @@ def pagina_estudos():
     )
 
 
+@app.post("/estudos/iniciar")
+def iniciar_estudo():
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        return redirect(url_for("pagina_login"))
+
+    sucesso, mensagem = iniciar_estudo_controller(usuario_id)
+    flash(mensagem, "mensagem-sucesso" if sucesso else "mensagem-erro")
+    return redirect(url_for("pagina_estudos"))
+
+
+@app.post("/estudos/finalizar")
+def finalizar_estudo():
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        return redirect(url_for("pagina_login"))
+
+    sucesso, mensagem = finalizar_estudo_controller(usuario_id)
+    flash(mensagem, "mensagem-sucesso" if sucesso else "mensagem-erro")
+    return redirect(url_for("pagina_estudos"))
+
+
 @app.route(
     "/estudos/iniciar-ajax",
     methods=["POST"]
@@ -461,20 +483,13 @@ def iniciar_estudo_ajax():
             "erro": "Usuário não autenticado."
         }), 401
 
-    sucesso, mensagem = iniciar_estudo_controller(
-        usuario_id
-    )
+    sucesso, mensagem, estudo = iniciar_estudo_controller(usuario_id, com_estudo=True)
 
     if not sucesso:
-
         return jsonify({
             "sucesso": False,
             "erro": mensagem
         }), 400
-
-    estudo = obter_estudo_ativo_controller(
-        usuario_id
-    )
 
     return jsonify({
         "sucesso": True,
@@ -1011,7 +1026,7 @@ def finalizar_prova_ita_segunda_fase(disciplina, ano):
         flash(str(erro), "error")
         return redirecionar_prova_ita(disciplina, ano)
 
-    flash("Prova finalizada. A correção será processada pelo StudyHub.", "success")
+    flash("Prova finalizada. A correção será processada pelo Ektiva.", "success")
 
     return redirect(
         url_for(
@@ -1251,15 +1266,6 @@ def resultado_prova():
             if not (
                 0 <= resposta_usuario < len(questao.alternativas)
             ):
-                return jsonify({
-                    "erro": "Alternativa inválida."
-                }), 400
-
-            # Verifica se a alternativa existe na questão
-            if not (
-                    0 <= resposta_usuario < len(questao.alternativas)
-            ):
-
                 return jsonify({
                     "erro": "Alternativa inválida."
                 }), 400

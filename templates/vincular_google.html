@@ -1,7 +1,7 @@
 {% extends "base_publico.html" %}
 
 {% block titulo %}
-Vincular conta Google - StudyHub
+Vincular conta Google - Ektiva
 {% endblock %}
 
 {% block conteudo %}
@@ -21,7 +21,7 @@ Vincular conta Google - StudyHub
                     </h1>
 
                     <p class="text-center mb-4">
-                        Já existe uma conta StudyHub com este
+                        Já existe uma conta Ektiva com este
                         e-mail. Digite sua senha para
                         vinculá-la à sua conta Google.
                     </p>
@@ -32,6 +32,7 @@ Vincular conta Google - StudyHub
                         method="POST"
                         action="{{ url_for('vincular_google_conta') }}"
                     >
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                         <div class="mb-3">
 
@@ -39,7 +40,7 @@ Vincular conta Google - StudyHub
                                 for="senha"
                                 class="form-label"
                             >
-                                Senha da conta StudyHub
+                                Senha da conta Ektiva
                             </label>
 
                             <input

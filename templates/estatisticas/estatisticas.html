@@ -349,9 +349,7 @@
         src="{{ url_for('static', filename='js/dashboard.js') }}"
     ></script>
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/chart.js"
-    ></script>
+    {% include "componentes/chart_js.html" %}
 
     <script
         src="{{ url_for('static', filename='js/estatisticas.js') }}"

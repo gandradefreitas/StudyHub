@@ -7,69 +7,72 @@ from database.tempo_provas_escritas import obter_duracao_provas_escritas_por_dia
 TEMPO_INATIVIDADE = 300  # 5 minutos
 
 
-def iniciar_estudo(usuario_id):
-    agora = datetime.now()
+def _selecionar_estudo_ativo(cursor, usuario_id, *, bloquear=False):
+    consulta = """
+        SELECT id, inicio, fim, duracao, ativa, inicio_segmento, ultima_atividade
+        FROM estudos
+        WHERE usuario_id = %s AND ativa = 1
+        ORDER BY id DESC
+        LIMIT 1
+    """
+    if bloquear:
+        consulta += " FOR UPDATE"
+    return cursor.execute(consulta, (usuario_id,)).fetchone()
 
-    conexao = conectar()
 
-    try:
-        cursor = conexao.cursor()
+def _duracao_acumulada(estudo, agora):
+    duracao = int(estudo["duracao"] or 0)
+    inicio_segmento = estudo["inicio_segmento"]
+    if inicio_segmento is None:
+        return duracao
 
-        cursor.execute("""
+    ultima_atividade = estudo["ultima_atividade"] or agora
+    limite = ultima_atividade + timedelta(seconds=TEMPO_INATIVIDADE)
+    segundos = int((min(agora, limite) - inicio_segmento).total_seconds())
+    return duracao + max(0, segundos)
+
+
+def obter_ou_iniciar_estudo(usuario_id):
+    with conectar() as conexao, conexao.cursor() as cursor:
+        # Trava uma linha que já existe, inclusive antes do primeiro INSERT.
+        cursor.execute("SELECT id FROM usuarios WHERE id = %s FOR NO KEY UPDATE", (usuario_id,))
+        estudo = _selecionar_estudo_ativo(cursor, usuario_id)
+        if estudo is not None:
+            return estudo, False
+
+        agora = datetime.now()
+        estudo = cursor.execute("""
             INSERT INTO estudos (
-                usuario_id,
-                inicio,
-                duracao,
-                ativa,
-                inicio_segmento,
-                ultima_atividade
+                usuario_id, inicio, duracao, ativa, inicio_segmento, ultima_atividade
             )
             VALUES (%s, %s, 0, 1, %s, %s)
-            RETURNING id, inicio, duracao,
-                      inicio_segmento, ultima_atividade
-        """, (usuario_id, agora, agora, agora))
-
-        estudo = cursor.fetchone()
-
-        conexao.commit()
-
-        return estudo
-
-    except Exception:
-        conexao.rollback()
-        raise
-
-    finally:
-        conexao.close()
+            RETURNING id, inicio, fim, duracao, ativa, inicio_segmento, ultima_atividade
+        """, (usuario_id, agora, agora, agora)).fetchone()
+        return estudo, True
 
 
-def finalizar_estudo(estudo_id, fim, duracao, usuario_id):
-    conexao = conectar()
+def finalizar_estudo(usuario_id, *, manual=False):
+    with conectar() as conexao, conexao.cursor() as cursor:
+        estudo = _selecionar_estudo_ativo(cursor, usuario_id, bloquear=True)
+        if estudo is None:
+            return False
 
-    try:
-        cursor = conexao.cursor()
+        agora = datetime.now()
+        sessao_sem_atividade_automatica = not estudo["duracao"] and (
+            estudo["inicio_segmento"] == estudo["ultima_atividade"] == estudo["inicio"]
+            or estudo["inicio_segmento"] is None and estudo["ultima_atividade"] is None
+        )
+        if manual and sessao_sem_atividade_automatica:
+            # O cronômetro iniciado manualmente mede tempo corrido.
+            duracao = max(0, int((agora - estudo["inicio"]).total_seconds()))
+        else:
+            duracao = _duracao_acumulada(estudo, agora)
 
-        cursor.execute("""
+        return cursor.execute("""
             UPDATE estudos
-            SET fim = %s,
-                duracao = %s,
-                ativa = 0,
-                inicio_segmento = NULL
-            WHERE id = %s
-              AND usuario_id = %s
-              AND ativa = 1
-        """, (fim, duracao, estudo_id, usuario_id))
-
-        conexao.commit()
-
-        return cursor.rowcount > 0
-
-    except Exception:
-        conexao.rollback()
-        raise
-
-    finally:
-        conexao.close()
+            SET fim = %s, duracao = %s, ativa = 0, inicio_segmento = NULL
+            WHERE id = %s AND usuario_id = %s AND ativa = 1
+        """, (agora, duracao, estudo["id"], usuario_id)).rowcount == 1
 
 
 def obter_total_segundos(usuario_id):
@@ -113,51 +116,8 @@ def obter_estudos_por_data(usuario_id, data):
 
 
 def obter_estudo_ativo(usuario_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.cursor()
-
-        cursor.execute("""
-            SELECT
-                id,
-                inicio,
-                fim,
-                duracao,
-                ativa,
-                inicio_segmento,
-                ultima_atividade
-            FROM estudos
-            WHERE usuario_id = %s
-              AND ativa = 1
-            ORDER BY id DESC
-            LIMIT 1
-        """, (usuario_id,))
-
-        return cursor.fetchone()
-
-    finally:
-        conexao.close()
-
-
-def possui_estudo_ativo(usuario_id):
-    conexao = conectar()
-
-    try:
-        cursor = conexao.cursor()
-
-        cursor.execute("""
-            SELECT id
-            FROM estudos
-            WHERE usuario_id = %s
-              AND ativa = 1
-            LIMIT 1
-        """, (usuario_id,))
-
-        return cursor.fetchone() is not None
-
-    finally:
-        conexao.close()
+    with conectar() as conexao, conexao.cursor() as cursor:
+        return _selecionar_estudo_ativo(cursor, usuario_id)
 
 
 def registrar_atividade_estudo(usuario_id, tipo_evento):
@@ -176,33 +136,15 @@ def registrar_atividade_estudo(usuario_id, tipo_evento):
     if tipo_evento not in ("atividade", "heartbeat"):
         raise ValueError("Tipo de evento inválido.")
 
-    agora = datetime.now()
-
     conexao = conectar()
 
     try:
         cursor = conexao.cursor()
-
-        cursor.execute("""
-            SELECT
-                id,
-                duracao,
-                inicio_segmento,
-                ultima_atividade
-            FROM estudos
-            WHERE usuario_id = %s
-              AND ativa = 1
-            ORDER BY id DESC
-            LIMIT 1
-            FOR UPDATE
-        """, (usuario_id,))
-
-        estudo = cursor.fetchone()
-
+        estudo = _selecionar_estudo_ativo(cursor, usuario_id, bloquear=True)
         if estudo is None:
-            conexao.commit()
             return None
 
+        agora = datetime.now()
         estudo_id = estudo["id"]
         duracao = int(estudo["duracao"] or 0)
         inicio_segmento = estudo["inicio_segmento"]
@@ -264,15 +206,7 @@ def registrar_atividade_estudo(usuario_id, tipo_evento):
             + timedelta(seconds=TEMPO_INATIVIDADE)
         )
 
-        # Não contabiliza além do limite de inatividade.
-        fim_segmento = min(agora, limite_inatividade)
-
-        if fim_segmento > inicio_segmento:
-            segundos_adicionais = int(
-                (fim_segmento - inicio_segmento).total_seconds()
-            )
-
-            duracao += max(0, segundos_adicionais)
+        duracao = _duracao_acumulada(estudo, agora)
 
         # Se houve uma interação real, ela pode renovar
         # o período de atividade.

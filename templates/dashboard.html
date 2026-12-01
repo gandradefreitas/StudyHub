@@ -2,7 +2,7 @@
 
 {% block titulo %}
 
-Dashboard | StudyHub
+Dashboard | Ektiva
 
 {% endblock %}
 
@@ -453,7 +453,7 @@ Dashboard | StudyHub
                     Visão geral
                 </span>
 
-                <h2>Seu progresso no StudyHub</h2>
+                <h2>Seu progresso no Ektiva</h2>
 
             </div>
 
@@ -504,6 +504,7 @@ Dashboard | StudyHub
 {% endblock %}
 
 {% block scripts %}
+{% include "componentes/chart_js.html" %}
 
 <script nonce="{{ nonce_csp() }}">
 document.addEventListener("DOMContentLoaded", () => {
