@@ -10,4 +10,4 @@ Disallow: /estatisticas
 Disallow: /configuracoes
 Disallow: /questoes
 
-Sitemap: https://studyhub-48md.onrender.com/sitemap.xml
+Sitemap: https://ektiva.com.br/sitemap.xml
