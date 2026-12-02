@@ -2,8 +2,9 @@ import re
 from datetime import datetime, timezone
 
 from database.conexao import conectar
-from database.questoes_repository import obter_ordem_questoes
+from database.questoes_repository import obter_ordem_questoes, obter_questoes_filtradas
 from tests.app_de_teste import app
+from utils.classificacao_questoes import normalizar_lingua
 from utils.horario import horario_studyhub
 
 
@@ -99,8 +100,8 @@ def test_questoes_bloqueadas_dao_lugar_a_conclusao(dados_discursivos):
             banco.execute("""
                 INSERT INTO respostas_questoes (usuario_id, questao_numero, resposta, correta, proxima_tentativa)
                 SELECT %s, numero, 'A', 1, LOCALTIMESTAMP + INTERVAL '3 days'
-                FROM generate_series(1, 50) AS numero
-            """, (usuario,))
+                FROM unnest(%s::int[]) AS numero
+            """, (usuario, [item["numero"] for item in obter_questoes_filtradas()]))
         assert obter_ordem_questoes(usuario) == []
         with app.test_client() as cliente:
             with cliente.session_transaction() as sessao:
@@ -152,7 +153,7 @@ def test_revisao_abre_primeira_questao_filtrada_e_oculta_idioma_inexistente(dado
         assert "Voltar para questões" in html
 
         html = cliente.get("/questoes/revisar", follow_redirects=True).get_data(as_text=True)
-        assert f'<span class="questoes-tag">{com_idioma["lingua"]}</span>' in html
+        assert f'<span class="questoes-tag">{normalizar_lingua(com_idioma["lingua"])}</span>' in html
 
         pendentes.clear()
         vazia = cliente.get("/questoes/revisar")

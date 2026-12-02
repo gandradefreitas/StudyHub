@@ -1,9 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, Response, \
     send_from_directory, abort
 
-import json
-
-
 import os
 from hashlib import blake2b
 from uuid import UUID, uuid4
@@ -98,8 +95,11 @@ from database.questoes_repository import (
     registrar_resposta_questao,
     obter_ordem_questoes, calcular_intervalo_revisao, obter_numero_tentativa, obter_questoes_para_revisao,
     obter_questoes_filtradas, obter_areas_questoes, obter_dificuldades_questoes, obter_competencias_questoes,
-    obter_habilidades_questoes, obter_linguas_questoes
+    obter_habilidades_questoes, obter_linguas_questoes, obter_provas_questoes,
+    obter_questao, obter_total_questoes,
 )
+
+from utils.classificacao_questoes import classificacao, normalizar_area, normalizar_lingua
 
 from controllers.idiomas_controller import idiomas
 from controllers.niveis_controller import niveis
@@ -2655,33 +2655,40 @@ def questoes(numero):
         "revisao"
     ) == "1"
 
-    area = request.args.get("area")
+    area = normalizar_area(request.args.get("area"))
 
     dificuldade = request.args.get("dificuldade")
 
-    competencia = request.args.get("competencia")
+    competencia = classificacao(
+        {"area": area, "competencia": request.args.get("competencia")}, "competencia"
+    )[0]
+    habilidade = classificacao(
+        {"area": area, "habilidade": request.args.get("habilidade")}, "habilidade"
+    )[0]
 
-    habilidade = request.args.get("habilidade")
-
-    lingua = request.args.get("lingua")
+    lingua = normalizar_lingua(request.args.get("lingua"))
+    prova = request.args.get("prova")
 
     questoes = obter_questoes_filtradas(
         area=area,
         dificuldade=dificuldade,
         competencia=competencia,
         habilidade=habilidade,
-        lingua=lingua
+        lingua=lingua,
+        prova=prova
     )
 
     areas_questoes = obter_areas_questoes()
 
     dificuldades_questoes = obter_dificuldades_questoes()
 
-    competencias_questoes = obter_competencias_questoes()
+    competencias_questoes = obter_competencias_questoes(competencia)
 
-    habilidades_questoes = obter_habilidades_questoes()
+    habilidades_questoes = obter_habilidades_questoes(habilidade)
 
     linguas_questoes = obter_linguas_questoes()
+    provas_questoes = obter_provas_questoes()
+    total_catalogo = obter_total_questoes()
 
     # =====================================================
     # OBTER ORDEM DAS QUESTÕES
@@ -2695,18 +2702,10 @@ def questoes(numero):
             usuario_id
         )
 
-        if area or dificuldade or competencia or habilidade or lingua:
-            questoes_filtradas = obter_questoes_filtradas(
-                area=area,
-                dificuldade=dificuldade,
-                competencia=competencia,
-                habilidade=habilidade,
-                lingua=lingua
-            )
-
+        if area or dificuldade or competencia or habilidade or lingua or prova:
             numeros_filtrados = {
                 questao["numero"]
-                for questao in questoes_filtradas
+                for questao in questoes
             }
 
             questoes_revisao = [
@@ -2719,7 +2718,7 @@ def questoes(numero):
             resposta["questao_numero"]
             for resposta in questoes_revisao
         ]
-    elif area or dificuldade or competencia or habilidade or lingua:
+    elif area or dificuldade or competencia or habilidade or lingua or prova:
 
         numeros_filtrados = {
             questao["numero"]
@@ -2779,6 +2778,8 @@ def questoes(numero):
             habilidades_questoes=habilidades_questoes,
 
             linguas_questoes=linguas_questoes,
+            provas_questoes=provas_questoes,
+            total_catalogo=total_catalogo,
 
             area=area,
 
@@ -2788,7 +2789,8 @@ def questoes(numero):
 
             habilidade=habilidade,
 
-            lingua=lingua
+            lingua=lingua,
+            prova=prova
         )
 
     # =====================================================
@@ -2806,6 +2808,7 @@ def questoes(numero):
                 competencia=competencia,
                 habilidade=habilidade,
                 lingua=lingua,
+                prova=prova,
                 revisao=1 if modo_revisao else None
             )
         )
@@ -2836,6 +2839,7 @@ def questoes(numero):
                 competencia=competencia if not modo_revisao else None,
                 habilidade=habilidade if not modo_revisao else None,
                 lingua=lingua if not modo_revisao else None,
+                prova=prova if not modo_revisao else None,
                 revisao=1 if modo_revisao else None
             )
         )
@@ -2963,6 +2967,10 @@ def questoes(numero):
         usuario=usuario,
 
         questao=questao,
+        area_questao=normalizar_area(questao["area"]),
+        lingua_questao=normalizar_lingua(questao.get("lingua")),
+        competencia_questao=classificacao(questao, "competencia")[1],
+        habilidade_questao=classificacao(questao, "habilidade")[1],
 
         tem_anterior=tem_anterior,
 
@@ -3005,8 +3013,11 @@ def questoes(numero):
         habilidade=habilidade,
 
         linguas_questoes=linguas_questoes,
+        provas_questoes=provas_questoes,
+        total_catalogo=total_catalogo,
 
-        lingua=lingua
+        lingua=lingua,
+        prova=prova
     )
 
 
@@ -3093,25 +3104,7 @@ def responder_questao():
     # CARREGAR QUESTÕES
     # =====================================================
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-
-        questoes = json.load(
-            arquivo
-        )
-
-    questao = None
-
-    for item in questoes:
-
-        if item["numero"] == numero_questao:
-
-            questao = item
-
-            break
+    questao = obter_questao(numero_questao)
 
     if questao is None:
 
@@ -3294,27 +3287,32 @@ def revisar_questoes():
             url_for("pagina_login")
         )
 
-    area = request.args.get("area")
+    area = normalizar_area(request.args.get("area"))
 
     dificuldade = request.args.get("dificuldade")
 
-    competencia = request.args.get("competencia")
+    competencia = classificacao(
+        {"area": area, "competencia": request.args.get("competencia")}, "competencia"
+    )[0]
+    habilidade = classificacao(
+        {"area": area, "habilidade": request.args.get("habilidade")}, "habilidade"
+    )[0]
 
-    habilidade = request.args.get("habilidade")
-
-    lingua = request.args.get("lingua")
+    lingua = normalizar_lingua(request.args.get("lingua"))
+    prova = request.args.get("prova")
 
     questoes_revisao = obter_questoes_para_revisao(
         usuario_id
     )
 
-    if area or dificuldade or competencia or habilidade or lingua:
+    if area or dificuldade or competencia or habilidade or lingua or prova:
         questoes_filtradas = obter_questoes_filtradas(
             area=area,
             dificuldade=dificuldade,
             competencia=competencia,
             habilidade=habilidade,
-            lingua=lingua
+            lingua=lingua,
+            prova=prova
         )
 
         numeros_filtrados = {
@@ -3338,6 +3336,7 @@ def revisar_questoes():
             competencia=competencia,
             habilidade=habilidade,
             lingua=lingua,
+            prova=prova,
         ))
 
     return render_template(
@@ -3348,7 +3347,8 @@ def revisar_questoes():
         dificuldade=dificuldade,
         competencia=competencia,
         habilidade=habilidade,
-        lingua=lingua
+        lingua=lingua,
+        prova=prova
     )
 
 @app.errorhandler(404)

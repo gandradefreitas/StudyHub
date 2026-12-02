@@ -73,7 +73,7 @@
                     </h1>
 
                     <p>
-                        Resolva questões e acompanhe seu desempenho.
+                        O banco tem {{ "{:,}".format(total_catalogo).replace(",", ".") }} questões.
                     </p>
 
                 {% endif %}
@@ -164,17 +164,12 @@
                                 Todas
                             </option>
 
-                            {% for competencia_opcao in competencias_questoes %}
-
-                                <option
-                                    value="{{ competencia_opcao }}"
-                                    {% if competencia == competencia_opcao %}
-                                        selected
-                                    {% endif %}
-                                >
-                                    {{ competencia_opcao }}
-                                </option>
-
+                            {% for grupo, opcoes in competencias_questoes %}
+                                <optgroup label="{{ grupo }}">
+                                    {% for valor, rotulo in opcoes %}
+                                        <option value="{{ valor }}"{% if competencia == valor %} selected{% endif %}>{{ rotulo }}</option>
+                                    {% endfor %}
+                                </optgroup>
                             {% endfor %}
 
                         </select>
@@ -196,17 +191,12 @@
                                 Todas
                             </option>
 
-                            {% for habilidade_opcao in habilidades_questoes %}
-
-                                <option
-                                    value="{{ habilidade_opcao }}"
-                                    {% if habilidade == habilidade_opcao %}
-                                        selected
-                                    {% endif %}
-                                >
-                                    {{ habilidade_opcao }}
-                                </option>
-
+                            {% for grupo, opcoes in habilidades_questoes %}
+                                <optgroup label="{{ grupo }}">
+                                    {% for valor, rotulo in opcoes %}
+                                        <option value="{{ valor }}"{% if habilidade == valor %} selected{% endif %}>{{ rotulo }}</option>
+                                    {% endfor %}
+                                </optgroup>
                             {% endfor %}
 
                         </select>
@@ -236,7 +226,7 @@
                                         selected
                                     {% endif %}
                                 >
-                                    {{ lingua_opcao|capitalize }}
+                                    {{ lingua_opcao }}
                                 </option>
 
                             {% endfor %}
@@ -245,6 +235,16 @@
 
                     </div>
 
+
+                    <div class="questoes-filtros-grupo">
+                        <label for="filtro-prova">Estilo de prova</label>
+                        <select id="filtro-prova" name="prova">
+                            <option value="">Todos os estilos</option>
+                            {% for opcao in provas_questoes %}
+                                <option value="{{ opcao }}"{% if prova == opcao %} selected{% endif %}>{{ opcao }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
                     {% if modo_revisao %}
 
@@ -275,7 +275,8 @@
                         dificuldade=dificuldade,
                         competencia=competencia,
                         habilidade=habilidade,
-                        lingua=lingua
+                        lingua=lingua,
+                        prova=prova
                     ) }}"
                     class="botao-revisar"
                 >
@@ -299,7 +300,7 @@
 
                             <span class="questoes-numero">Questão {{ questao.numero }}</span>
 
-                            <span class="questoes-area">{{ questao.area }}</span>
+                            <span class="questoes-area">{{ area_questao }}</span>
 
                         </div>
 
@@ -321,15 +322,19 @@
 
                     <div class="questoes-classificacao">
 
-                        {% if questao.lingua and questao.lingua | trim | lower not in ('', 'none', 'null') %}
-                            <span class="questoes-tag">{{ questao.lingua }}</span>
+                        {% if lingua_questao %}
+                            <span class="questoes-tag">{{ lingua_questao }}</span>
                         {% endif %}
 
-                        <span class="questoes-tag">Habilidade {{ questao.habilidade }}</span>
+                        <span class="questoes-tag">Habilidade: {{ habilidade_questao }}</span>
 
-                        <span class="questoes-tag">Competência {{ questao.competencia }}</span>
+                        <span class="questoes-tag">Competência: {{ competencia_questao }}</span>
 
                         <span class="questoes-tag questoes-tag-dificuldade">{{ questao.dificuldade }}</span>
+
+                        {% if questao.prova and questao.caderno %}
+                            <span class="questoes-tag">Estilo {{ questao.prova }} · Caderno autoral Ektiva {{ questao.caderno }}</span>
+                        {% endif %}
 
                     </div>
 
@@ -395,7 +400,8 @@
                                     dificuldade=dificuldade,
                                     competencia=competencia,
                                     habilidade=habilidade,
-                                    lingua=lingua
+                                    lingua=lingua,
+                                    prova=prova
                                 ) }}"
                                 class="questoes-botao questoes-botao-anterior"
                             >
@@ -439,7 +445,8 @@
                                     dificuldade=dificuldade,
                                     competencia=competencia,
                                     habilidade=habilidade,
-                                    lingua=lingua
+                                    lingua=lingua,
+                                    prova=prova
                                 ) }}"
                                 class="questoes-botao questoes-botao-proxima"
                             >

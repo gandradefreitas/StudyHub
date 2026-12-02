@@ -1,7 +1,31 @@
 import json
 from datetime import datetime
+from functools import cache
+from pathlib import Path
+
 from database.conexao import conectar
 from database.experiencia_repository import registrar_experiencia
+from utils.classificacao_questoes import (
+    classificacao, codigo_sem_area, normalizar_area, normalizar_lingua,
+)
+
+
+ARQUIVO_QUESTOES = Path(__file__).resolve().parents[1] / "dados" / "questoes" / "questoes.json"
+
+
+@cache
+def _catalogo_por_numero():
+    # O catálogo acompanha a versão implantada e não recebe alterações em execução.
+    with ARQUIVO_QUESTOES.open(encoding="utf-8") as arquivo:
+        return {questao["numero"]: questao for questao in json.load(arquivo)}
+
+
+def obter_questao(numero):
+    return _catalogo_por_numero().get(numero)
+
+
+def obter_total_questoes():
+    return len(_catalogo_por_numero())
 
 
 def registrar_resposta_questao(
@@ -81,7 +105,7 @@ def obter_ultima_resposta_questao(
 # ORDEM DAS QUESTÕES
 # =====================================================
 
-def obter_ordem_questoes(usuario_id, total_questoes=50):
+def obter_ordem_questoes(usuario_id, total_questoes=None):
 
     conexao = conectar()
 
@@ -123,10 +147,12 @@ def obter_ordem_questoes(usuario_id, total_questoes=50):
         )
 
     # =====================================================
-    # CLASSIFICAR AS 50 QUESTÕES
+    # CLASSIFICAR AS QUESTÕES DO CATÁLOGO
     # =====================================================
 
-    for numero in range(1, total_questoes + 1):
+    for numero in _catalogo_por_numero():
+        if total_questoes is not None and numero > total_questoes:
+            continue
 
         proxima_tentativa = (
             respostas_por_questao.get(numero)
@@ -300,137 +326,100 @@ def obter_questoes_para_revisao(usuario_id):
 
     return questoes_revisao
 
+_NORMALIZADORES = {"area": normalizar_area, "lingua": normalizar_lingua}
+_CAMPOS_CLASSIFICACAO = {"competencia", "habilidade"}
+
+
+def _corresponde_ao_filtro(questao, campo, valor):
+    registro = questao.get(campo)
+    if campo in _NORMALIZADORES:
+        return _NORMALIZADORES[campo](registro) == valor
+    if campo in _CAMPOS_CLASSIFICACAO:
+        # Os links antigos usavam o código sem indicar a área.
+        return registro == valor or classificacao(questao, campo)[0] == valor
+    return registro == valor
+
+
 def obter_questoes_filtradas(
     area=None,
     dificuldade=None,
     competencia=None,
     habilidade=None,
-    lingua=None
+    lingua=None,
+    prova=None,
 ):
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
+    filtros = {
+        campo: valor
+        for campo, valor in {
+            "area": normalizar_area(area),
+            "dificuldade": dificuldade,
+            "competencia": competencia,
+            "habilidade": habilidade,
+            "lingua": normalizar_lingua(lingua),
+            "prova": prova,
+        }.items()
+        if valor
+    }
+    return [
+        questao for questao in _catalogo_por_numero().values()
+        if all(_corresponde_ao_filtro(questao, campo, valor) for campo, valor in filtros.items())
+    ]
 
-    resultado = questoes
 
-    if area:
-        resultado = [
-            q for q in resultado
-            if q.get("area") == area
-        ]
+@cache
+def _opcoes_de_filtro(campo):
+    valores = {q[campo] for q in _catalogo_por_numero().values() if q.get(campo)}
+    if campo in _NORMALIZADORES:
+        valores = {_NORMALIZADORES[campo](valor) for valor in valores}
+    return tuple(sorted(valores))
 
-    if dificuldade:
-        resultado = [
-            q for q in resultado
-            if q.get("dificuldade") == dificuldade
-        ]
 
-    if competencia:
-        resultado = [
-            q for q in resultado
-            if q.get("competencia") == competencia
-        ]
+@cache
+def _grupos_de_classificacao(campo):
+    grupos = {}
+    for questao in _catalogo_por_numero().values():
+        valor, rotulo = classificacao(questao, campo)
+        if valor:
+            grupo = normalizar_area(questao["area"]) if valor != rotulo else "Assuntos do catálogo"
+            grupos.setdefault(grupo, set()).add((valor, rotulo))
+    return tuple(
+        (grupo, tuple(sorted(opcoes, key=lambda opcao: opcao[1])))
+        for grupo, opcoes in sorted(
+            grupos.items(), key=lambda item: (item[0] == "Assuntos do catálogo", item[0])
+        )
+    )
 
-    if habilidade:
-        resultado = [
-            q for q in resultado
-            if q.get("habilidade") == habilidade
-        ]
 
-    if lingua:
-        resultado = [
-            q for q in resultado
-            if q.get("lingua") == lingua
-        ]
+def _opcoes_de_classificacao(campo, selecao):
+    grupos = _grupos_de_classificacao(campo)
+    if codigo_sem_area(campo, selecao):
+        # Mantém a seleção de um link antigo que reúne classificações de áreas distintas.
+        return (("Seleção anterior", ((selecao, "Manter seleção em todas as áreas"),)), *grupos)
+    return grupos
 
-    return resultado
 
 def obter_areas_questoes():
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
+    return list(_opcoes_de_filtro("area"))
 
-    areas = sorted({
-        questao["area"]
-        for questao in questoes
-        if questao.get("area")
-    })
-
-    return areas
 
 def obter_dificuldades_questoes():
+    return list(_opcoes_de_filtro("dificuldade"))
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
 
-    dificuldades = sorted({
-        questao["dificuldade"]
-        for questao in questoes
-        if questao.get("dificuldade")
-    })
+def obter_competencias_questoes(selecao=None):
+    return _opcoes_de_classificacao("competencia", selecao)
 
-    return dificuldades
 
-def obter_competencias_questoes():
+def obter_habilidades_questoes(selecao=None):
+    return _opcoes_de_classificacao("habilidade", selecao)
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
-
-    competencias = sorted({
-        questao["competencia"]
-        for questao in questoes
-        if questao.get("competencia")
-    })
-
-    return competencias
-
-def obter_habilidades_questoes():
-
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
-
-    habilidades = sorted({
-        questao["habilidade"]
-        for questao in questoes
-        if questao.get("habilidade")
-    })
-
-    return habilidades
 
 def obter_linguas_questoes():
+    return list(_opcoes_de_filtro("lingua"))
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-        questoes = json.load(arquivo)
 
-    linguas = sorted({
-        questao["lingua"]
-        for questao in questoes
-        if questao.get("lingua")
-    })
-
-    return linguas
+def obter_provas_questoes():
+    return list(_opcoes_de_filtro("prova"))
 
 
 def obter_desempenho_questoes_por_area(usuario_id):
@@ -439,19 +428,7 @@ def obter_desempenho_questoes_por_area(usuario_id):
     # CARREGAR QUESTÕES DO CATÁLOGO
     # =============================================
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-
-        questoes = json.load(arquivo)
-
-    # Criar um índice para localizar questões pelo número.
-    questoes_por_numero = {
-        questao["numero"]: questao
-        for questao in questoes
-    }
+    questoes_por_numero = _catalogo_por_numero()
 
     # =============================================
     # BUSCAR HISTÓRICO DE RESPOSTAS DO USUÁRIO
@@ -552,18 +529,7 @@ def obter_desempenho_questoes(usuario_id, criterio="area"):
     # CARREGAR QUESTÕES DO CATÁLOGO
     # =============================================
 
-    with open(
-        "dados/questoes/questoes.json",
-        "r",
-        encoding="utf-8"
-    ) as arquivo:
-
-        questoes = json.load(arquivo)
-
-    questoes_por_numero = {
-        questao["numero"]: questao
-        for questao in questoes
-    }
+    questoes_por_numero = _catalogo_por_numero()
 
     # =============================================
     # BUSCAR HISTÓRICO DE RESPOSTAS
